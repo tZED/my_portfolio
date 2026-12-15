@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>GOODCENTER B27 — ноутбуки в Ташкенте: новые и б/у с гарантией</title>
+<meta name="description" content="GOODCENTER B27 — магазин ноутбуков на рынке Малика (павильон B27), Ташкент. Новые и б/у ноутбуки в отличном состоянии, аксессуары, трейд-ин, доставка по Ташкенту и BTS по всему Узбекистану." />
+<meta name="theme-color" content="#07080a" />
+<meta property="og:title" content="GOODCENTER B27 — noutbuk olami" />
+<meta property="og:description" content="Новые и б/у ноутбуки, аксессуары и трейд-ин. Малика B27, Ташкент. Доставка по всему Узбекистану." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #07080a;
+    --ink-2: #0e1013;
+    --ink-3: #15181c;
+    --ink-4: #1d2126;
+    --line: rgba(255,255,255,.08);
+    --line-2: rgba(255,255,255,.16);
+    --white: #f4f5f7;
+    --dim: rgba(244,245,247,.66);
+    --faint: rgba(244,245,247,.42);
+    --blue: #4d8dff;
+    --blue-2: #8fb6ff;
+    --blue-soft: rgba(77,141,255,.13);
+    --gold: #ffc35a;
+    --green: #3ddc97;
+    --red: #ff5d5d;
+    --display: 'Sora', 'Arial Black', sans-serif;
+    --sans: 'Manrope', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --ease: cubic-bezier(.22,1,.36,1);
+    --pad: clamp(18px, 4vw, 64px);
+    --r: 20px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { background: var(--ink); color: var(--white); font-family: var(--sans); font-size: 15px; line-height: 1.55; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  body.locked { overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { background: none; border: 0; cursor: pointer; }
+  img, svg, canvas { display: block; }
+  ::selection { background: var(--blue); color: #fff; }
+  .wrap { padding: 0 var(--pad); max-width: 1440px; margin: 0 auto; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--blue-2); }
+  .eyebrow::before { content: ''; width: 22px; height: 2px; background: var(--blue); }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.04; letter-spacing: -.03em; }
+  h2 { font-size: clamp(30px, 4.4vw, 60px); }
+  .lead { color: var(--dim); max-width: 580px; font-size: 16px; }
+  section { position: relative; }
+  .sec { padding: clamp(70px, 10vw, 130px) 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; margin-bottom: 40px; }
+  .sec-head h2 { margin-top: 14px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 700; font-size: 14px; letter-spacing: .01em; transition: transform .35s var(--ease), background .3s, color .3s, border-color .3s, box-shadow .3s; white-space: nowrap; }
+  .btn:active { transform: scale(.97); }
+  .btn-main { background: var(--white); color: var(--ink); }
+  .btn-main:hover { background: var(--blue); color: #fff; box-shadow: 0 10px 40px rgba(77,141,255,.35); }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-blue:hover { background: #6a9fff; box-shadow: 0 10px 40px rgba(77,141,255,.35); }
+  .btn-ghost { border: 1px solid var(--line-2); }
+  .btn-ghost:hover { border-color: var(--white); }
+  .btn-sm { height: 40px; padding: 0 18px; font-size: 13px; }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* ---------- Header ---------- */
+  header { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .4s, border-color .4s, backdrop-filter .4s; border-bottom: 1px solid transparent; }
+  header.solid { background: rgba(7,8,10,.78); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); border-color: var(--line); }
+  .hd { display: flex; align-items: center; gap: 28px; height: 74px; }
+  .logo { display: flex; align-items: center; gap: 12px; font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: -.01em; }
+  .logo-mark { width: 40px; height: 40px; border-radius: 12px; background: var(--white); color: var(--ink); display: grid; place-items: center; }
+  .logo-mark svg { width: 26px; height: 26px; }
+  .logo small { display: block; font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .28em; color: var(--faint); text-transform: uppercase; margin-top: 1px; }
+  nav.main { display: flex; gap: 26px; margin-left: auto; }
+  nav.main a { font-size: 14px; font-weight: 600; color: var(--dim); transition: color .2s; }
+  nav.main a:hover { color: var(--white); }
+  .hd-right { display: flex; align-items: center; gap: 10px; }
+  .lang { display: flex; border: 1px solid var(--line-2); border-radius: 999px; padding: 3px; }
+  .lang button { padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--faint); }
+  .lang button.on { background: var(--white); color: var(--ink); }
+  .cart-btn { position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; transition: border-color .2s; }
+  .cart-btn:hover { border-color: var(--white); }
+  .cart-btn svg { width: 19px; height: 19px; }
+  .cart-btn b { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 11px; display: grid; place-items: center; transform: scale(0); transition: transform .35s var(--ease); }
+  .cart-btn b.on { transform: scale(1); }
+  .burger { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); place-items: center; }
+  .burger span { width: 16px; height: 2px; background: var(--white); position: relative; display: block; }
+  .burger span::before, .burger span::after { content: ''; position: absolute; left: 0; width: 16px; height: 2px; background: var(--white); }
+  .burger span::before { top: -5px; } .burger span::after { top: 5px; }
+  .mnav { position: fixed; inset: 0; z-index: 60; background: rgba(7,8,10,.97); display: flex; flex-direction: column; justify-content: center; padding: 40px var(--pad); gap: 8px; opacity: 0; pointer-events: none; transition: opacity .35s; }
+  .mnav.on { opacity: 1; pointer-events: auto; }
+  .mnav a { font-family: var(--display); font-size: 34px; font-weight: 700; padding: 6px 0; }
+  .mnav .x { position: absolute; top: 18px; right: var(--pad); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); font-size: 22px; }
+
+  /* ---------- Hero ---------- */
+  .hero { min-height: 100svh; display: flex; align-items: center; padding: 110px 0 50px; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background:
+      radial-gradient(60% 55% at 72% 45%, rgba(77,141,255,.20), transparent 70%),
+      radial-gradient(40% 40% at 20% 90%, rgba(255,195,90,.07), transparent 70%); pointer-events: none; }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(70% 60% at 65% 45%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(70% 60% at 65% 45%, #000 20%, transparent 75%); opacity: .5; pointer-events: none; }
+  .hero-in { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; gap: 30px; align-items: center; width: 100%; }
+  .live { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; border-radius: 999px; background: var(--ink-3); border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--dim); }
+  .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(61,220,151,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(61,220,151,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,151,0); } }
+  .hero h1 { font-size: clamp(40px, 5.6vw, 82px); margin: 26px 0 22px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(100deg, var(--blue-2), var(--blue) 50%, #b18cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .lead { font-size: 17px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+  .hero-stats { display: flex; gap: 34px; margin-top: 50px; flex-wrap: wrap; }
+  .hero-stats div b { display: block; font-family: var(--display); font-size: 30px; font-weight: 700; letter-spacing: -.03em; }
+  .hero-stats div span { font-size: 12px; color: var(--faint); font-weight: 600; letter-spacing: .04em; }
+  .stage { position: relative; height: min(640px, 70vh); min-height: 380px; }
+  .stage canvas { width: 100% !important; height: 100% !important; }
+  .stage .fallback { position: absolute; inset: 0; display: grid; place-items: center; }
+  .stage-tag { position: absolute; z-index: 2; padding: 12px 16px; border-radius: 16px; background: rgba(21,24,28,.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line-2); font-size: 12px; font-weight: 600; color: var(--dim); }
+  .stage-tag b { display: block; color: var(--white); font-size: 15px; font-family: var(--display); letter-spacing: -.01em; }
+  .stage-tag.t1 { left: 2%; top: 14%; }
+  .stage-tag.t2 { right: 2%; bottom: 14%; }
+  .stage-tag .ok { color: var(--green); }
+
+  /* ---------- Ticker ---------- */
+  .ticker { border-block: 1px solid var(--line); background: var(--ink-2); overflow: hidden; }
+  .ticker-in { display: flex; gap: 46px; padding: 16px 0; width: max-content; animation: tick 40s linear infinite; }
+  .ticker:hover .ticker-in { animation-play-state: paused; }
+  .ticker span { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; font-size: 14px; color: var(--dim); white-space: nowrap; }
+  .ticker span b { color: var(--white); }
+  .ticker span i { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--gold); }
+  .ticker span::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  /* ---------- Quiz ---------- */
+  .quiz { display: grid; grid-template-columns: 1fr 1.3fr; gap: 20px; }
+  .quiz-card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 28px; padding: clamp(24px, 3vw, 40px); }
+  .q-step { margin-bottom: 26px; }
+  .q-step:last-child { margin-bottom: 0; }
+  .q-step > span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 14px; font-weight: 600; color: var(--dim); transition: all .25s; display: inline-flex; align-items: center; gap: 8px; }
+  .chip:hover { color: var(--white); border-color: var(--white); }
+  .chip.on { background: var(--white); color: var(--ink); border-color: var(--white); }
+  .chip small { font-size: 11px; opacity: .6; }
+  .q-result { display: flex; flex-direction: column; }
+  .q-result h3 { font-size: 24px; margin-bottom: 6px; }
+  .q-result p { color: var(--dim); font-size: 14px; margin-bottom: 18px; }
+  .q-list { display: grid; gap: 10px; flex: 1; }
+  .q-item { display: grid; grid-template-columns: 92px 1fr auto; gap: 14px; align-items: center; padding: 10px; border-radius: 16px; background: var(--ink-3); border: 1px solid var(--line); cursor: pointer; transition: border-color .2s, transform .3s var(--ease); }
+  .q-item:hover { border-color: var(--blue); transform: translateX(4px); }
+  .q-item .pic { height: 62px; border-radius: 10px; background: var(--ink-4); overflow: hidden; display: grid; place-items: center; }
+  .q-item .pic svg, .q-item .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .q-item b { display: block; font-size: 14px; }
+  .q-item small { color: var(--faint); font-size: 12px; }
+  .q-item .pr { font-family: var(--display); font-weight: 700; font-size: 18px; }
+  .q-empty { color: var(--faint); font-size: 14px; padding: 20px 0; }
+
+  /* ---------- Catalog ---------- */
+  .cat-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .seg { display: flex; background: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+  .seg button { padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--dim); transition: all .25s; display: inline-flex; gap: 8px; align-items: center; }
+  .seg button.on { background: var(--white); color: var(--ink); }
+  .seg button small { font-size: 11px; opacity: .55; font-family: var(--mono); }
+  .search { flex: 1; min-width: 220px; position: relative; }
+  .search input { width: 100%; height: 48px; border-radius: 999px; background: var(--ink-2); border: 1px solid var(--line); padding: 0 20px 0 46px; outline: none; font-size: 14px; transition: border-color .2s; }
+  .search input:focus { border-color: var(--blue); }
+  .search svg { position: absolute; left: 17px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; opacity: .5; }
+  .sel { height: 48px; border-radius: 999px; background: var(--ink-2); border: 1px solid var(--line); padding: 0 40px 0 18px; font-size: 14px; font-weight: 600; outline: none; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; cursor: pointer; }
+  .sel option { background: var(--ink-2); }
+  .cat-bar2 { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; align-items: center; }
+  .cat-count { margin-left: auto; font-size: 13px; color: var(--faint); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+  .card { position: relative; background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; transition: border-color .3s, transform .5s var(--ease); cursor: pointer; }
+  .card:hover { border-color: var(--line-2); transform: translateY(-4px); }
+  .card .pic { position: relative; aspect-ratio: 4/3; background: radial-gradient(80% 80% at 50% 40%, var(--ink-4), var(--ink-2)); display: grid; place-items: center; overflow: hidden; }
+  .card .pic svg { width: 86%; transition: transform .7s var(--ease); }
+  .card .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+  .card:hover .pic svg, .card:hover .pic img { transform: scale(1.05); }
+  .badges { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
+  .bdg { padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .02em; background: rgba(7,8,10,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line-2); }
+  .bdg.new { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .bdg.used { color: var(--green); border-color: rgba(61,220,151,.35); }
+  .bdg.fresh { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .bdg.sale { background: var(--red); border-color: var(--red); color: #fff; }
+  .card .body { padding: 18px 18px 20px; display: flex; flex-direction: column; flex: 1; }
+  .card .brand { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
+  .card h3 { font-size: 18px; letter-spacing: -.02em; margin: 6px 0 12px; line-height: 1.2; }
+  .specs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .specs span { font-family: var(--mono); font-size: 11px; padding: 4px 8px; border-radius: 7px; background: var(--ink-3); color: var(--dim); }
+  .card .foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+  .price b { font-family: var(--display); font-size: 26px; font-weight: 700; letter-spacing: -.03em; }
+  .price s { display: block; color: var(--faint); font-size: 13px; }
+  .price small { display: block; font-size: 11px; color: var(--faint); }
+  .add { width: 46px; height: 46px; border-radius: 50%; background: var(--white); color: var(--ink); display: grid; place-items: center; transition: background .25s, transform .3s var(--ease); flex-shrink: 0; }
+  .add:hover { background: var(--blue); color: #fff; transform: rotate(90deg); }
+  .add.in { background: var(--green); color: var(--ink); transform: none; }
+  .add svg { width: 18px; height: 18px; }
+  .card.sold { cursor: default; }
+  .card.sold .pic, .card.sold .body > *:not(.foot) { opacity: .35; filter: grayscale(1); }
+  .card.sold .price b { text-decoration: line-through; opacity: .4; }
+  .stamp { position: absolute; z-index: 3; top: 36%; left: 50%; transform: translate(-50%,-50%) rotate(-10deg); padding: 8px 18px; border: 2px solid var(--white); border-radius: 10px; font-family: var(--display); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: 18px; }
+  .stamp.res { border-color: var(--gold); color: var(--gold); }
+  .more-wrap { text-align: center; margin-top: 30px; }
+  .empty { grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--faint); border: 1px dashed var(--line-2); border-radius: var(--r); }
+  .note-bargain { margin-top: 26px; display: flex; gap: 14px; align-items: center; padding: 18px 22px; border-radius: 18px; background: linear-gradient(90deg, rgba(255,195,90,.10), transparent); border: 1px solid rgba(255,195,90,.25); font-size: 14px; color: var(--dim); }
+  .note-bargain b { color: var(--gold); }
+  .note-bargain svg { width: 26px; height: 26px; color: var(--gold); flex-shrink: 0; }
+
+  /* ---------- Accessories ---------- */
+  .acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .acc { background: var(--ink-2); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; transition: border-color .3s; }
+  .acc:hover { border-color: var(--line-2); }
+  .acc .ic { width: 100%; aspect-ratio: 16/10; border-radius: 12px; background: radial-gradient(80% 90% at 50% 30%, var(--ink-4), var(--ink-3)); display: grid; place-items: center; overflow: hidden; }
+  .acc .ic svg { width: 64%; height: 70%; }
+  .acc .ic img { width: 100%; height: 100%; object-fit: cover; }
+  .acc small { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+  .acc b { font-size: 15px; line-height: 1.3; }
+  .acc .foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+  .acc .foot span { font-family: var(--display); font-weight: 700; font-size: 20px; }
+  .acc .add { width: 40px; height: 40px; }
+  .acc-tabs { margin-bottom: 24px; }
+
+  /* ---------- Trade-in ---------- */
+  .tradein { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+  .ti-visual { position: relative; border-radius: 28px; overflow: hidden; background: linear-gradient(140deg, #13213f, #0b0d12 60%); border: 1px solid var(--line); padding: clamp(26px, 3.4vw, 46px); display: flex; flex-direction: column; justify-content: space-between; min-height: 460px; }
+  .ti-visual h2 { margin: 14px 0 16px; }
+  .ti-flow { display: flex; align-items: center; gap: 14px; margin: 26px 0; }
+  .ti-flow .lp { flex: 1; aspect-ratio: 4/3; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid var(--line-2); display: grid; place-items: center; text-align: center; font-size: 12px; font-weight: 700; color: var(--dim); padding: 10px; }
+  .ti-flow .lp svg { width: 80%; margin-bottom: 6px; }
+  .ti-flow .arr { font-family: var(--display); font-size: 26px; color: var(--blue-2); }
+  .steps { display: grid; gap: 14px; }
+  .steps div { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; font-size: 14px; color: var(--dim); }
+  .steps i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; font-family: var(--mono); background: var(--blue-soft); color: var(--blue-2); font-size: 13px; }
+  .steps b { color: var(--white); display: block; font-size: 15px; }
+  .form { background: var(--ink-2); border: 1px solid var(--line); border-radius: 28px; padding: clamp(24px, 3vw, 40px); display: grid; gap: 14px; align-content: start; }
+  .form h3 { font-size: 24px; }
+  .form p.sub { color: var(--dim); font-size: 14px; margin-top: -6px; }
+  .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fld { display: grid; gap: 7px; }
+  .fld label { font-size: 12px; font-weight: 700; color: var(--faint); letter-spacing: .06em; text-transform: uppercase; }
+  .fld input, .fld select, .fld textarea { width: 100%; min-height: 50px; border-radius: 14px; background: var(--ink-3); border: 1px solid var(--line); padding: 12px 16px; outline: none; font-size: 15px; transition: border-color .2s; }
+  .fld select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+  .fld select option { background: var(--ink-3); }
+  .fld textarea { min-height: 90px; resize: vertical; }
+  .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--blue); }
+  .fld input.err { border-color: var(--red); }
+  .form .hint { font-size: 12px; color: var(--faint); }
+
+  /* ---------- Why ---------- */
+  .why { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .why div { background: var(--ink-2); border: 1px solid var(--line); border-radius: 22px; padding: 26px; transition: border-color .3s, transform .5s var(--ease); }
+  .why div:hover { border-color: var(--line-2); transform: translateY(-4px); }
+  .why svg { width: 30px; height: 30px; color: var(--blue-2); margin-bottom: 40px; }
+  .why b { display: block; font-family: var(--display); font-size: 19px; letter-spacing: -.02em; margin-bottom: 8px; }
+  .why p { color: var(--dim); font-size: 14px; }
+  .checklist { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .checklist span { font-size: 13px; padding: 8px 14px; border-radius: 999px; background: var(--ink-2); border: 1px solid var(--line); color: var(--dim); display: inline-flex; align-items: center; gap: 8px; }
+  .checklist span::before { content: '✓'; color: var(--green); font-weight: 800; }
+
+  /* ---------- Delivery ---------- */
+  .deliv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .dv { background: var(--ink-2); border: 1px solid var(--line); border-radius: 22px; padding: 28px; position: relative; overflow: hidden; }
+  .dv .tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-2); margin-bottom: 22px; }
+  .dv .tag.g { background: rgba(255,195,90,.12); color: var(--gold); }
+  .dv b { display: block; font-family: var(--display); font-size: 21px; letter-spacing: -.02em; margin-bottom: 10px; }
+  .dv p { color: var(--dim); font-size: 14px; }
+  .dv ul { list-style: none; margin-top: 16px; display: grid; gap: 8px; font-size: 14px; color: var(--dim); }
+  .dv li { display: flex; gap: 10px; }
+  .dv li::before { content: '—'; color: var(--faint); }
+  .dv .big { position: absolute; right: -10px; bottom: -26px; font-family: var(--display); font-weight: 800; font-size: 120px; letter-spacing: -.06em; color: rgba(255,255,255,.03); pointer-events: none; }
+
+  /* ---------- FAQ ---------- */
+  .faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; }
+  .qa { border-bottom: 1px solid var(--line); }
+  .qa button { width: 100%; text-align: left; padding: 22px 40px 22px 0; font-size: 17px; font-weight: 700; position: relative; }
+  .qa button::after { content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 400; color: var(--faint); transition: transform .35s var(--ease); }
+  .qa.on button::after { transform: translateY(-50%) rotate(45deg); color: var(--white); }
+  .qa div { max-height: 0; overflow: hidden; transition: max-height .45s var(--ease); }
+  .qa div p { padding: 0 0 22px; color: var(--dim); font-size: 15px; max-width: 680px; }
+
+  /* ---------- Contacts ---------- */
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .c-info { background: var(--ink-2); border: 1px solid var(--line); border-radius: 28px; padding: clamp(26px, 3.4vw, 46px); display: flex; flex-direction: column; gap: 26px; }
+  .c-row small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+  .c-row a, .c-row span { font-size: 19px; font-weight: 700; display: block; }
+  .c-row a:hover { color: var(--blue-2); }
+  .socials { display: flex; gap: 10px; flex-wrap: wrap; }
+  .map { border-radius: 28px; overflow: hidden; border: 1px solid var(--line); min-height: 420px; background: var(--ink-2); position: relative; }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: invert(.9) hue-rotate(180deg) saturate(.6) brightness(.95); }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); color: var(--faint); font-size: 13px; }
+  .ft { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .ft a:hover { color: var(--white); }
+
+  /* ---------- Drawer / modal ---------- */
+  .ov { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .35s; }
+  .ov.on { opacity: 1; pointer-events: auto; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 90; width: min(480px, 100%); background: var(--ink-2); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .5s var(--ease); display: flex; flex-direction: column; }
+  .drawer.on { transform: none; }
+  .dr-hd { display: flex; justify-content: space-between; align-items: center; padding: 22px 24px; border-bottom: 1px solid var(--line); }
+  .dr-hd h3 { font-size: 22px; }
+  .xbtn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-2); font-size: 20px; display: grid; place-items: center; }
+  .xbtn:hover { border-color: var(--white); }
+  .dr-body { flex: 1; overflow-y: auto; padding: 18px 24px; display: grid; gap: 12px; align-content: start; }
+  .ci { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; align-items: center; padding: 10px; background: var(--ink-3); border-radius: 16px; }
+  .ci .pic { height: 58px; border-radius: 10px; background: var(--ink-4); display: grid; place-items: center; overflow: hidden; }
+  .ci .pic svg, .ci .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .ci b { display: block; font-size: 14px; line-height: 1.3; }
+  .ci small { color: var(--faint); font-size: 12px; }
+  .ci .r { text-align: right; display: grid; gap: 6px; justify-items: end; }
+  .ci .r span { font-weight: 800; font-family: var(--display); }
+  .qty { display: flex; align-items: center; gap: 4px; }
+  .qty button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-2); font-size: 14px; }
+  .qty em { font-style: normal; min-width: 18px; text-align: center; font-weight: 700; font-size: 13px; }
+  .rm { font-size: 12px; color: var(--faint); text-decoration: underline; }
+  .dr-ft { border-top: 1px solid var(--line); padding: 18px 24px calc(18px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }
+  .tot { display: flex; justify-content: space-between; align-items: baseline; }
+  .tot b { font-family: var(--display); font-size: 28px; }
+  .tot span { color: var(--dim); }
+  .dr-empty { text-align: center; color: var(--faint); padding: 60px 10px; }
+  .opts { display: grid; gap: 8px; }
+  .fld .opt { text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--white); font-weight: 400; }
+  .fld .opt input { width: auto; min-height: 0; padding: 0; }
+  .opt { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; border: 1px solid var(--line); cursor: pointer; transition: border-color .2s, background .2s; }
+  .opt input { margin-top: 3px; accent-color: var(--blue); }
+  .opt b { display: block; font-size: 14px; }
+  .opt small { color: var(--faint); font-size: 12px; }
+  .opt:has(input:checked) { border-color: var(--blue); background: var(--blue-soft); }
+
+  .modal { position: fixed; z-index: 90; left: 50%; top: 50%; width: min(980px, calc(100% - 24px)); max-height: calc(100svh - 40px); overflow-y: auto; transform: translate(-50%, -46%) scale(.98); opacity: 0; pointer-events: none; transition: opacity .35s, transform .5s var(--ease); background: var(--ink-2); border: 1px solid var(--line-2); border-radius: 28px; }
+  .modal.on { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+  .md { display: grid; grid-template-columns: 1.1fr 1fr; position: relative; }
+  .md > .xbtn { position: absolute; top: 16px; right: 16px; z-index: 5; background: rgba(7,8,10,.7); }
+  .md-pic { background: radial-gradient(80% 80% at 50% 40%, var(--ink-4), var(--ink-2)); display: grid; place-items: center; min-height: 380px; position: relative; border-radius: 28px 0 0 28px; overflow: hidden; }
+  .md-pic svg { width: 86%; }
+  .md-pic img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .md-info { padding: 34px; display: flex; flex-direction: column; gap: 16px; position: relative; }
+  .md-info h3 { font-size: 28px; padding-right: 50px; }
+  .spec-tbl { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .spec-tbl div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .spec-tbl span { color: var(--faint); }
+  .md-price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .md-price b { font-family: var(--display); font-size: 38px; letter-spacing: -.03em; }
+  .md-price s { color: var(--faint); }
+  .md-note { font-size: 13px; color: var(--gold); }
+  .md-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 120; transform: translate(-50%, 30px); opacity: 0; pointer-events: none; padding: 14px 20px; border-radius: 16px; background: var(--white); color: var(--ink); font-weight: 700; font-size: 14px; transition: all .4s var(--ease); max-width: calc(100% - 30px); text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  .fab { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 40; display: none; }
+  .fab a { width: 56px; height: 56px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; box-shadow: 0 12px 30px rgba(77,141,255,.45); }
+  .fab svg { width: 24px; height: 24px; color: #fff; }
+
+  .rv { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .rv.in { opacity: 1; transform: none; }
+
+  @media (max-width: 1100px) {
+    nav.main { display: none; }
+    .burger { display: grid; }
+    .hd-right { margin-left: auto; }
+    .why { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .hero-in, .quiz, .tradein, .faq, .contact, .md { grid-template-columns: 1fr; }
+    .hero { padding-top: 96px; }
+    .stage { height: 44vh; min-height: 300px; order: -1; margin-bottom: -10px; }
+    .stage-tag.t1 { top: 4%; } .stage-tag.t2 { bottom: 4%; }
+    .hero-stats { gap: 22px; margin-top: 34px; }
+    .deliv { grid-template-columns: 1fr; }
+    .md-pic { border-radius: 28px 28px 0 0; min-height: 260px; }
+    .fab { display: block; }
+  }
+  @media (max-width: 560px) {
+    .hd { height: 64px; gap: 8px; }
+    .logo { font-size: 15px; gap: 9px; }
+    .logo-mark { width: 36px; height: 36px; }
+    .hd-right { gap: 6px; }
+    .cart-btn, .burger { width: 40px; height: 40px; }
+    .lang button { padding: 5px 8px; }
+    .stamp { font-size: 12px; padding: 5px 10px; top: 50%; }
+    .logo small { display: none; }
+    .hd .tg-top { display: none; }
+    .why { grid-template-columns: 1fr; }
+    .f2 { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card .body { padding: 12px 12px 14px; }
+    .card h3 { font-size: 14px; margin: 4px 0 8px; }
+    .specs { gap: 4px; margin-bottom: 10px; }
+    .specs span { font-size: 10px; padding: 3px 6px; }
+    .specs span:nth-child(n+4) { display: none; }
+    .price b { font-size: 19px; }
+    .add { width: 38px; height: 38px; }
+    .badges { top: 8px; left: 8px; }
+    .bdg { font-size: 10px; padding: 4px 8px; }
+    .seg button { padding: 9px 12px; font-size: 13px; }
+    .q-item { grid-template-columns: 70px 1fr auto; }
+    .md-info { padding: 24px; }
+    .hero-cta .btn { flex: 1; }
+    .acc-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .acc { padding: 12px; }
+    .acc b { font-size: 13px; }
+    .acc .foot span { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rv { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="hd">
+  <div class="wrap hd">
+    <a href="#top" class="logo" aria-label="GOODCENTER B27">
+      <span class="logo-mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="20" height="14" rx="2"/><path d="M3 25h26"/><path d="M15 10.5a3 3 0 1 0 0 5h1.5v-2"/><path d="M22 10.5h-2.2a2.5 2.5 0 0 0 0 5H22"/></svg></span>
+      <span>GOODCENTER<small>noutbuk sfera · B27</small></span>
+    </a>
+    <nav class="main">
+      <a href="#catalog" data-i="nav.catalog">Ноутбуки</a>
+      <a href="#acc" data-i="nav.acc">Аксессуары</a>
+      <a href="#tradein" data-i="nav.trade">Трейд-ин</a>
+      <a href="#delivery" data-i="nav.deliv">Доставка</a>
+      <a href="#contacts" data-i="nav.contacts">Контакты</a>
+    </nav>
+    <div class="hd-right">
+      <div class="lang"><button data-lang="ru" class="on">RU</button><button data-lang="uz">UZ</button></div>
+      <a class="btn btn-ghost btn-sm tg-top" id="tgTop" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13 1.5 11.5c-1-.3-1-1 .2-1.5L20.6 2.9c.9-.3 1.6.2 1.3 1.4Z"/></svg>Telegram</a>
+      <button class="cart-btn" id="cartBtn" aria-label="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.5 12.5h-13L4 8Z"/><path d="M8.5 11V6.5a3.5 3.5 0 0 1 7 0V11"/></svg><b id="cartN">0</b></button>
+      <button class="burger" id="burger" aria-label="menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mnav" id="mnav">
+  <button class="x" id="mnavX">×</button>
+  <a href="#catalog" data-i="nav.catalog">Ноутбуки</a>
+  <a href="#acc" data-i="nav.acc">Аксессуары</a>
+  <a href="#tradein" data-i="nav.trade">Трейд-ин</a>
+  <a href="#delivery" data-i="nav.deliv">Доставка</a>
+  <a href="#contacts" data-i="nav.contacts">Контакты</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="live"><i></i><span id="liveTxt">Сегодня в наличии</span></span>
+      <h1 data-i="hero.h1" data-html>Ноутбуки, которым <em>можно доверять</em></h1>
+      <p class="lead" data-i="hero.lead">Новые и б/у в отличном состоянии. Каждый ноутбук проверяем перед продажей, даём гарантию и честно консультируем. Рынок Малика, павильон B27.</p>
+      <div class="hero-cta">
+        <a href="#catalog" class="btn btn-main" data-i="hero.cta1">Смотреть ноутбуки</a>
+        <a href="#tradein" class="btn btn-ghost" data-i="hero.cta2">Обменять свой ноутбук</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>15.2K</b><span data-i="hero.s1">подписчиков в Instagram</span></div>
+        <div><b>2–4</b><span data-i="hero.s2">новых ноутбука каждый день</span></div>
+        <div><b data-i="hero.s3v">BTS</b><span data-i="hero.s3">доставка по всему Узбекистану</span></div>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="stage-tag t1"><span data-i="hero.tag1">Проверено перед продажей</span><b class="ok">✓ 30+ <span data-i="hero.tag1b">пунктов</span></b></div>
+      <div class="stage-tag t2" id="stageTag2"><span data-i="hero.tag2">Только что поступил</span><b id="stageTagName">—</b></div>
+      <div class="fallback" id="stageFallback"></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker"><div class="ticker-in" id="ticker"></div></div>
+
+<!-- ================= QUIZ ================= -->
+<section class="sec" id="pick">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow" data-i="quiz.eye">Подбор за 10 секунд</span><h2 data-i="quiz.h2">Какой ноутбук вам нужен?</h2></div>
+      <p class="lead" data-i="quiz.lead">Выберите задачи и бюджет — покажем подходящие модели из наличия. Не нашли? Напишите, подберём и привезём.</p>
+    </div>
+    <div class="quiz rv">
+      <div class="quiz-card">
+        <div class="q-step"><span data-i="quiz.q1">Для чего</span><div class="chips" id="qUse"></div></div>
+        <div class="q-step"><span data-i="quiz.q2">Бюджет</span><div class="chips" id="qBudget"></div></div>
+        <div class="q-step"><span data-i="quiz.q3">Состояние</span><div class="chips" id="qCond"></div></div>
+      </div>
+      <div class="quiz-card q-result">
+        <h3 id="qTitle">—</h3>
+        <p id="qSub"></p>
+        <div class="q-list" id="qList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CATALOG ================= -->
+<section class="sec" id="catalog" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow" data-i="cat.eye">Каталог · обновляется каждый день</span><h2 data-i="cat.h2">Ноутбуки в наличии</h2></div>
+      <p class="lead" data-i="cat.lead">Ноутбуки приходят и уходят каждый день. Понравился — бронируйте, отложим для вас.</p>
+    </div>
+    <div class="cat-bar rv">
+      <div class="seg" id="fCond"></div>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fSearch" type="search" placeholder="MacBook, ThinkPad, i7, RTX…" /></label>
+      <select class="sel" id="fBrand"></select>
+      <select class="sel" id="fSort"></select>
+    </div>
+    <div class="cat-bar2 rv"><div class="chips" id="fUse"></div><span class="cat-count" id="catCount"></span></div>
+    <div class="grid" id="grid"></div>
+    <div class="more-wrap"><button class="btn btn-ghost" id="moreBtn" data-i="cat.more">Показать ещё</button></div>
+    <div class="note-bargain rv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+      <span data-i="cat.bargain" data-html><b>Цена обсуждается.</b> Продавец может уступить или добавить подарок: сумку, мышку или чистящий набор. Спросите при покупке.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACCESSORIES ================= -->
+<section class="sec" id="acc" style="background:var(--ink-2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow" data-i="acc.eye">Всё для ноутбука</span><h2 data-i="acc.h2">Аксессуары</h2></div>
+      <p class="lead" data-i="acc.lead">Сумки, чехлы, мышки, зарядки, подставки и средства для чистки. Добавьте к ноутбуку и заберите всё сразу.</p>
+    </div>
+    <div class="chips acc-tabs rv" id="accTabs"></div>
+    <div class="acc-grid" id="accGrid"></div>
+  </div>
+</section>
+
+<!-- ================= TRADE-IN ================= -->
+<section class="sec" id="tradein">
+  <div class="wrap tradein">
+    <div class="ti-visual rv">
+      <div>
+        <span class="eyebrow" data-i="ti.eye">Трейд-ин</span>
+        <h2 data-i="ti.h2">Сдайте старый — заберите новый</h2>
+        <p class="lead" data-i="ti.lead">Приносите свой ноутбук: оценим его, зачтём в стоимость, а вы доплатите разницу. Условия обсуждаем лично, без шаблонов.</p>
+        <div class="ti-flow">
+          <div class="lp" id="tiOld"></div><span class="arr">→</span><div class="lp" id="tiNew"></div>
+        </div>
+      </div>
+      <div class="steps">
+        <div><i>01</i><span data-i="ti.s1" data-html><b>Отправьте фото и модель</b>Через форму или в Telegram — ответим за 15 минут в рабочее время.</span></div>
+        <div><i>02</i><span data-i="ti.s2" data-html><b>Получите предварительную оценку</b>Окончательная цена — после осмотра в магазине.</span></div>
+        <div><i>03</i><span data-i="ti.s3" data-html><b>Доплатите разницу</b>И уходите с другим ноутбуком в тот же день.</span></div>
+      </div>
+    </div>
+    <form class="form rv" id="tiForm" novalidate>
+      <h3 data-i="ti.fh">Оценить мой ноутбук</h3>
+      <p class="sub" data-i="ti.fsub">Заполните, и заявка откроется в Telegram. Фото приложите там же.</p>
+      <div class="f2">
+        <div class="fld"><label data-i="ti.f1">Марка и модель</label><input name="model" placeholder="HP ProBook 450 G7" required /></div>
+        <div class="fld"><label data-i="ti.f2">Год покупки</label><select name="year" id="tiYear"></select></div>
+      </div>
+      <div class="f2">
+        <div class="fld"><label data-i="ti.f3">Процессор / ОЗУ / диск</label><input name="cfg" placeholder="i5 / 8GB / 256 SSD" /></div>
+        <div class="fld"><label data-i="ti.f4">Состояние</label><select name="state" id="tiState"></select></div>
+      </div>
+      <div class="fld"><label data-i="ti.f5">Что хотите взамен</label><select name="want" id="tiWant"></select></div>
+      <div class="f2">
+        <div class="fld"><label data-i="f.name">Ваше имя</label><input name="name" required /></div>
+        <div class="fld"><label data-i="f.phone">Телефон</label><input name="phone" type="tel" placeholder="+998 __ ___ __ __" required /></div>
+      </div>
+      <button class="btn btn-blue" type="submit" data-i="ti.send">Отправить на оценку</button>
+      <span class="hint" data-i="ti.hint">Нажимая кнопку, вы откроете чат с продавцом. Текст заявки скопируется автоматически.</span>
+    </form>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow" data-i="why.eye">Почему GOODCENTER</span><h2 data-i="why.h2">Низкие цены. Высокое качество.</h2></div>
+      <p class="lead" data-i="why.lead">Мы продаём ноутбуки, которые сами готовы рекомендовать друзьям.</p>
+    </div>
+    <div class="why">
+      <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><b data-i="why.1h">Низкие цены</b><p data-i="why.1p">Работаем напрямую, без лишних наценок. Б/у ноутбук премиум-класса стоит как новый бюджетный.</p></div>
+      <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><b data-i="why.2h">Гарантия</b><p data-i="why.2p">На каждый ноутбук. Если что-то не так — решаем вопрос в магазине.</p></div>
+      <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg><b data-i="why.3h">Вежливая консультация</b><p data-i="why.3p">Поможем выбрать под учёбу, работу, игры или дизайн. Без навязывания и спешки.</p></div>
+      <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2zM12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg><b data-i="why.4h">Торг и бонусы</b><p data-i="why.4p">Цену можно обсудить. Часто дарим аксессуары к покупке.</p></div>
+    </div>
+    <div class="checklist rv" id="checklist"></div>
+  </div>
+</section>
+
+<!-- ================= DELIVERY ================= -->
+<section class="sec" id="delivery" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow" data-i="dl.eye">Доставка и оплата</span><h2 data-i="dl.h2">Привезём куда удобно</h2></div>
+    </div>
+    <div class="deliv">
+      <div class="dv rv"><span class="tag" data-i="dl.1t">Самовывоз</span><b data-i="dl.1h">Рынок Малика, B27</b><p data-i="dl.1p">Приходите, посмотрите и проверьте ноутбук вживую. Подготовим заранее, если напишете.</p><ul><li data-i="dl.1a">Осмотр и тест при вас</li><li data-i="dl.1b">Оплата наличными или картой</li></ul><span class="big">B27</span></div>
+      <div class="dv rv"><span class="tag" data-i="dl.2t">Ташкент</span><b data-i="dl.2h">Курьер или BTS</b><p data-i="dl.2p">Доставим по Ташкенту курьером или через BTS. Оплата при получении после проверки.</p><ul><li data-i="dl.2a">Курьер — в день заказа</li><li data-i="dl.2b">BTS — 1 день</li></ul><span class="big">TAS</span></div>
+      <div class="dv rv"><span class="tag g" data-i="dl.3t">Регионы</span><b data-i="dl.3h">BTS по всему Узбекистану</b><p data-i="dl.3p">Самарканд, Бухара, Фергана, Андижан, Наманган и другие города. Отправляем после предоплаты.</p><ul><li data-i="dl.3a">Перед отправкой — видео ноутбука</li><li data-i="dl.3b">Срок 1–3 дня</li></ul><span class="big">UZ</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap faq">
+    <div class="rv"><span class="eyebrow" data-i="faq.eye">Вопросы</span><h2 data-i="faq.h2" style="margin-top:14px">Частые вопросы</h2></div>
+    <div id="faq" class="rv"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACTS ================= -->
+<section class="sec" id="contacts" style="padding-top:0">
+  <div class="wrap contact">
+    <div class="c-info rv">
+      <div><span class="eyebrow" data-i="ct.eye">Контакты</span><h2 style="margin-top:14px" data-i="ct.h2">Ждём в магазине</h2></div>
+      <div class="c-row"><small data-i="ct.addr">Адрес</small><span data-i="ct.addrv">Ташкент, рынок Малика, павильон B27</span></div>
+      <div class="c-row"><small data-i="ct.phone">Телефон</small><a id="ctPhone1"></a><a id="ctPhone2"></a></div>
+      <div class="c-row"><small data-i="ct.hours">Режим работы</small><span id="ctHours"></span></div>
+      <div class="socials">
+        <a class="btn btn-blue btn-sm" id="ctTg" target="_blank" rel="noopener" data-i="ct.tg">Написать в Telegram</a>
+        <a class="btn btn-ghost btn-sm" id="ctChannel" target="_blank" rel="noopener" data-i="ct.ch">Telegram-канал</a>
+        <a class="btn btn-ghost btn-sm" id="ctIg" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="map rv"><iframe loading="lazy" title="map" src="https://www.google.com/maps?q=Malika+bozori+Tashkent&z=16&output=embed"></iframe></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap ft">
+    <span>© <span id="yr"></span> GOODCENTER B27 · <span data-i="ft.t">Ноутбуки в Ташкенте</span></span>
+    <span data-i="ft.n">Цены в долларах США. Оплата в сумах по курсу дня.</span>
+  </div>
+</footer>
+
+<div class="fab"><a id="fabTg" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13 1.5 11.5c-1-.3-1-1 .2-1.5L20.6 2.9c.9-.3 1.6.2 1.3 1.4Z"/></svg></a></div>
+
+<!-- Cart drawer -->
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer">
+  <div class="dr-hd"><h3 id="drTitle">Заявка</h3><button class="xbtn" id="drX">×</button></div>
+  <div class="dr-body" id="drBody"></div>
+  <div class="dr-ft" id="drFt"></div>
+</aside>
+
+<!-- Product modal -->
+<div class="modal" id="modal"></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+</script>
+<script type="module">
+/* =========================================================
+   НАСТРОЙКИ МАГАЗИНА
+   Контакты взяты из Instagram @goodcenter_b27 и Telegram-канала (15.12.2026).
+   ========================================================= */
+const CONFIG = {
+  phones: ['+998971550360', '+998777127110'],
+  telegramAdmin: 'P712QC',            // куда уходят заявки, пока нет бота
+  telegramChannel: 'good_centerB27',
+  instagram: 'goodcenter_b27',
+  hours: { ru: 'Каждый день, 9:00 – 19:00', uz: 'Har kuni, 9:00 – 19:00' }, // уточнить у владельца
+  ORDER_ENDPOINT: null,               // позже: POST на сервер Telegram-бота
+  SHEET_CSV_URL: null,                // ссылка на опубликованную Google-таблицу (CSV) — тогда каталог берётся оттуда, см. КАК-ОБНОВЛЯТЬ.md
+  freshDays: 3,                       // сколько дней показывать значок «Новое поступление»
+  pageSize: 12
+};
+
+/* ---------- КАТАЛОГ НОУТБУКОВ ----------
+   Чтобы добавить ноутбук — скопируйте строку и поменяйте значения.
+   Чтобы убрать — поставьте status:'sold' (покажется «Продан») или удалите строку.
+   cond:   'new' — новый, 'used' — б/у
+   grade:  для б/у — 'A+' (как новый), 'A' (отличное), 'B' (хорошее)
+   use:    office, study, gaming, design, ultra (лёгкий/тонкий)
+   status: 'stock' — в наличии, 'reserved' — забронирован, 'sold' — продан
+   added:  дата поступления ГГГГ-ММ-ДД
+   body / screen: цвет корпуса и обоев на картинке (пока нет фото)
+   img:    ссылка на фото, например 'photos/macbook-pro-13.jpg' — тогда вместо рисунка будет фото
+   old:    старая цена, если есть скидка
+   ПРИМЕР: цены и конфигурации ниже, кроме MacBook Pro 13 (из канала 13.12.2026), — для вида, замените на реальные. */
+const LAPTOPS = [
+  { id:'mbp13-2017', brand:'Apple', model:'MacBook Pro 13" Retina', cond:'used', grade:'A', use:['office','study','design','ultra'], cpu:'Intel Core i5', ram:'8 GB', ssd:'128 GB NVMe', screen:'13.3" Retina', gpu:'Intel Iris', kit:'Зарядка', price:280, status:'stock', added:'2026-12-13', body:'#c9ccd1', screenA:'#5b2bd6', screenB:'#e0457b', note:'Подсветка клавиатуры, металлический корпус' },
+  { id:'legion-pro7-5090', brand:'Lenovo', model:'Legion Pro 7i Gen 10', cond:'new', use:['gaming','design'], cpu:'Intel Core Ultra 9 275HX', ram:'32 GB DDR5', ssd:'2 TB SSD', screen:'16" 2.5K OLED 240Hz', gpu:'RTX 5090 24 GB', kit:'Коробка, зарядка 400W', price:4290, status:'stock', added:'2026-12-14', body:'#2a2d33', screenA:'#ff3d3d', screenB:'#3d6bff', hit:1 },
+  { id:'elitebook-840-g8', brand:'HP', model:'EliteBook 840 G8', cond:'used', grade:'A+', use:['office','study','ultra'], cpu:'Intel Core i5-1145G7', ram:'16 GB', ssd:'512 GB SSD', screen:'14" FHD IPS', gpu:'Iris Xe', kit:'Зарядка', price:390, status:'stock', added:'2026-12-15', body:'#c3c6cb', screenA:'#0a6cff', screenB:'#38d3ff' },
+  { id:'galaxy-book3-pro', brand:'Samsung', model:'Galaxy Book3 Pro 14', cond:'used', grade:'A+', use:['office','design','ultra'], cpu:'Intel Core i7-1360P', ram:'16 GB', ssd:'512 GB SSD', screen:'14" 3K AMOLED 120Hz', gpu:'Iris Xe', kit:'Зарядка Type-C', price:620, status:'stock', added:'2026-12-15', body:'#d6d8dc', screenA:'#1aa2ff', screenB:'#a1f0ff' },
+  { id:'x1-yoga-g6', brand:'Lenovo', model:'ThinkPad X1 Yoga Gen 6', cond:'used', grade:'A', use:['office','design','ultra'], cpu:'Intel Core i7-1185G7', ram:'16 GB', ssd:'512 GB SSD', screen:'14" FHD+ сенсорный, 360°', gpu:'Iris Xe', kit:'Зарядка, стилус', price:540, status:'stock', added:'2026-12-14', body:'#4a4d53', screenA:'#ff7a1a', screenB:'#ffd37a' },
+  { id:'xps13-9310', brand:'Dell', model:'XPS 13 9310', cond:'used', grade:'A', use:['office','study','ultra'], cpu:'Intel Core i7-1165G7', ram:'16 GB', ssd:'512 GB SSD', screen:'13.4" FHD+', gpu:'Iris Xe', kit:'Зарядка', price:520, status:'stock', added:'2026-12-12', body:'#cfd1d4', screenA:'#ff8a00', screenB:'#ff2d55' },
+  { id:'spectre-x360-14', brand:'HP', model:'Spectre x360 14', cond:'used', grade:'A+', use:['design','office','ultra'], cpu:'Intel Core i7-1255U', ram:'16 GB', ssd:'1 TB SSD', screen:'13.5" 3K2K OLED сенсорный', gpu:'Iris Xe', kit:'Зарядка, стилус', price:780, status:'reserved', added:'2026-12-13', body:'#2b2f3a', screenA:'#d4a05a', screenB:'#3b2a6b' },
+  { id:'surface-laptop-5', brand:'Microsoft', model:'Surface Laptop 5 13.5"', cond:'used', grade:'A+', use:['office','study','ultra'], cpu:'Intel Core i5-1235U', ram:'8 GB', ssd:'256 GB SSD', screen:'13.5" PixelSense сенсорный', gpu:'Iris Xe', kit:'Зарядка', price:470, status:'stock', added:'2026-12-11', body:'#d8d3cc', screenA:'#2f6dff', screenB:'#87b8ff' },
+  { id:'probook-450-g9', brand:'HP', model:'ProBook 450 G9', cond:'new', use:['office','study'], cpu:'Intel Core i5-1235U', ram:'8 GB', ssd:'512 GB SSD', screen:'15.6" FHD IPS', gpu:'Iris Xe', kit:'Коробка, зарядка', price:560, status:'stock', added:'2026-12-10', body:'#b9bcc1', screenA:'#0057ff', screenB:'#00c2ff' },
+  { id:'mba-m2', brand:'Apple', model:'MacBook Air 13" M2', cond:'used', grade:'A+', use:['office','study','design','ultra'], cpu:'Apple M2 8-core', ram:'8 GB', ssd:'256 GB SSD', screen:'13.6" Liquid Retina', gpu:'M2 8-core GPU', kit:'Зарядка', price:690, status:'stock', added:'2026-12-14', body:'#2e3440', screenA:'#2c74ff', screenB:'#b54bff', hit:1 },
+  { id:'victus-15', brand:'HP', model:'Victus 15', cond:'new', use:['gaming','study'], cpu:'AMD Ryzen 5 7535HS', ram:'16 GB', ssd:'512 GB SSD', screen:'15.6" FHD 144Hz', gpu:'RTX 3050 6 GB', kit:'Коробка, зарядка', price:720, old:790, status:'stock', added:'2026-12-12', body:'#1f2a3a', screenA:'#00e0a4', screenB:'#0066ff' },
+  { id:'tuf-a15', brand:'ASUS', model:'TUF Gaming A15', cond:'used', grade:'A', use:['gaming'], cpu:'AMD Ryzen 7 6800H', ram:'16 GB', ssd:'1 TB SSD', screen:'15.6" FHD 144Hz', gpu:'RTX 3060 6 GB', kit:'Зарядка', price:680, status:'stock', added:'2026-12-13', body:'#2b2b2b', screenA:'#ff2a2a', screenB:'#ffb800' },
+  { id:'thinkpad-t14-g2', brand:'Lenovo', model:'ThinkPad T14 Gen 2', cond:'used', grade:'A', use:['office','study'], cpu:'Intel Core i5-1135G7', ram:'16 GB', ssd:'256 GB SSD', screen:'14" FHD IPS', gpu:'Iris Xe', kit:'Зарядка', price:330, status:'stock', added:'2026-12-09', body:'#1d1e20', screenA:'#e2231a', screenB:'#4a4a4a' },
+  { id:'zenbook-14-oled', brand:'ASUS', model:'Zenbook 14 OLED', cond:'new', use:['office','design','ultra'], cpu:'Intel Core Ultra 7 155H', ram:'16 GB LPDDR5X', ssd:'1 TB SSD', screen:'14" 3K OLED 120Hz', gpu:'Intel Arc', kit:'Коробка, зарядка', price:980, status:'stock', added:'2026-12-08', body:'#24324a', screenA:'#7a5cff', screenB:'#00d4ff' },
+  { id:'latitude-5420', brand:'Dell', model:'Latitude 5420', cond:'used', grade:'B', use:['office','study'], cpu:'Intel Core i5-1145G7', ram:'8 GB', ssd:'256 GB SSD', screen:'14" FHD', gpu:'Iris Xe', kit:'Зарядка', price:250, status:'stock', added:'2026-12-07', body:'#26282c', screenA:'#0076ce', screenB:'#54b9ff' },
+  { id:'mbp14-m1pro', brand:'Apple', model:'MacBook Pro 14" M1 Pro', cond:'used', grade:'A', use:['design','office'], cpu:'Apple M1 Pro 8-core', ram:'16 GB', ssd:'512 GB SSD', screen:'14.2" Liquid Retina XDR', gpu:'M1 Pro 14-core', kit:'Зарядка MagSafe', price:1050, status:'sold', added:'2026-12-06', body:'#3a3d42', screenA:'#ff4fd8', screenB:'#4f7bff' }
+];
+
+/* ---------- АКСЕССУАРЫ ----------  цены для вида, замените на реальные */
+const ACCESSORIES = [
+  { id:'bag-15', cat:'bags', name:{ru:'Сумка для ноутбука 15.6"', uz:'Noutbuk sumkasi 15.6"'}, price:15, icon:'bag' },
+  { id:'backpack', cat:'bags', name:{ru:'Рюкзак городской с отделением 16"', uz:'Shahar ryukzagi, 16" bo‘limi bilan'}, price:25, icon:'backpack' },
+  { id:'sleeve-13', cat:'bags', name:{ru:'Чехол-конверт 13–14"', uz:'Konvert g‘ilof 13–14"'}, price:10, icon:'sleeve' },
+  { id:'mbp-case', cat:'bags', name:{ru:'Накладка на MacBook (матовая)', uz:'MacBook uchun qoplama (mat)'}, price:12, icon:'shell' },
+  { id:'mouse-wl', cat:'input', name:{ru:'Беспроводная мышь', uz:'Simsiz sichqoncha'}, price:7, icon:'mouse' },
+  { id:'mouse-game', cat:'input', name:{ru:'Игровая мышь с подсветкой', uz:'Yoritgichli o‘yin sichqonchasi'}, price:15, icon:'mouse' },
+  { id:'kb-cover', cat:'input', name:{ru:'Силиконовая накладка на клавиатуру', uz:'Klaviatura uchun silikon qoplama'}, price:4, icon:'keys' },
+  { id:'charger-tc', cat:'power', name:{ru:'Зарядка Type-C 65W', uz:'Type-C 65W quvvatlagich'}, price:18, icon:'charger' },
+  { id:'charger-hp', cat:'power', name:{ru:'Оригинальная зарядка HP / Dell / Lenovo', uz:'Original quvvatlagich HP / Dell / Lenovo'}, price:20, icon:'charger' },
+  { id:'cool-pad', cat:'stand', name:{ru:'Охлаждающая подставка', uz:'Sovutuvchi taglik'}, price:14, icon:'stand' },
+  { id:'stand-al', cat:'stand', name:{ru:'Алюминиевая подставка', uz:'Alyumin taglik'}, price:12, icon:'stand' },
+  { id:'hub', cat:'power', name:{ru:'USB-C хаб 6 в 1 (HDMI, USB, SD)', uz:'USB-C hab 6 in 1 (HDMI, USB, SD)'}, price:16, icon:'hub' },
+  { id:'clean-kit', cat:'clean', name:{ru:'Набор для чистки экрана', uz:'Ekran tozalash to‘plami'}, price:4, icon:'spray' },
+  { id:'cloth', cat:'clean', name:{ru:'Салфетка из микрофибры', uz:'Mikrofibra salfetka'}, price:1, icon:'cloth' },
+  { id:'film', cat:'clean', name:{ru:'Защитная плёнка на экран', uz:'Ekran himoya plyonkasi'}, price:6, icon:'film' },
+  { id:'ssd-upg', cat:'upgrade', name:{ru:'Апгрейд SSD 512 GB (с установкой)', uz:'SSD 512 GB ga almashtirish (o‘rnatish bilan)'}, price:40, icon:'ssd' },
+  { id:'ram-upg', cat:'upgrade', name:{ru:'Апгрейд ОЗУ +8 GB (с установкой)', uz:'Operativ xotira +8 GB (o‘rnatish bilan)'}, price:25, icon:'ram' }
+];
+
+/* =========================================================
+   ТЕКСТЫ RU / UZ
+   ========================================================= */
+const T = {
+  ru: {
+    'nav.catalog':'Ноутбуки','nav.acc':'Аксессуары','nav.trade':'Трейд-ин','nav.deliv':'Доставка','nav.contacts':'Контакты',
+    'hero.h1':'Ноутбуки, которым <em>можно доверять</em>',
+    'hero.lead':'Новые и б/у в отличном состоянии. Каждый ноутбук проверяем перед продажей, даём гарантию и честно консультируем. Рынок Малика, павильон B27.',
+    'hero.cta1':'Смотреть ноутбуки','hero.cta2':'Обменять свой ноутбук',
+    'hero.s1':'подписчиков в Instagram','hero.s2':'новых ноутбука каждый день','hero.s3v':'BTS','hero.s3':'доставка по всему Узбекистану',
+    'hero.tag1':'Проверено перед продажей','hero.tag1b':'пунктов','hero.tag2':'Только что поступил',
+    'live':n=>`${n} ${plural(n,'ноутбук','ноутбука','ноутбуков')} в наличии сегодня`,
+    'tick.new':'Новое','tick.today':'сегодня',
+    'quiz.eye':'Подбор за 10 секунд','quiz.h2':'Какой ноутбук вам нужен?','quiz.lead':'Выберите задачи и бюджет — покажем подходящие модели из наличия. Не нашли? Напишите, подберём и привезём.',
+    'quiz.q1':'Для чего','quiz.q2':'Бюджет','quiz.q3':'Состояние',
+    'quiz.found':n=>`Нашли ${n} ${plural(n,'вариант','варианта','вариантов')}`,'quiz.none':'Сейчас нет точного совпадения','quiz.sub':'Нажмите на модель, чтобы посмотреть подробнее.',
+    'quiz.nonesub':'Напишите нам — новые ноутбуки приходят каждый день, подберём под ваш бюджет.','quiz.ask':'Попросить подобрать',
+    'use.all':'Все','use.office':'Работа','use.study':'Учёба','use.gaming':'Игры','use.design':'Дизайн и монтаж','use.ultra':'Лёгкие',
+    'bud.any':'Любой','bud.1':'до $400','bud.2':'$400–700','bud.3':'$700–1200','bud.4':'от $1200',
+    'cond.all':'Все','cond.new':'Новые','cond.used':'Б/у','cond.any':'Неважно',
+    'grade.A+':'Б/у · как новый','grade.A':'Б/у · отличное','grade.B':'Б/у · хорошее',
+    'cat.eye':'Каталог · обновляется каждый день','cat.h2':'Ноутбуки в наличии','cat.lead':'Ноутбуки приходят и уходят каждый день. Понравился — бронируйте, отложим для вас.',
+    'cat.more':'Показать ещё','cat.count':n=>`${n} ${plural(n,'модель','модели','моделей')}`,'cat.empty':'Ничего не нашли. Попробуйте изменить фильтры или напишите нам — подберём.',
+    'cat.bargain':'<b>Цена обсуждается.</b> Продавец может уступить или добавить подарок: сумку, мышку или чистящий набор. Спросите при покупке.',
+    'brand.all':'Все бренды','sort.new':'Сначала новые поступления','sort.cheap':'Сначала дешевле','sort.exp':'Сначала дороже',
+    'b.new':'Новый','b.fresh':'Новое поступление','b.sale':'Скидка','b.hit':'Хит',
+    'st.sold':'Продан','st.reserved':'Бронь',
+    'acc.eye':'Всё для ноутбука','acc.h2':'Аксессуары','acc.lead':'Сумки, чехлы, мышки, зарядки, подставки и средства для чистки. Добавьте к ноутбуку и заберите всё сразу.',
+    'acc.all':'Все','acc.bags':'Сумки и чехлы','acc.input':'Мышки','acc.power':'Зарядки и хабы','acc.stand':'Подставки','acc.clean':'Чистка и защита','acc.upgrade':'Апгрейд',
+    'ti.eye':'Трейд-ин','ti.h2':'Сдайте старый — заберите новый','ti.lead':'Приносите свой ноутбук: оценим его, зачтём в стоимость, а вы доплатите разницу. Условия обсуждаем лично, без шаблонов.',
+    'ti.old':'Ваш ноутбук','ti.new':'Новый для вас',
+    'ti.s1':'<b>Отправьте фото и модель</b>Через форму или в Telegram — ответим за 15 минут в рабочее время.',
+    'ti.s2':'<b>Получите предварительную оценку</b>Окончательная цена — после осмотра в магазине.',
+    'ti.s3':'<b>Доплатите разницу</b>И уходите с другим ноутбуком в тот же день.',
+    'ti.fh':'Оценить мой ноутбук','ti.fsub':'Заполните, и заявка откроется в Telegram. Фото приложите там же.',
+    'ti.f1':'Марка и модель','ti.f2':'Год покупки','ti.f3':'Процессор / ОЗУ / диск','ti.f4':'Состояние','ti.f5':'Что хотите взамен',
+    'ti.st1':'Как новый, без царапин','ti.st2':'Есть мелкие потёртости','ti.st3':'Есть дефекты (опишу в чате)','ti.st4':'Не включается',
+    'ti.want0':'Пока не знаю, нужна консультация','ti.want1':'Деньги (выкуп)',
+    'ti.send':'Отправить на оценку','ti.hint':'Нажимая кнопку, вы откроете чат с продавцом. Текст заявки скопируется автоматически.',
+    'f.name':'Ваше имя','f.phone':'Телефон','f.city':'Город / адрес','f.comment':'Комментарий',
+    'why.eye':'Почему GOODCENTER','why.h2':'Низкие цены. Высокое качество.','why.lead':'Мы продаём ноутбуки, которые сами готовы рекомендовать друзьям.',
+    'why.1h':'Низкие цены','why.1p':'Работаем напрямую, без лишних наценок. Б/у ноутбук премиум-класса стоит как новый бюджетный.',
+    'why.2h':'Гарантия','why.2p':'На каждый ноутбук. Если что-то не так — решаем вопрос в магазине.',
+    'why.3h':'Вежливая консультация','why.3p':'Поможем выбрать под учёбу, работу, игры или дизайн. Без навязывания и спешки.',
+    'why.4h':'Торг и бонусы','why.4p':'Цену можно обсудить. Часто дарим аксессуары к покупке.',
+    'check':['Экран и битые пиксели','Аккумулятор и износ','Клавиатура и тачпад','Порты и зарядка','Wi-Fi, Bluetooth, камера','Температура под нагрузкой','SSD и здоровье диска','Чистая Windows / macOS'],
+    'dl.eye':'Доставка и оплата','dl.h2':'Привезём куда удобно',
+    'dl.1t':'Самовывоз','dl.1h':'Рынок Малика, B27','dl.1p':'Приходите, посмотрите и проверьте ноутбук вживую. Подготовим заранее, если напишете.','dl.1a':'Осмотр и тест при вас','dl.1b':'Оплата наличными или картой',
+    'dl.2t':'Ташкент','dl.2h':'Курьер или BTS','dl.2p':'Доставим по Ташкенту курьером или через BTS. Оплата при получении после проверки.','dl.2a':'Курьер — в день заказа','dl.2b':'BTS — 1 день',
+    'dl.3t':'Регионы','dl.3h':'BTS по всему Узбекистану','dl.3p':'Самарканд, Бухара, Фергана, Андижан, Наманган и другие города. Отправляем после предоплаты.','dl.3a':'Перед отправкой — видео ноутбука','dl.3b':'Срок 1–3 дня',
+    'faq.eye':'Вопросы','faq.h2':'Частые вопросы',
+    'faq':[
+      ['Б/у ноутбуки — это надёжно?','Мы берём только ноутбуки в хорошем состоянии и проверяем каждый по 30+ пунктам: экран, батарея, клавиатура, порты, нагрев, диск. На проданный ноутбук действует гарантия магазина.'],
+      ['Можно ли торговаться?','Да. Цена на сайте — ориентир. Продавец может уступить или добавить бонус: сумку, мышку или набор для чистки.'],
+      ['Как работает обмен (трейд-ин)?','Приносите свой ноутбук или присылайте фото. Мы оцениваем его, засчитываем сумму в стоимость другого ноутбука, вы доплачиваете разницу. Условия по договорённости.'],
+      ['Как оплатить, если я из другого города?','Отправляем через BTS по всему Узбекистану после предоплаты. Перед отправкой снимем видео ноутбука, чтобы вы видели его состояние.'],
+      ['Цены в долларах — а платить как?','Можно оплатить в сумах по курсу дня, наличными или картой. Уточните сумму у продавца.'],
+      ['Нужной модели нет в каталоге. Что делать?','Напишите в Telegram: каждый день приходят 2–4 новых ноутбука. Подберём под задачи и бюджет и сообщим, как только появится.']
+    ],
+    'ct.eye':'Контакты','ct.h2':'Ждём в магазине','ct.addr':'Адрес','ct.addrv':'Ташкент, рынок Малика, павильон B27','ct.phone':'Телефон','ct.hours':'Режим работы','ct.tg':'Написать в Telegram','ct.ch':'Telegram-канал',
+    'ft.t':'Ноутбуки в Ташкенте','ft.n':'Цены в долларах США. Оплата в сумах по курсу дня.',
+    'cart.title':'Заявка','cart.empty':'Здесь пока пусто. Добавьте ноутбук или аксессуары.','cart.total':'Итого','cart.go':'Оформить в Telegram','cart.note':'Окончательную цену подтвердит продавец. Возможен торг и бонус.',
+    'cart.del':'Доставка','cart.d1':'Самовывоз — Малика, B27','cart.d1s':'Посмотрите и проверьте на месте','cart.d2':'Курьер по Ташкенту','cart.d2s':'Оплата при получении','cart.d3':'BTS по Ташкенту','cart.d3s':'Оплата при получении','cart.d4':'BTS в другой город','cart.d4s':'Нужна предоплата',
+    'cart.rm':'убрать','cart.added':'Добавлено в заявку','cart.in':'Уже в заявке',
+    'md.cpu':'Процессор','md.ram':'Память','md.ssd':'Накопитель','md.screen':'Экран','md.gpu':'Видеокарта','md.kit':'Комплект','md.cond':'Состояние','md.note':'Цену можно обсудить — продавец может уступить или добавить бонус.',
+    'md.add':'Забронировать','md.ask':'Спросить в Telegram','md.call':'Позвонить','md.added':'В заявке ✓',
+    'msg.order':'Здравствуйте! Хочу оформить заявку с сайта:','msg.ask':'Здравствуйте! Интересует ноутбук с сайта:','msg.trade':'Здравствуйте! Хочу оценить ноутбук для обмена:','msg.pick':'Здравствуйте! Помогите подобрать ноутбук:',
+    'copied':'Текст заявки скопирован — вставьте его в чат Telegram','err.form':'Заполните имя и телефон','sent':'Заявка отправлена! Скоро свяжемся'
+  },
+  uz: {
+    'nav.catalog':'Noutbuklar','nav.acc':'Aksessuarlar','nav.trade':'Trade-in','nav.deliv':'Yetkazish','nav.contacts':'Aloqa',
+    'hero.h1':'Ishonsa bo‘ladigan <em>noutbuklar</em>',
+    'hero.lead':'Yangi va a’lo holatdagi ishlatilgan noutbuklar. Har birini sotishdan oldin tekshiramiz, kafolat beramiz va samimiy maslahat beramiz. Malika bozori, B27 do‘kon.',
+    'hero.cta1':'Noutbuklarni ko‘rish','hero.cta2':'Noutbukimni almashtirish',
+    'hero.s1':'Instagram obunachilari','hero.s2':'har kuni yangi noutbuk','hero.s3v':'BTS','hero.s3':'butun O‘zbekiston bo‘ylab yetkazish',
+    'hero.tag1':'Sotishdan oldin tekshirilgan','hero.tag1b':'band','hero.tag2':'Hozirgina keldi',
+    'live':n=>`Bugun ${n} ta noutbuk mavjud`,
+    'tick.new':'Yangi','tick.today':'bugun',
+    'quiz.eye':'10 soniyada tanlash','quiz.h2':'Sizga qanday noutbuk kerak?','quiz.lead':'Vazifa va byudjetni tanlang — mavjudlaridan mosini ko‘rsatamiz. Topilmadimi? Yozing, topib beramiz.',
+    'quiz.q1':'Nima uchun','quiz.q2':'Byudjet','quiz.q3':'Holati',
+    'quiz.found':n=>`${n} ta variant topildi`,'quiz.none':'Hozircha aniq mos keladigani yo‘q','quiz.sub':'Batafsil ko‘rish uchun modelni bosing.',
+    'quiz.nonesub':'Bizga yozing — har kuni yangi noutbuklar keladi, byudjetingizga mosini topamiz.','quiz.ask':'Tanlashda yordam so‘rash',
+    'use.all':'Hammasi','use.office':'Ish','use.study':'O‘qish','use.gaming':'O‘yinlar','use.design':'Dizayn va montaj','use.ultra':'Yengil',
+    'bud.any':'Farqi yo‘q','bud.1':'$400 gacha','bud.2':'$400–700','bud.3':'$700–1200','bud.4':'$1200 dan',
+    'cond.all':'Hammasi','cond.new':'Yangi','cond.used':'Ishlatilgan','cond.any':'Farqi yo‘q',
+    'grade.A+':'Ishlatilgan · yangidek','grade.A':'Ishlatilgan · a’lo','grade.B':'Ishlatilgan · yaxshi',
+    'cat.eye':'Katalog · har kuni yangilanadi','cat.h2':'Mavjud noutbuklar','cat.lead':'Noutbuklar har kuni keladi va sotiladi. Yoqdimi — bron qiling, siz uchun olib qo‘yamiz.',
+    'cat.more':'Yana ko‘rsatish','cat.count':n=>`${n} ta model`,'cat.empty':'Hech narsa topilmadi. Filtrlarni o‘zgartiring yoki bizga yozing — topib beramiz.',
+    'cat.bargain':'<b>Narx kelishiladi.</b> Sotuvchi chegirma qilishi yoki sovg‘a qo‘shishi mumkin: sumka, sichqoncha yoki tozalash to‘plami. Xarid paytida so‘rang.',
+    'brand.all':'Barcha brendlar','sort.new':'Avval yangi kelganlar','sort.cheap':'Avval arzonlari','sort.exp':'Avval qimmatlari',
+    'b.new':'Yangi','b.fresh':'Yangi keldi','b.sale':'Chegirma','b.hit':'Xit',
+    'st.sold':'Sotildi','st.reserved':'Bron',
+    'acc.eye':'Noutbuk uchun hammasi','acc.h2':'Aksessuarlar','acc.lead':'Sumka, g‘ilof, sichqoncha, quvvatlagich, taglik va tozalash vositalari. Noutbukga qo‘shing va hammasini birga oling.',
+    'acc.all':'Hammasi','acc.bags':'Sumka va g‘iloflar','acc.input':'Sichqonchalar','acc.power':'Quvvatlagich va hablar','acc.stand':'Tagliklar','acc.clean':'Tozalash va himoya','acc.upgrade':'Yangilash',
+    'ti.eye':'Trade-in','ti.h2':'Eskisini topshiring — yangisini oling','ti.lead':'Noutbukingizni olib keling: baholaymiz, narxini hisobga olamiz, siz faqat farqini to‘laysiz. Shartlar shaxsan kelishiladi.',
+    'ti.old':'Sizning noutbukingiz','ti.new':'Siz uchun yangisi',
+    'ti.s1':'<b>Rasm va modelni yuboring</b>Forma yoki Telegram orqali — ish vaqtida 15 daqiqada javob beramiz.',
+    'ti.s2':'<b>Dastlabki baho oling</b>Yakuniy narx do‘konda ko‘rikdan so‘ng.',
+    'ti.s3':'<b>Farqini to‘lang</b>Va o‘sha kuniyoq boshqa noutbuk bilan keting.',
+    'ti.fh':'Noutbukimni baholash','ti.fsub':'To‘ldiring, ariza Telegram’da ochiladi. Rasmlarni o‘sha yerga yuboring.',
+    'ti.f1':'Marka va model','ti.f2':'Sotib olingan yil','ti.f3':'Protsessor / RAM / disk','ti.f4':'Holati','ti.f5':'Evaziga nima kerak',
+    'ti.st1':'Yangidek, tirnalmagan','ti.st2':'Mayda ishqalanishlar bor','ti.st3':'Nuqsonlar bor (chatda yozaman)','ti.st4':'Yonmaydi',
+    'ti.want0':'Bilmayman, maslahat kerak','ti.want1':'Pul (sotib olish)',
+    'ti.send':'Baholashga yuborish','ti.hint':'Tugmani bosib, sotuvchi bilan chat ochiladi. Ariza matni avtomatik nusxalanadi.',
+    'f.name':'Ismingiz','f.phone':'Telefon','f.city':'Shahar / manzil','f.comment':'Izoh',
+    'why.eye':'Nega GOODCENTER','why.h2':'Arzon narx. Yuqori sifat.','why.lead':'Biz do‘stlarimizga o‘zimiz tavsiya qiladigan noutbuklarni sotamiz.',
+    'why.1h':'Arzon narxlar','why.1p':'To‘g‘ridan-to‘g‘ri ishlaymiz, ortiqcha ustamasiz. Premium ishlatilgan noutbuk yangi arzon noutbuk narxida.',
+    'why.2h':'Kafolat','why.2p':'Har bir noutbukka. Muammo bo‘lsa — do‘konda hal qilamiz.',
+    'why.3h':'Samimiy maslahat','why.3p':'O‘qish, ish, o‘yin yoki dizayn uchun tanlashga yordam beramiz. Majburlashsiz va shoshilmasdan.',
+    'why.4h':'Savdolashish va bonuslar','why.4p':'Narxni kelishish mumkin. Ko‘pincha xaridga aksessuar sovg‘a qilamiz.',
+    'check':['Ekran va o‘lik piksellar','Batareya va eskirish','Klaviatura va tachpad','Portlar va quvvatlash','Wi-Fi, Bluetooth, kamera','Yuklamadagi harorat','SSD holati','Toza Windows / macOS'],
+    'dl.eye':'Yetkazish va to‘lov','dl.h2':'Qulay joyga yetkazamiz',
+    'dl.1t':'Olib ketish','dl.1h':'Malika bozori, B27','dl.1p':'Keling, noutbukni jonli ko‘ring va tekshiring. Oldindan yozsangiz, tayyorlab qo‘yamiz.','dl.1a':'Ko‘rik va test sizning oldingizda','dl.1b':'Naqd yoki karta orqali to‘lov',
+    'dl.2t':'Toshkent','dl.2h':'Kuryer yoki BTS','dl.2p':'Toshkent bo‘ylab kuryer yoki BTS orqali yetkazamiz. To‘lov tekshirgandan keyin.','dl.2a':'Kuryer — buyurtma kuni','dl.2b':'BTS — 1 kun',
+    'dl.3t':'Viloyatlar','dl.3h':'BTS butun O‘zbekiston bo‘ylab','dl.3p':'Samarqand, Buxoro, Farg‘ona, Andijon, Namangan va boshqa shaharlar. Oldindan to‘lovdan keyin jo‘natamiz.','dl.3a':'Jo‘natishdan oldin noutbuk videosi','dl.3b':'Muddat 1–3 kun',
+    'faq.eye':'Savollar','faq.h2':'Ko‘p beriladigan savollar',
+    'faq':[
+      ['Ishlatilgan noutbuk ishonchlimi?','Faqat yaxshi holatdagi noutbuklarni olamiz va har birini 30+ band bo‘yicha tekshiramiz: ekran, batareya, klaviatura, portlar, qizish, disk. Sotilgan noutbukka do‘kon kafolati beriladi.'],
+      ['Savdolashsa bo‘ladimi?','Ha. Saytdagi narx — mo‘ljal. Sotuvchi chegirma qilishi yoki bonus qo‘shishi mumkin: sumka, sichqoncha yoki tozalash to‘plami.'],
+      ['Almashtirish (trade-in) qanday ishlaydi?','Noutbukingizni olib keling yoki rasmini yuboring. Biz uni baholaymiz, summasini boshqa noutbuk narxiga hisoblaymiz, siz farqini to‘laysiz. Shartlar kelishuv asosida.'],
+      ['Boshqa shahardan qanday to‘layman?','Oldindan to‘lovdan keyin BTS orqali butun O‘zbekistonga jo‘natamiz. Jo‘natishdan oldin noutbuk videosini olamiz.'],
+      ['Narxlar dollarda — qanday to‘lanadi?','Kunlik kurs bo‘yicha so‘mda, naqd yoki karta orqali to‘lash mumkin. Summani sotuvchidan aniqlang.'],
+      ['Kerakli model katalogda yo‘q. Nima qilay?','Telegram’da yozing: har kuni 2–4 ta yangi noutbuk keladi. Vazifa va byudjetga mosini topib, kelishi bilan xabar beramiz.']
+    ],
+    'ct.eye':'Aloqa','ct.h2':'Do‘konda kutamiz','ct.addr':'Manzil','ct.addrv':'Toshkent, Malika bozori, B27 do‘kon','ct.phone':'Telefon','ct.hours':'Ish vaqti','ct.tg':'Telegram’da yozish','ct.ch':'Telegram kanal',
+    'ft.t':'Toshkentda noutbuklar','ft.n':'Narxlar AQSh dollarida. To‘lov kunlik kurs bo‘yicha so‘mda.',
+    'cart.title':'Ariza','cart.empty':'Hozircha bo‘sh. Noutbuk yoki aksessuar qo‘shing.','cart.total':'Jami','cart.go':'Telegram’da rasmiylashtirish','cart.note':'Yakuniy narxni sotuvchi tasdiqlaydi. Savdolashish va bonus mumkin.',
+    'cart.del':'Yetkazish','cart.d1':'Olib ketish — Malika, B27','cart.d1s':'Joyida ko‘rib tekshiring','cart.d2':'Toshkent bo‘ylab kuryer','cart.d2s':'Qabul qilganda to‘lov','cart.d3':'Toshkent bo‘ylab BTS','cart.d3s':'Qabul qilganda to‘lov','cart.d4':'Boshqa shaharga BTS','cart.d4s':'Oldindan to‘lov kerak',
+    'cart.rm':'olib tashlash','cart.added':'Arizaga qo‘shildi','cart.in':'Allaqachon arizada',
+    'md.cpu':'Protsessor','md.ram':'Xotira','md.ssd':'Disk','md.screen':'Ekran','md.gpu':'Videokarta','md.kit':'To‘plam','md.cond':'Holati','md.note':'Narxni kelishish mumkin — sotuvchi chegirma yoki bonus berishi mumkin.',
+    'md.add':'Bron qilish','md.ask':'Telegram’da so‘rash','md.call':'Qo‘ng‘iroq','md.added':'Arizada ✓',
+    'msg.order':'Assalomu alaykum! Saytdan ariza:','msg.ask':'Assalomu alaykum! Saytdagi noutbuk qiziqtirdi:','msg.trade':'Assalomu alaykum! Almashtirish uchun noutbukni baholamoqchiman:','msg.pick':'Assalomu alaykum! Noutbuk tanlashga yordam bering:',
+    'copied':'Ariza matni nusxalandi — Telegram chatiga joylashtiring','err.form':'Ism va telefonni kiriting','sent':'Ariza yuborildi! Tez orada bog‘lanamiz'
+  }
+};
+
+/* ========================================================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+let lang = localStorage.getItem('gc_lang') || 'ru';
+const t = (k, ...a) => { const v = T[lang][k] ?? T.ru[k] ?? k; return typeof v === 'function' ? v(...a) : v; };
+function plural(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c; }
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const usd = n => '$' + Number(n).toLocaleString('en-US');
+const tgLink = () => `https://t.me/${CONFIG.telegramAdmin}`;
+const phoneFmt = p => p.replace(/^\+998(\d{2})(\d{3})(\d{2})(\d{2})$/, '+998 $1 $2 $3 $4');
+
+/* Ташкентская дата (для «новых поступлений») */
+const tashToday = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Tashkent' }));
+const daysAgo = d => { const a = new Date(d + 'T00:00:00'); const b = tashToday(); b.setHours(0,0,0,0); return Math.round((b - a) / 864e5); };
+const isFresh = p => p.added && daysAgo(p.added) <= CONFIG.freshDays && daysAgo(p.added) >= 0;
+const available = p => p.status !== 'sold';
+
+/* ---------- SVG-рисунок ноутбука (пока нет фото) ---------- */
+function laptopSVG(p, w = 320) {
+  const id = 'g' + Math.random().toString(36).slice(2, 8);
+  const body = p.body || '#c4c7cc', a = p.screenA || '#4d8dff', b = p.screenB || '#b18cff';
+  const gaming = (p.use || []).includes('gaming');
+  const label = (p.brand || '').toUpperCase();
+  return `<svg viewBox="0 0 320 230" width="${w}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
+      <radialGradient id="${id}r" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${body}"/><stop offset="1" stop-color="${shade(body,-.35)}"/></linearGradient>
+      <filter id="${id}f" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+    </defs>
+    <ellipse cx="160" cy="214" rx="140" ry="9" fill="#000" opacity=".55" filter="url(#${id}f)"/>
+    ${gaming ? `<ellipse cx="160" cy="205" rx="120" ry="7" fill="${a}" opacity=".45" filter="url(#${id}f)"/>` : ''}
+    <rect x="52" y="14" width="216" height="146" rx="9" fill="${shade(body,-.55)}"/>
+    <rect x="58" y="20" width="204" height="134" rx="4" fill="#06070a"/>
+    <rect x="62" y="24" width="196" height="126" rx="2" fill="url(#${id}s)"/>
+    <path d="M62 120 C 110 80, 170 150, 258 90 L258 150 L62 150Z" fill="#000" opacity=".22"/>
+    <path d="M62 60 C 120 30, 180 110, 258 50 L258 24 L62 24Z" fill="#fff" opacity=".1"/>
+    <rect x="62" y="24" width="196" height="126" fill="url(#${id}r)"/>
+    <text x="160" y="92" text-anchor="middle" font-family="Sora, Arial" font-weight="700" font-size="15" letter-spacing="3" fill="#fff" opacity=".9">${esc(label)}</text>
+    <path d="M30 164 L290 164 L304 196 Q305 200 300 200 L20 200 Q15 200 16 196 Z" fill="url(#${id}b)"/>
+    <path d="M30 164 L290 164 L292 168 L28 168Z" fill="#fff" opacity=".22"/>
+    ${Array.from({length:4},(_,r)=>`<rect x="${58 - r*4}" y="${171 + r*6}" width="${204 + r*8}" height="3.2" rx="1.2" fill="#000" opacity="${gaming ? .55 : .28}"/>`).join('')}
+    ${gaming ? Array.from({length:4},(_,r)=>`<rect x="${58 - r*4}" y="${171 + r*6}" width="${204 + r*8}" height="1" fill="${a}" opacity=".8"/>`).join('') : ''}
+    <rect x="132" y="194" width="56" height="4" rx="2" fill="#000" opacity=".15"/>
+    <path d="M16 196 Q15 204 24 204 L296 204 Q305 204 304 196 Z" fill="${shade(body,-.5)}"/>
+  </svg>`;
+}
+function shade(hex, k) {
+  const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255;
+  const f = v => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k)));
+  return '#' + [f(r), f(g), f(b)].map(v => v.toString(16).padStart(2, '0')).join('');
+}
+const pic = p => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.brand + ' ' + p.model)}" loading="lazy"/>` : laptopSVG(p);
+
+/* ---------- Иконки аксессуаров ---------- */
+const ACC_ICON = {
+  bag:'<rect x="10" y="22" width="60" height="40" rx="6"/><path d="M28 22v-6a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v6M10 36h60"/>',
+  backpack:'<rect x="18" y="18" width="44" height="48" rx="12"/><path d="M30 18v-4a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v4M26 44h28v14H26z"/>',
+  sleeve:'<rect x="8" y="20" width="64" height="42" rx="6"/><path d="M8 32h64"/><circle cx="40" cy="26" r="2"/>',
+  shell:'<rect x="10" y="16" width="60" height="44" rx="5"/><circle cx="40" cy="38" r="6"/>',
+  mouse:'<rect x="26" y="10" width="28" height="54" rx="14"/><path d="M40 10v16M26 28h28"/>',
+  keys:'<rect x="6" y="24" width="68" height="34" rx="5"/><path d="M14 33h6M24 33h6M34 33h6M44 33h6M54 33h6M16 42h6M26 42h6M36 42h6M46 42h6M24 50h32"/>',
+  charger:'<rect x="14" y="26" width="30" height="24" rx="4"/><path d="M44 38h10a8 8 0 0 1 8 8v8M58 54h8M22 26v-8M36 26v-8"/>',
+  stand:'<path d="M8 50 L56 22 L72 22 L72 26 L24 56 Z"/><path d="M24 56 L24 64 M60 34 L60 64"/>',
+  hub:'<rect x="10" y="30" width="54" height="18" rx="6"/><path d="M64 39h10M18 36v6M26 36v6M36 36v6M46 36h8v6h-8z"/>',
+  spray:'<rect x="26" y="28" width="22" height="36" rx="4"/><path d="M30 28v-8h14v8M44 18h8l4-4M56 18l6 2M56 18l6-4"/>',
+  cloth:'<path d="M14 20 L60 14 L66 56 L20 62 Z"/><path d="M24 30l30-4M26 40l30-4M28 50l30-4" opacity=".5"/>',
+  film:'<rect x="12" y="16" width="56" height="40" rx="3"/><path d="M22 26l14-6M22 38l26-12M34 46l22-10"/>',
+  ssd:'<rect x="8" y="26" width="64" height="24" rx="3"/><path d="M14 50v6M20 50v6M26 50v6M32 50v6"/><rect x="18" y="32" width="16" height="12" rx="1"/><rect x="42" y="32" width="22" height="12" rx="1"/>',
+  ram:'<rect x="6" y="26" width="68" height="22" rx="2"/><path d="M12 48v6M18 48v6M24 48v6M30 48v6M50 48v6M56 48v6M62 48v6M68 48v6"/><rect x="12" y="31" width="10" height="12"/><rect x="27" y="31" width="10" height="12"/><rect x="43" y="31" width="10" height="12"/><rect x="58" y="31" width="10" height="12"/>'
+};
+const accSVG = a => a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy"/>` : `<svg viewBox="0 0 80 76" fill="none" stroke="#8fb6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ACC_ICON[a.icon] || ACC_ICON.bag}</svg>`;
+
+/* =========================================================
+   Загрузка каталога из Google-таблицы (необязательно)
+   ========================================================= */
+function parseCSV(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const head = rows.shift().map(h => h.trim());
+  return rows.filter(r => r.some(Boolean)).map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || '').trim()])));
+}
+async function loadSheet() {
+  if (!CONFIG.SHEET_CSV_URL) return;
+  try {
+    const res = await fetch(CONFIG.SHEET_CSV_URL, { cache: 'no-store' });
+    if (!res.ok) throw 0;
+    const items = parseCSV(await res.text()).filter(r => r.model).map((r, i) => ({
+      ...r, id: r.id || 'row' + i, use: (r.use || '').split(/[;\s]+/).filter(Boolean),
+      price: +r.price || 0, old: +r.old || undefined, hit: r.hit === '1', status: r.status || 'stock', cond: r.cond || 'used'
+    }));
+    if (items.length) { LAPTOPS.length = 0; LAPTOPS.push(...items); }
+  } catch (e) { console.warn('Таблица не загрузилась, показываю каталог из файла', e); }
+}
+
+/* =========================================================
+   Каталог
+   ========================================================= */
+const F = { cond: 'all', use: 'all', brand: 'all', sort: 'new', q: '', shown: CONFIG.pageSize };
+const sortFn = {
+  new: (a, b) => (b.status !== 'sold') - (a.status !== 'sold') || (b.added || '').localeCompare(a.added || '') || (b.hit || 0) - (a.hit || 0),
+  cheap: (a, b) => (b.status !== 'sold') - (a.status !== 'sold') || a.price - b.price,
+  exp: (a, b) => (b.status !== 'sold') - (a.status !== 'sold') || b.price - a.price
+};
+const KIT_UZ = { 'Зарядка':'Quvvatlagich', 'зарядка':'quvvatlagich', 'Коробка':'Quti', 'стилус':'stilus' };
+const kitTxt = k => lang === 'uz' && k ? k.replace(/Зарядка|зарядка|Коробка|стилус/g, w => KIT_UZ[w]) : k;
+function condLabel(p) { return p.cond === 'new' ? t('b.new') : t('grade.' + (p.grade || 'A')); }
+function filtered() {
+  const q = F.q.toLowerCase().trim();
+  return LAPTOPS.filter(p =>
+    (F.cond === 'all' || p.cond === F.cond) &&
+    (F.use === 'all' || (p.use || []).includes(F.use)) &&
+    (F.brand === 'all' || p.brand === F.brand) &&
+    (!q || [p.brand, p.model, p.cpu, p.ram, p.ssd, p.gpu, p.screen].join(' ').toLowerCase().includes(q))
+  ).sort(sortFn[F.sort]);
+}
+function cardHTML(p) {
+  const inCart = cart.some(c => c.id === p.id);
+  const badges = [
+    p.cond === 'new' ? `<span class="bdg new">${t('b.new')}</span>` : `<span class="bdg used">${t('grade.' + (p.grade || 'A'))}</span>`,
+    isFresh(p) && available(p) ? `<span class="bdg fresh">${t('b.fresh')}</span>` : '',
+    p.old && available(p) ? `<span class="bdg sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : ''
+  ].join('');
+  const stamp = p.status === 'sold' ? `<span class="stamp">${t('st.sold')}</span>` : p.status === 'reserved' ? `<span class="stamp res">${t('st.reserved')}</span>` : '';
+  return `<article class="card ${p.status === 'sold' ? 'sold' : ''}" data-id="${esc(p.id)}">
+    <div class="pic"><div class="badges">${badges}</div>${stamp}${pic(p)}</div>
+    <div class="body">
+      <span class="brand">${esc(p.brand)}</span>
+      <h3>${esc(p.model)}</h3>
+      <div class="specs">${[p.cpu, p.ram, p.ssd, p.gpu, p.screen].filter(Boolean).map(s => `<span>${esc(s)}</span>`).join('')}</div>
+      <div class="foot">
+        <div class="price">${p.old && available(p) ? `<s>${usd(p.old)}</s>` : ''}<b>${usd(p.price)}</b></div>
+        ${p.status === 'stock' ? `<button class="add ${inCart ? 'in' : ''}" data-add="${esc(p.id)}" aria-label="add">${inCart ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>'}</button>` : ''}
+      </div>
+    </div>
+  </article>`;
+}
+function renderCatalog() {
+  const list = filtered();
+  const vis = list.slice(0, F.shown);
+  $('#grid').innerHTML = vis.length ? vis.map(cardHTML).join('') : `<div class="empty">${t('cat.empty')}</div>`;
+  $('#catCount').textContent = t('cat.count', list.filter(available).length);
+  $('#moreBtn').style.display = list.length > F.shown ? '' : 'none';
+}
+function renderFilters() {
+  const cnt = c => LAPTOPS.filter(p => available(p) && (c === 'all' || p.cond === c)).length;
+  $('#fCond').innerHTML = ['all', 'new', 'used'].map(c => `<button data-c="${c}" class="${F.cond === c ? 'on' : ''}">${t('cond.' + c)} <small>${cnt(c)}</small></button>`).join('');
+  $('#fUse').innerHTML = ['all', 'office', 'study', 'gaming', 'design', 'ultra'].map(u => `<button class="chip ${F.use === u ? 'on' : ''}" data-u="${u}">${t('use.' + u)}</button>`).join('');
+  const brands = [...new Set(LAPTOPS.map(p => p.brand))].sort();
+  $('#fBrand').innerHTML = `<option value="all">${t('brand.all')}</option>` + brands.map(b => `<option ${F.brand === b ? 'selected' : ''}>${esc(b)}</option>`).join('');
+  $('#fSort').innerHTML = ['new', 'cheap', 'exp'].map(s => `<option value="${s}" ${F.sort === s ? 'selected' : ''}>${t('sort.' + s)}</option>`).join('');
+}
+$('#fCond').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; F.cond = b.dataset.c; F.shown = CONFIG.pageSize; renderFilters(); renderCatalog(); });
+$('#fUse').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; F.use = b.dataset.u; F.shown = CONFIG.pageSize; renderFilters(); renderCatalog(); });
+$('#fBrand').addEventListener('change', e => { F.brand = e.target.value; renderCatalog(); });
+$('#fSort').addEventListener('change', e => { F.sort = e.target.value; renderCatalog(); });
+$('#fSearch').addEventListener('input', e => { F.q = e.target.value; F.shown = CONFIG.pageSize; renderCatalog(); });
+$('#moreBtn').addEventListener('click', () => { F.shown += CONFIG.pageSize; renderCatalog(); });
+$('#grid').addEventListener('click', e => {
+  const add = e.target.closest('[data-add]');
+  if (add) { e.stopPropagation(); addToCart(add.dataset.add, 'laptop'); return; }
+  const card = e.target.closest('.card');
+  if (card && !card.classList.contains('sold')) openModal(card.dataset.id);
+});
+
+/* =========================================================
+   Подбор (квиз)
+   ========================================================= */
+const Q = { use: 'office', bud: 'any', cond: 'any' };
+const BUD = { any: [0, 1e9], 1: [0, 400], 2: [400, 700], 3: [700, 1200], 4: [1200, 1e9] };
+function renderQuiz() {
+  $('#qUse').innerHTML = ['office', 'study', 'gaming', 'design', 'ultra'].map(u => `<button class="chip ${Q.use === u ? 'on' : ''}" data-v="${u}">${t('use.' + u)}</button>`).join('');
+  $('#qBudget').innerHTML = ['any', '1', '2', '3', '4'].map(b => `<button class="chip ${Q.bud === b ? 'on' : ''}" data-v="${b}">${t(b === 'any' ? 'bud.any' : 'bud.' + b)}</button>`).join('');
+  $('#qCond').innerHTML = ['any', 'new', 'used'].map(c => `<button class="chip ${Q.cond === c ? 'on' : ''}" data-v="${c}">${t('cond.' + c)}</button>`).join('');
+  const [lo, hi] = BUD[Q.bud];
+  const res = LAPTOPS.filter(p => available(p) && (p.use || []).includes(Q.use) && p.price >= lo && p.price < hi && (Q.cond === 'any' || p.cond === Q.cond))
+    .sort((a, b) => a.price - b.price).slice(0, 4);
+  $('#qTitle').textContent = res.length ? t('quiz.found', res.length) : t('quiz.none');
+  $('#qSub').textContent = res.length ? t('quiz.sub') : t('quiz.nonesub');
+  $('#qList').innerHTML = res.length
+    ? res.map(p => `<div class="q-item" data-id="${esc(p.id)}"><div class="pic">${pic(p)}</div><div><b>${esc(p.brand)} ${esc(p.model)}</b><small>${esc([p.cpu, p.ram, p.ssd].join(' · '))} · ${condLabel(p)}</small></div><span class="pr">${usd(p.price)}</span></div>`).join('')
+    : `<div><a class="btn btn-blue" id="qAsk" target="_blank" rel="noopener" href="${tgLink()}">${t('quiz.ask')}</a></div>`;
+  const ask = $('#qAsk');
+  if (ask) ask.onclick = () => copyText(`${t('msg.pick')}\n• ${t('quiz.q1')}: ${t('use.' + Q.use)}\n• ${t('quiz.q2')}: ${t(Q.bud === 'any' ? 'bud.any' : 'bud.' + Q.bud)}\n• ${t('quiz.q3')}: ${t('cond.' + Q.cond)}`);
+}
+$('#qUse').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { Q.use = b.dataset.v; renderQuiz(); } });
+$('#qBudget').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { Q.bud = b.dataset.v; renderQuiz(); } });
+$('#qCond').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { Q.cond = b.dataset.v; renderQuiz(); } });
+$('#qList').addEventListener('click', e => { const it = e.target.closest('.q-item'); if (it) openModal(it.dataset.id); });
+
+/* =========================================================
+   Аксессуары
+   ========================================================= */
+let accCat = 'all';
+function renderAcc() {
+  $('#accTabs').innerHTML = ['all', 'bags', 'input', 'power', 'stand', 'clean', 'upgrade'].map(c => `<button class="chip ${accCat === c ? 'on' : ''}" data-c="${c}">${t('acc.' + c)}</button>`).join('');
+  $('#accGrid').innerHTML = ACCESSORIES.filter(a => accCat === 'all' || a.cat === accCat).map(a => {
+    const inCart = cart.some(c => c.id === a.id);
+    return `<div class="acc"><div class="ic">${accSVG(a)}</div><small>${t('acc.' + a.cat)}</small><b>${esc(a.name[lang] || a.name.ru)}</b>
+      <div class="foot"><span>${usd(a.price)}</span><button class="add ${inCart ? 'in' : ''}" data-acc="${a.id}" aria-label="add">${inCart ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>'}</button></div></div>`;
+  }).join('');
+}
+$('#accTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { accCat = b.dataset.c; renderAcc(); } });
+$('#accGrid').addEventListener('click', e => { const b = e.target.closest('[data-acc]'); if (b) addToCart(b.dataset.acc, 'acc'); });
+
+/* =========================================================
+   Заявка (корзина)
+   ========================================================= */
+let cart = JSON.parse(localStorage.getItem('gc_cart') || '[]');
+let delivery = 'pickup';
+const findItem = c => c.type === 'laptop' ? LAPTOPS.find(p => p.id === c.id) : ACCESSORIES.find(a => a.id === c.id);
+const itemName = (it, c) => c.type === 'laptop' ? `${it.brand} ${it.model}` : (it.name[lang] || it.name.ru);
+function saveCart() { cart = cart.filter(c => { const it = findItem(c); return it && (c.type !== 'laptop' || it.status === 'stock'); }); localStorage.setItem('gc_cart', JSON.stringify(cart)); }
+function addToCart(id, type) {
+  const ex = cart.find(c => c.id === id);
+  if (ex) { if (type === 'acc') ex.q++; else { toast(t('cart.in')); openCart(); return; } }
+  else cart.push({ id, type, q: 1 });
+  saveCart(); updateCartUI(); toast(t('cart.added'));
+}
+function updateCartUI() {
+  const n = cart.reduce((s, c) => s + c.q, 0);
+  $('#cartN').textContent = n; $('#cartN').classList.toggle('on', n > 0);
+  renderCatalog(); renderAcc(); renderCart();
+}
+function renderCart() {
+  $('#drTitle').textContent = t('cart.title');
+  if (!cart.length) { $('#drBody').innerHTML = `<div class="dr-empty">${t('cart.empty')}</div>`; $('#drFt').innerHTML = ''; return; }
+  $('#drBody').innerHTML = cart.map(c => {
+    const it = findItem(c);
+    const sub = c.type === 'laptop' ? `${condLabel(it)} · ${it.cpu}` : t('acc.' + it.cat);
+    return `<div class="ci"><div class="pic">${c.type === 'laptop' ? pic(it) : accSVG(it)}</div><div><b>${esc(itemName(it, c))}</b><small>${esc(sub)}</small></div>
+      <div class="r"><span>${usd(it.price * c.q)}</span>${c.type === 'acc' ? `<div class="qty"><button data-m="${c.id}">−</button><em>${c.q}</em><button data-p="${c.id}">+</button></div>` : `<button class="rm" data-rm="${c.id}">${t('cart.rm')}</button>`}</div></div>`;
+  }).join('') + `
+    <div class="fld" style="margin-top:8px"><label>${t('cart.del')}</label>
+      <div class="opts">${[['pickup', 'd1'], ['courier', 'd2'], ['bts', 'd3'], ['region', 'd4']].map(([v, k]) => `<label class="opt"><input type="radio" name="dl" value="${v}" ${delivery === v ? 'checked' : ''}/><span><b>${t('cart.' + k)}</b><small>${t('cart.' + k + 's')}</small></span></label>`).join('')}</div>
+    </div>
+    <div class="f2"><div class="fld"><label>${t('f.name')}</label><input id="cName" value="${esc(localStorage.getItem('gc_name') || '')}"/></div>
+    <div class="fld"><label>${t('f.phone')}</label><input id="cPhone" type="tel" placeholder="+998 __ ___ __ __" value="${esc(localStorage.getItem('gc_phone') || '')}"/></div></div>
+    ${delivery !== 'pickup' ? `<div class="fld"><label>${t('f.city')}</label><input id="cAddr" value="${esc(localStorage.getItem('gc_addr') || '')}"/></div>` : ''}
+    <div class="fld"><label>${t('f.comment')}</label><textarea id="cComment"></textarea></div>`;
+  const total = cart.reduce((s, c) => s + findItem(c).price * c.q, 0);
+  $('#drFt').innerHTML = `<div class="tot"><span>${t('cart.total')}</span><b>${usd(total)}</b></div><small style="color:var(--faint);font-size:12px">${t('cart.note')}</small><button class="btn btn-blue" id="cGo">${t('cart.go')}</button>`;
+  $('#cGo').onclick = checkout;
+}
+$('#drBody').addEventListener('click', e => {
+  const m = e.target.closest('[data-m]'), p = e.target.closest('[data-p]'), r = e.target.closest('[data-rm]');
+  if (p) cart.find(c => c.id === p.dataset.p).q++;
+  else if (m) { const c = cart.find(c => c.id === m.dataset.m); c.q--; if (c.q < 1) cart = cart.filter(x => x !== c); }
+  else if (r) cart = cart.filter(c => c.id !== r.dataset.rm);
+  else return;
+  saveCart(); updateCartUI();
+});
+$('#drBody').addEventListener('change', e => { if (e.target.name === 'dl') { keepForm(); delivery = e.target.value; renderCart(); } });
+function keepForm() { ['Name', 'Phone', 'Addr'].forEach(k => { const el = $('#c' + k); if (el) localStorage.setItem('gc_' + k.toLowerCase(), el.value); }); }
+async function checkout() {
+  keepForm();
+  const name = $('#cName').value.trim(), phone = $('#cPhone').value.trim();
+  if (!name || phone.replace(/\D/g, '').length < 9) { toast(t('err.form')); (!name ? $('#cName') : $('#cPhone')).classList.add('err'); return; }
+  const lines = cart.map(c => { const it = findItem(c); return `• ${itemName(it, c)}${c.q > 1 ? ' ×' + c.q : ''} — ${usd(it.price * c.q)}`; });
+  const total = cart.reduce((s, c) => s + findItem(c).price * c.q, 0);
+  const dk = { pickup: 'd1', courier: 'd2', bts: 'd3', region: 'd4' }[delivery];
+  const addr = $('#cAddr')?.value.trim(), comment = $('#cComment').value.trim();
+  const text = [t('msg.order'), ...lines, `${t('cart.total')}: ${usd(total)}`, '', `${t('cart.del')}: ${t('cart.' + dk)}`, addr ? `${t('f.city')}: ${addr}` : '', `${t('f.name')}: ${name}`, `${t('f.phone')}: ${phone}`, comment ? `${t('f.comment')}: ${comment}` : ''].filter((l, i, a) => l || a[i - 1]).join('\n');
+  await send({ type: 'order', name, phone, delivery, address: addr, comment, items: cart, total, text });
+}
+async function send(payload) {
+  if (CONFIG.ORDER_ENDPOINT) {
+    try {
+      const r = await fetch(CONFIG.ORDER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      if (r.ok) { toast(t('sent')); return true; }
+    } catch (e) {}
+  }
+  await copyText(payload.text);
+  window.open(tgLink(), '_blank', 'noopener');
+  return true;
+}
+async function copyText(s) {
+  try { await navigator.clipboard.writeText(s); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
+  toast(t('copied'));
+}
+function openCart() { renderCart(); $('#drawer').classList.add('on'); $('#ov').classList.add('on'); document.body.classList.add('locked'); }
+function closeAll() { $('#drawer').classList.remove('on'); $('#modal').classList.remove('on'); $('#ov').classList.remove('on'); document.body.classList.remove('locked'); }
+$('#cartBtn').onclick = openCart;
+$('#drX').onclick = closeAll;
+$('#ov').onclick = closeAll;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+
+/* =========================================================
+   Карточка ноутбука
+   ========================================================= */
+function openModal(id) {
+  const p = LAPTOPS.find(x => x.id === id); if (!p) return;
+  const inCart = cart.some(c => c.id === p.id);
+  const rows = [['md.cond', condLabel(p)], ['md.cpu', p.cpu], ['md.ram', p.ram], ['md.ssd', p.ssd], ['md.screen', p.screen], ['md.gpu', p.gpu], ['md.kit', kitTxt(p.kit)]].filter(r => r[1]);
+  $('#modal').innerHTML = `<div class="md"><button class="xbtn" data-close>×</button>
+    <div class="md-pic"><div class="badges">${p.cond === 'new' ? `<span class="bdg new">${t('b.new')}</span>` : `<span class="bdg used">${t('grade.' + (p.grade || 'A'))}</span>`}${isFresh(p) ? `<span class="bdg fresh">${t('b.fresh')}</span>` : ''}</div>${pic(p)}</div>
+    <div class="md-info">
+      <span class="eyebrow">${esc(p.brand)}</span>
+      <h3>${esc(p.model)}</h3>
+      ${p.note ? `<p style="color:var(--dim);font-size:14px">${esc(p.note)}</p>` : ''}
+      <div class="spec-tbl">${rows.map(([k, v]) => `<div><span>${t(k)}</span>${esc(v)}</div>`).join('')}</div>
+      <div class="md-price"><b>${usd(p.price)}</b>${p.old ? `<s>${usd(p.old)}</s>` : ''}${p.status === 'reserved' ? `<span class="bdg" style="color:var(--gold)">${t('st.reserved')}</span>` : ''}</div>
+      <span class="md-note">${t('md.note')}</span>
+      <div class="md-cta">
+        ${p.status === 'stock' ? `<button class="btn btn-main" data-book>${inCart ? t('md.added') : t('md.add')}</button>` : ''}
+        <button class="btn btn-blue" data-ask>${t('md.ask')}</button>
+        <a class="btn btn-ghost" href="tel:${CONFIG.phones[0]}">${t('md.call')}</a>
+      </div>
+    </div></div>`;
+  $('#modal').querySelector('[data-close]').onclick = closeAll;
+  const bk = $('#modal').querySelector('[data-book]');
+  if (bk) bk.onclick = () => { closeAll(); addToCart(p.id, 'laptop'); setTimeout(openCart, 250); };
+  $('#modal').querySelector('[data-ask]').onclick = () => send({ type: 'question', id: p.id, text: `${t('msg.ask')}\n${p.brand} ${p.model} — ${usd(p.price)}\n${[p.cpu, p.ram, p.ssd, p.screen].filter(Boolean).join(' · ')}` });
+  $('#modal').classList.add('on'); $('#ov').classList.add('on'); document.body.classList.add('locked');
+}
+
+/* =========================================================
+   Трейд-ин
+   ========================================================= */
+function renderTradein() {
+  const y = new Date().getFullYear();
+  $('#tiYear').innerHTML = Array.from({ length: 10 }, (_, i) => `<option>${y - i}</option>`).join('') + `<option>${y - 10}−</option>`;
+  $('#tiState').innerHTML = ['st1', 'st2', 'st3', 'st4'].map(k => `<option>${t('ti.' + k)}</option>`).join('');
+  $('#tiWant').innerHTML = `<option>${t('ti.want0')}</option><option>${t('ti.want1')}</option>` + LAPTOPS.filter(p => p.status === 'stock').map(p => `<option>${esc(p.brand + ' ' + p.model)} — ${usd(p.price)}</option>`).join('');
+  const oldP = { brand: '?', body: '#5a5e66', screenA: '#3a3f48', screenB: '#22252b' };
+  const newP = LAPTOPS.find(p => p.status === 'stock' && p.cond === 'new') || LAPTOPS[0];
+  $('#tiOld').innerHTML = laptopSVG(oldP) + t('ti.old');
+  $('#tiNew').innerHTML = laptopSVG(newP) + t('ti.new');
+}
+$('#tiForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target), v = k => (f.get(k) || '').toString().trim();
+  if (!v('model') || !v('name') || v('phone').replace(/\D/g, '').length < 9) {
+    ['model', 'name', 'phone'].forEach(k => e.target[k].classList.toggle('err', !v(k)));
+    toast(t('err.form')); return;
+  }
+  const text = [t('msg.trade'), `• ${t('ti.f1')}: ${v('model')}`, `• ${t('ti.f2')}: ${v('year')}`, v('cfg') ? `• ${t('ti.f3')}: ${v('cfg')}` : '', `• ${t('ti.f4')}: ${v('state')}`, `• ${t('ti.f5')}: ${v('want')}`, '', `${t('f.name')}: ${v('name')}`, `${t('f.phone')}: ${v('phone')}`].filter(Boolean).join('\n');
+  await send({ type: 'tradein', ...Object.fromEntries(f), text });
+});
+
+/* =========================================================
+   Прочее: тикер, FAQ, контакты, язык
+   ========================================================= */
+function renderTicker() {
+  const items = LAPTOPS.filter(p => p.status === 'stock').sort(sortFn.new).slice(0, 8);
+  const html = items.map(p => `<span><b>${esc(p.brand)} ${esc(p.model)}</b> ${condLabel(p)} <i>${usd(p.price)}</i></span>`).join('');
+  $('#ticker').innerHTML = html + html;
+  const n = LAPTOPS.filter(p => p.status === 'stock').length;
+  $('#liveTxt').textContent = t('live', n);
+  const fresh = items[0];
+  $('#stageTagName').textContent = fresh ? `${fresh.brand} ${fresh.model} · ${usd(fresh.price)}` : '—';
+}
+function renderFAQ() {
+  $('#faq').innerHTML = t('faq').map(([q, a]) => `<div class="qa"><button>${esc(q)}</button><div><p>${esc(a)}</p></div></div>`).join('');
+  $('#checklist').innerHTML = t('check').map(c => `<span>${esc(c)}</span>`).join('');
+}
+$('#faq').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const qa = b.parentElement, body = qa.querySelector('div');
+  const on = !qa.classList.contains('on');
+  $$('.qa').forEach(x => { x.classList.remove('on'); x.querySelector('div').style.maxHeight = 0; });
+  if (on) { qa.classList.add('on'); body.style.maxHeight = body.scrollHeight + 'px'; }
+});
+function renderContacts() {
+  ['#ctPhone1', '#ctPhone2'].forEach((s, i) => { const p = CONFIG.phones[i]; if (p) { $(s).href = 'tel:' + p; $(s).textContent = phoneFmt(p); } else $(s).remove(); });
+  $('#ctHours').textContent = CONFIG.hours[lang];
+  [$('#ctTg'), $('#tgTop'), $('#fabTg')].forEach(a => a.href = tgLink());
+  $('#ctChannel').href = 'https://t.me/' + CONFIG.telegramChannel;
+  $('#ctIg').href = 'https://instagram.com/' + CONFIG.instagram;
+  $('#yr').textContent = new Date().getFullYear();
+}
+function applyLang() {
+  document.documentElement.lang = lang === 'uz' ? 'uz' : 'ru';
+  $$('[data-i]').forEach(el => { const v = t(el.dataset.i); if (typeof v !== 'string') return; el.hasAttribute('data-html') ? el.innerHTML = v : el.textContent = v; });
+  $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  renderFilters(); renderCatalog(); renderQuiz(); renderAcc(); renderCart(); renderTradein(); renderTicker(); renderFAQ(); renderContacts();
+  window.dispatchEvent(new Event('gc-lang'));
+}
+$$('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem('gc_lang', lang); applyLang(); });
+
+let toastT;
+function toast(s) { const el = $('#toast'); el.textContent = s; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2600); }
+
+/* header, mobile nav, reveal */
+const hd = $('#hd');
+addEventListener('scroll', () => hd.classList.toggle('solid', scrollY > 30), { passive: true });
+$('#burger').onclick = () => $('#mnav').classList.add('on');
+$('#mnavX').onclick = () => $('#mnav').classList.remove('on');
+$$('#mnav a').forEach(a => a.onclick = () => $('#mnav').classList.remove('on'));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+$$('.rv').forEach(el => io.observe(el));
+
+/* старт */
+await loadSheet();
+saveCart();
+applyLang();
+updateCartUI();
+initHero3D();
+
+/* =========================================================
+   3D-ноутбук в первом экране (Three.js)
+   На экране по очереди показываются ноутбуки из наличия.
+   ========================================================= */
+async function initHero3D() {
+  const stage = $('#stage');
+  const fallback = () => { const p = LAPTOPS.find(x => x.status === 'stock') || LAPTOPS[0]; $('#stageFallback').innerHTML = laptopSVG(p, 520); };
+  let THREE, RoundedBoxGeometry, RoomEnvironment;
+  try {
+    THREE = await import('three');
+    ({ RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js'));
+    ({ RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js'));
+  } catch (e) { fallback(); return; }
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+  catch (e) { fallback(); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  camera.position.set(0, 2.5, 8.2);
+  camera.lookAt(0, 0.85, 0);
+
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(4, 6, 5); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x4d8dff, 2.2); rim.position.set(-5, 3, -4); scene.add(rim);
+  scene.add(new THREE.AmbientLight(0xffffff, .25));
+
+  const W = 3.3, D = 2.25, H = 0.13, T2 = 0.075;
+  const alu = new THREE.MeshPhysicalMaterial({ color: 0xc8ccd2, metalness: .92, roughness: .3, clearcoat: .3, clearcoatRoughness: .4 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x0b0c0f, metalness: .2, roughness: .6 });
+  const keyMat = new THREE.MeshStandardMaterial({ color: 0x15171b, metalness: .1, roughness: .55 });
+
+  const laptop = new THREE.Group(); scene.add(laptop);
+  // корпус
+  const base = new THREE.Mesh(new RoundedBoxGeometry(W, H, D, 4, 0.06), alu); base.position.y = H / 2; laptop.add(base);
+  // клавиатура
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(W * .86, .006, D * .44), dark); deck.position.set(0, H + .002, -D * .14); laptop.add(deck);
+  const cols = 14, rws = 5, kw = (W * .84) / cols, kd = (D * .42) / rws;
+  const keys = new THREE.InstancedMesh(new RoundedBoxGeometry(kw * .82, .03, kd * .78, 2, .012), keyMat, cols * rws);
+  const m4 = new THREE.Matrix4(); let ki = 0;
+  for (let r = 0; r < rws; r++) for (let c = 0; c < cols; c++) { m4.makeTranslation(-W * .42 + kw * (c + .5), H + .016, -D * .14 - D * .21 + kd * (r + .5)); keys.setMatrixAt(ki++, m4); }
+  laptop.add(keys);
+  // подсветка клавиш
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(W * .86, D * .44), new THREE.MeshBasicMaterial({ color: 0x4d8dff, transparent: true, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false }));
+  glow.rotation.x = -Math.PI / 2; glow.position.set(0, H + .006, -D * .14); laptop.add(glow);
+  // тачпад
+  const pad = new THREE.Mesh(new RoundedBoxGeometry(W * .36, .006, D * .26, 2, .02), new THREE.MeshPhysicalMaterial({ color: 0xb8bcc2, metalness: .7, roughness: .18 }));
+  pad.position.set(0, H + .001, D * .29); laptop.add(pad);
+
+  // крышка
+  const hinge = new THREE.Group(); hinge.position.set(0, H, -D / 2 + .02); laptop.add(hinge);
+  const lid = new THREE.Mesh(new RoundedBoxGeometry(W, D, T2, 4, .035), alu); lid.position.set(0, D / 2, -T2 / 2); hinge.add(lid);
+  const bezel = new THREE.Mesh(new THREE.PlaneGeometry(W - .06, D - .06), dark); bezel.position.set(0, D / 2, .001); hinge.add(bezel);
+
+  // экран — canvas-текстура
+  const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 832;
+  const cx = cv.getContext('2d');
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(W - .2, D - .22), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  screen.position.set(0, D / 2 + .02, .003); hinge.add(screen);
+  // логотип на крышке
+  const lc = document.createElement('canvas'); lc.width = lc.height = 256; const l2 = lc.getContext('2d');
+  l2.strokeStyle = '#fff'; l2.lineWidth = 12; l2.lineCap = 'round'; l2.lineJoin = 'round';
+  l2.strokeRect(48, 56, 160, 110); l2.beginPath(); l2.moveTo(24, 206); l2.lineTo(232, 206); l2.stroke();
+  l2.font = '800 62px Sora, Arial'; l2.fillStyle = '#fff'; l2.textAlign = 'center'; l2.textBaseline = 'middle'; l2.fillText('GC', 128, 114);
+  const ltex = new THREE.CanvasTexture(lc); ltex.colorSpace = THREE.SRGBColorSpace;
+  const logo = new THREE.Mesh(new THREE.PlaneGeometry(.5, .5), new THREE.MeshBasicMaterial({ map: ltex, transparent: true, opacity: .75 }));
+  logo.position.set(0, D / 2, -T2 - .002); logo.rotation.y = Math.PI; hinge.add(logo);
+
+  // тень
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128; const s2 = sc.getContext('2d');
+  const gr = s2.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,.75)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); s2.fillStyle = gr; s2.fillRect(0, 0, 128, 128);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.7, D * 1.7), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -.01; laptop.add(shadow);
+
+  // рисуем «витрину» на экране
+  const showcase = LAPTOPS.filter(p => p.status === 'stock').sort(sortFn.new).slice(0, 6);
+  let si = 0, imgCache = {};
+  function drawScreen(p) {
+    const w = cv.width, h = cv.height;
+    const g = cx.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#0b1020'); g.addColorStop(1, '#111a33'); cx.fillStyle = g; cx.fillRect(0, 0, w, h);
+    const bl = cx.createRadialGradient(w * .75, h * .3, 0, w * .75, h * .3, w * .6); bl.addColorStop(0, (p?.screenA || '#4d8dff') + '88'); bl.addColorStop(1, 'transparent'); cx.fillStyle = bl; cx.fillRect(0, 0, w, h);
+    const b2 = cx.createRadialGradient(w * .2, h * .9, 0, w * .2, h * .9, w * .5); b2.addColorStop(0, (p?.screenB || '#b18cff') + '55'); b2.addColorStop(1, 'transparent'); cx.fillStyle = b2; cx.fillRect(0, 0, w, h);
+    // верхняя панель
+    cx.fillStyle = 'rgba(255,255,255,.06)'; cx.fillRect(0, 0, w, 74);
+    cx.fillStyle = '#fff'; cx.font = '800 34px Sora, Arial'; cx.textBaseline = 'middle'; cx.textAlign = 'left'; cx.fillText('GOODCENTER', 48, 38);
+    cx.fillStyle = 'rgba(255,255,255,.45)'; cx.font = '600 22px Manrope, Arial'; cx.fillText('B27 · Malika', 300, 40);
+    cx.textAlign = 'right'; cx.fillStyle = '#3ddc97'; cx.fillText('● ' + (lang === 'uz' ? 'Mavjud' : 'В наличии'), w - 48, 40);
+    if (!p) { tex.needsUpdate = true; return; }
+    cx.textAlign = 'left';
+    cx.fillStyle = 'rgba(255,255,255,.55)'; cx.font = '700 26px Manrope, Arial'; cx.fillText((p.brand || '').toUpperCase() + '  ·  ' + condLabel(p).toUpperCase(), 64, 170);
+    cx.fillStyle = '#fff'; cx.font = '800 66px Sora, Arial';
+    wrap(p.model, 64, 250, 700, 74);
+    cx.font = '500 28px JetBrains Mono, monospace'; cx.fillStyle = 'rgba(255,255,255,.75)';
+    [p.cpu, p.ram + ' · ' + p.ssd, p.gpu, p.screen].filter(Boolean).forEach((s, i) => cx.fillText(s, 64, 430 + i * 46));
+    cx.fillStyle = '#fff'; cx.font = '800 92px Sora, Arial'; cx.fillText(usd(p.price), 64, 700);
+    // мини-ноутбук справа
+    const key = p.id;
+    const draw = img => { cx.drawImage(img, w * .52, h * .2, w * .44, w * .44 * 230 / 320); tex.needsUpdate = true; };
+    if (imgCache[key]) draw(imgCache[key]);
+    else { const img = new Image(); img.onload = () => { imgCache[key] = img; if (showcase[si % showcase.length]?.id === key) draw(img); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(laptopSVG(p, 640)); }
+    tex.needsUpdate = true;
+  }
+  function wrap(text, x, y, maxW, lh) {
+    const words = String(text).split(' '); let line = '', yy = y;
+    for (const wd of words) { const test = line ? line + ' ' + wd : wd; if (cx.measureText(test).width > maxW && line) { cx.fillText(line, x, yy); line = wd; yy += lh; } else line = test; }
+    cx.fillText(line, x, yy);
+  }
+  const cycle = () => { const p = showcase[si % showcase.length]; drawScreen(p); if (p) $('#stageTagName').textContent = `${p.brand} ${p.model} · ${usd(p.price)}`; };
+  document.fonts?.ready.then(cycle); cycle();
+  setInterval(() => { si++; cycle(); }, 3200);
+  addEventListener('gc-lang', cycle);
+
+  // размер
+  function resize() {
+    const r = stage.getBoundingClientRect();
+    renderer.setSize(r.width, r.height, false);
+    camera.aspect = r.width / r.height;
+    const narrow = camera.aspect < 1.1;
+    camera.position.set(0, narrow ? 2.7 : 2.5, narrow ? 10.2 : 8.2);
+    camera.lookAt(0, .85, 0);
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage); resize();
+
+  // анимация
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const OPEN = -0.3, CLOSED = Math.PI / 2;
+  hinge.rotation.x = reduce ? OPEN : CLOSED;
+  let mx = 0, my = 0, tx = 0, ty = 0, visible = true;
+  addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - .5); ty = (e.clientY / innerHeight - .5); }, { passive: true });
+  new IntersectionObserver(es => visible = es[0].isIntersecting).observe(stage);
+  const t0 = performance.now();
+  const ease = x => 1 - Math.pow(1 - x, 4);
+  renderer.setAnimationLoop(now => {
+    if (!visible) return;
+    const el = (now - t0) / 1000;
+    const open = reduce ? 1 : ease(Math.min(1, Math.max(0, (el - .3) / 1.8)));
+    const scrollK = Math.min(1, scrollY / (innerHeight * .9));
+    hinge.rotation.x = CLOSED + (OPEN - CLOSED) * open + scrollK * .9;
+    mx += (tx - mx) * .05; my += (ty - my) * .05;
+    laptop.rotation.y = -0.45 + (reduce ? 0 : Math.sin(el * .35) * .18) + mx * .5 + scrollK * .8;
+    laptop.rotation.x = my * .12;
+    laptop.position.y = reduce ? 0 : Math.sin(el * 1.1) * .05;
+    glow.material.opacity = .1 + .08 * (0.5 + 0.5 * Math.sin(el * 2));
+    renderer.render(scene, camera);
+  });
+}
+</script>
+</body>
+</html>

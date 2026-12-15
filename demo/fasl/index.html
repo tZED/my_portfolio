@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>FASL — одежда по сезону · Ташкент</title>
+<meta name="description" content="FASL — магазин одежды в Ташкенте. Коллекция текущего сезона в наличии, следующие сезоны — по предзаказу со скидкой 10%. Доставка по Ташкенту, оплата Payme, Click, Uzum." />
+<meta name="theme-color" content="#0f1a2a" />
+<meta property="og:title" content="FASL — одежда по сезону · Ташкент" />
+<meta property="og:description" content="Зима, весна, лето, осень. Сейчас в наличии — текущий сезон, остальное по предзаказу." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* =========================================================
+   СЕЗОННЫЕ ТЕМЫ — меняются автоматически по календарю Ташкента
+   ========================================================= */
+:root {
+  --serif: 'Fraunces', 'Times New Roman', serif;
+  --sans: 'Manrope', system-ui, sans-serif;
+  --ease: cubic-bezier(.22,1,.36,1);
+  --pad: clamp(18px, 4vw, 64px);
+  --r: 14px;
+}
+body[data-season="winter"] {
+  --bg: #eef2f6; --bg-2: #e2e8ef; --card: #f7f9fb; --ink: #0f1a2a; --dim: rgba(15,26,42,.62); --faint: rgba(15,26,42,.14);
+  --accent: #2f5f93; --accent-2: #8fb3d9; --on-accent: #fff;
+  --hero-a: #0c1626; --hero-b: #1f3552; --hero-ink: #eef4fb; --hero-dim: rgba(238,244,251,.66);
+  --tile: #e4eaf1;
+}
+body[data-season="spring"] {
+  --bg: #fbf4f1; --bg-2: #f4e6e2; --card: #fffaf8; --ink: #2a2620; --dim: rgba(42,38,32,.62); --faint: rgba(42,38,32,.13);
+  --accent: #5f8a4c; --accent-2: #f2b8c2; --on-accent: #fff;
+  --hero-a: #f7dfe2; --hero-b: #e5efd9; --hero-ink: #2a2620; --hero-dim: rgba(42,38,32,.66);
+  --tile: #f3e7e3;
+}
+body[data-season="summer"] {
+  --bg: #fff8ea; --bg-2: #fdecc9; --card: #fffdf6; --ink: #1b2130; --dim: rgba(27,33,48,.64); --faint: rgba(27,33,48,.13);
+  --accent: #f0603a; --accent-2: #ffc94d; --on-accent: #fff;
+  --hero-a: #ffd36b; --hero-b: #ff8a5b; --hero-ink: #1b2130; --hero-dim: rgba(27,33,48,.7);
+  --tile: #fbeed3;
+}
+body[data-season="autumn"] {
+  --bg: #f5eee4; --bg-2: #ebdfcd; --card: #fbf6ef; --ink: #2a1d14; --dim: rgba(42,29,20,.64); --faint: rgba(42,29,20,.14);
+  --accent: #b0532a; --accent-2: #d9a441; --on-accent: #fff;
+  --hero-a: #3a2416; --hero-b: #7a4423; --hero-ink: #f7ecdf; --hero-dim: rgba(247,236,223,.7);
+  --tile: #eee2d1;
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background .8s var(--ease), color .8s var(--ease);
+}
+body.locked { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+svg { display: block; }
+::selection { background: var(--accent); color: var(--on-accent); }
+.wrap { padding: 0 var(--pad); max-width: 1480px; margin: 0 auto; }
+.serif { font-family: var(--serif); font-weight: 300; letter-spacing: -.01em; }
+.eyebrow { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; font-weight: 600; color: var(--dim); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 28px;
+  border-radius: 999px; font-weight: 600; font-size: 14px; letter-spacing: .02em; transition: transform .3s var(--ease), background .3s, color .3s, box-shadow .3s;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(.97); }
+.btn-solid { background: var(--ink); color: var(--bg); }
+.btn-solid:hover { background: var(--accent); color: var(--on-accent); }
+.btn-accent { background: var(--accent); color: var(--on-accent); }
+.btn-accent:hover { box-shadow: 0 10px 30px -10px var(--accent); transform: translateY(-1px); }
+.btn-line { border: 1px solid currentColor; }
+.btn-line:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn[disabled] { opacity: .4; pointer-events: none; }
+
+/* ---------- announcement ---------- */
+.ann { background: var(--ink); color: var(--bg); font-size: 12px; letter-spacing: .04em; height: 36px; overflow: hidden; position: relative; }
+.ann-track { display: flex; gap: 64px; white-space: nowrap; height: 36px; align-items: center; animation: marquee 38s linear infinite; width: max-content; }
+.ann-track span::before { content: '✦'; margin-right: 14px; color: var(--accent-2); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- header ---------- */
+header.top {
+  position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom: 1px solid var(--faint); transition: background .8s;
+}
+.top .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 68px; }
+.nav { display: flex; gap: 26px; font-size: 13.5px; font-weight: 500; }
+.nav a { position: relative; padding: 6px 0; }
+.nav a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: currentColor; transition: right .4s var(--ease); }
+.nav a:hover::after { right: 0; }
+.logo { font-family: var(--serif); font-size: 30px; font-weight: 400; letter-spacing: .18em; display: flex; align-items: center; gap: 10px; }
+.logo i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; transition: background .8s; }
+.tools { display: flex; justify-content: flex-end; align-items: center; gap: 6px; }
+.icon-btn { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; position: relative; transition: background .25s; }
+.icon-btn:hover { background: var(--faint); }
+.icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.count { position: absolute; top: 4px; right: 3px; min-width: 17px; height: 17px; border-radius: 9px; background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: 700; display: grid; place-items: center; padding: 0 4px; transform: scale(0); transition: transform .35s var(--ease); }
+.count.on { transform: scale(1); }
+.lang { display: flex; gap: 2px; margin-right: 6px; border: 1px solid var(--faint); border-radius: 999px; padding: 3px; }
+.lang button { font-size: 11px; font-weight: 700; letter-spacing: .1em; padding: 5px 10px; border-radius: 999px; opacity: .55; }
+.lang button.on { background: var(--ink); color: var(--bg); opacity: 1; }
+.burger { display: none; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; color: var(--hero-ink); background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); transition: background .8s; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.hero .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; min-height: min(86vh, 820px); padding-top: 56px; padding-bottom: 56px; }
+.hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border-radius: 999px; background: color-mix(in srgb, var(--hero-ink) 10%, transparent); border: 1px solid color-mix(in srgb, var(--hero-ink) 18%, transparent); font-size: 12.5px; font-weight: 600; backdrop-filter: blur(8px); }
+.hero-badge b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-size: 12px; }
+.hero h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(58px, 9.4vw, 150px); line-height: .9; letter-spacing: -.035em; margin: 26px 0 22px; }
+.hero h1 em { font-style: italic; color: var(--accent-2); }
+body[data-season="spring"] .hero h1 em, body[data-season="summer"] .hero h1 em { color: var(--accent); }
+.hero p.lead { max-width: 470px; font-size: 17px; color: var(--hero-dim); }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+.hero .btn-solid { background: var(--hero-ink); color: var(--hero-a); }
+.hero .btn-solid:hover { background: var(--accent); color: var(--on-accent); }
+.hero .btn-line { color: var(--hero-ink); }
+.hero .btn-line:hover { background: var(--hero-ink); color: var(--hero-a); border-color: var(--hero-ink); }
+.hero-meta { display: flex; gap: 34px; margin-top: 46px; flex-wrap: wrap; }
+.hero-meta div b { display: block; font-family: var(--serif); font-size: 30px; font-weight: 400; }
+.hero-meta div span { font-size: 12px; color: var(--hero-dim); }
+.hero-art { position: relative; height: min(640px, 70vh); }
+.hero-orb { position: absolute; width: 74%; aspect-ratio: 1; border-radius: 50%; right: 4%; top: 8%; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent-2) 70%, white), var(--accent-2) 45%, transparent 72%); opacity: .55; filter: blur(2px); animation: breathe 9s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.06) translateY(-8px); } }
+.hero-piece { position: absolute; border-radius: 22px; background: color-mix(in srgb, var(--hero-ink) 9%, transparent); border: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: grid; place-items: center; padding: 14px; transition: transform .9s var(--ease); cursor: pointer; }
+.hero-piece svg { width: 100%; height: 100%; filter: drop-shadow(0 18px 24px rgba(0,0,0,.28)); }
+.hero-piece .tag b { white-space: nowrap; }
+.hp1 .tag { top: 12px; bottom: auto !important; }
+.hero-piece .tag { position: absolute; left: 12px; bottom: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 600; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--hero-a) 70%, transparent); color: var(--hero-ink); backdrop-filter: blur(6px); }
+.hp1 { width: 52%; height: 72%; left: 10%; top: 6%; z-index: 2; }
+.hp2 { width: 36%; height: 44%; right: 2%; top: 2%; z-index: 1; }
+.hp3 { width: 38%; height: 46%; right: 8%; bottom: 0; z-index: 3; }
+.hero-art:hover .hp1 { transform: translateY(-6px) rotate(-1deg); }
+
+/* ---------- seasons strip ---------- */
+section { padding: clamp(64px, 9vw, 120px) 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+.sec-head h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(36px, 5vw, 66px); line-height: 1; letter-spacing: -.03em; margin-top: 12px; }
+.sec-head h2 em { font-style: italic; color: var(--accent); }
+.sec-head p { max-width: 420px; color: var(--dim); }
+.seasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.s-card { position: relative; border-radius: 20px; overflow: hidden; min-height: 330px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; color: #fff; isolation: isolate; transition: transform .5s var(--ease); }
+.s-card:hover { transform: translateY(-4px); }
+.s-card::before { content: ''; position: absolute; inset: 0; z-index: -1; transition: transform 1.2s var(--ease); }
+.s-card:hover::before { transform: scale(1.06); }
+.s-card[data-s="winter"]::before { background: radial-gradient(circle at 70% 20%, #9cc0e6 0, transparent 45%), linear-gradient(160deg, #1d3354, #0c1626); }
+.s-card[data-s="spring"]::before { background: radial-gradient(circle at 70% 20%, #ffd1da 0, transparent 50%), linear-gradient(160deg, #9dbb83, #5b7f49); }
+.s-card[data-s="summer"]::before { background: radial-gradient(circle at 70% 22%, #fff1a8 0, transparent 45%), linear-gradient(160deg, #ffad5a, #ef5a35); }
+.s-card[data-s="autumn"]::before { background: radial-gradient(circle at 70% 20%, #f0b85a 0, transparent 45%), linear-gradient(160deg, #8a4a24, #3a2416); }
+.s-card .s-ico { position: absolute; right: -10px; top: 40px; width: 62%; opacity: .9; z-index: -1; pointer-events: none; }
+.s-card .s-ico svg { width: 100%; height: auto; filter: drop-shadow(0 14px 20px rgba(0,0,0,.3)); }
+.s-status { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.18); backdrop-filter: blur(6px); }
+.s-card.now .s-status { background: #fff; color: #111; }
+.s-card.now .s-status::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; margin-right: 7px; box-shadow: 0 0 0 3px rgba(34,197,94,.25); animation: pulse 1.8s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(34,197,94,0); } }
+.s-card h3 { font-family: var(--serif); font-weight: 300; font-size: 44px; line-height: 1; letter-spacing: -.02em; }
+.s-card small { display: block; margin-top: 8px; font-size: 13px; opacity: .82; }
+
+/* ---------- catalog ---------- */
+#catalog { padding-top: 40px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.tab { height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--faint); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 10px; transition: all .3s var(--ease); }
+.tab:hover { border-color: var(--ink); }
+.tab.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tab small { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent); }
+.tab small.pre { background: var(--faint); color: inherit; }
+.tab.on small.pre { background: rgba(255,255,255,.18); }
+body[data-season="spring"] .tab.on small.pre, body[data-season="summer"] .tab.on small.pre { background: rgba(255,255,255,.22); }
+.season-note { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 16px; background: var(--bg-2); margin-bottom: 22px; font-size: 14px; transition: background .8s; }
+.season-note .dot { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); flex: none; }
+.season-note .dot svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+.season-note b { font-weight: 700; }
+.filters { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; margin-bottom: 26px; padding-bottom: 18px; border-bottom: 1px solid var(--faint); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 999px; background: transparent; transition: background .25s; }
+.chip:hover { background: var(--faint); }
+.chip.on { background: var(--bg-2); font-weight: 700; box-shadow: inset 0 0 0 1px var(--ink); }
+.sort { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--dim); }
+.sort select { border: 1px solid var(--faint); background: var(--card); border-radius: 999px; padding: 9px 14px; color: var(--ink); cursor: pointer; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 16px; }
+.grid > *, .search-res > * { min-width: 0; }
+.empty-grid { grid-column: 1 / -1; text-align: center; padding: 60px 0; color: var(--dim); }
+
+.card { position: relative; }
+.card .media { position: relative; aspect-ratio: 4/5; border-radius: var(--r); background: var(--tile); overflow: hidden; cursor: pointer; transition: background .8s; }
+.card .media .art { position: absolute; inset: 9% 12% 13%; transition: transform .8s var(--ease), opacity .5s; }
+.card .media .art svg { width: 100%; height: 100%; filter: drop-shadow(0 16px 18px rgba(0,0,0,.16)); }
+.card .media .art.alt { opacity: 0; transform: scale(.96) rotate(-2deg); }
+.card:hover .media .art.main { opacity: 0; transform: scale(1.04) rotate(2deg); }
+.card:hover .media .art.alt { opacity: 1; transform: none; }
+.card:hover .media .art.main:only-of-type { opacity: 1; transform: scale(1.05); }
+.badges { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; z-index: 2; }
+.badge { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 5px 9px; border-radius: 7px; background: var(--card); }
+.badge.pre { background: var(--ink); color: var(--bg); }
+.badge.hot { background: var(--accent); color: var(--on-accent); }
+.badge.low { background: #fff3cd; color: #7a5200; }
+.fav { position: absolute; top: 10px; right: 10px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; background: var(--card); display: grid; place-items: center; transition: transform .3s var(--ease); }
+.fav:hover { transform: scale(1.1); }
+.fav svg { width: 17px; height: 17px; fill: none; stroke: var(--ink); stroke-width: 1.8; transition: fill .2s; }
+.fav.on svg { fill: var(--accent); stroke: var(--accent); }
+.quick { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(10px); border-radius: 12px; padding: 10px; transform: translateY(120%); transition: transform .45s var(--ease); }
+.card:hover .quick { transform: none; }
+.quick p { font-size: 11px; font-weight: 600; color: var(--dim); margin-bottom: 7px; text-align: center; }
+.quick .sz { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+.quick .sz button { min-width: 34px; height: 30px; border-radius: 8px; font-size: 12px; font-weight: 600; border: 1px solid var(--faint); transition: all .2s; padding: 0 6px; }
+.quick .sz button:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.card .info { padding: 14px 2px 0; }
+.card .row { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+.card h3 { font-size: 14.5px; font-weight: 600; line-height: 1.35; cursor: pointer; }
+.card .cat { font-size: 12px; color: var(--dim); margin-top: 2px; }
+.price { font-weight: 700; font-size: 14.5px; white-space: nowrap; text-align: right; }
+.price s { display: block; font-weight: 500; font-size: 12px; color: var(--dim); }
+.swatches { display: flex; gap: 6px; margin-top: 10px; }
+.sw { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); cursor: pointer; transition: transform .2s; }
+.sw:hover { transform: scale(1.2); }
+.sw.on { box-shadow: inset 0 0 0 1px rgba(0,0,0,.15), 0 0 0 2px var(--bg), 0 0 0 3.5px var(--ink); }
+
+/* ---------- looks ---------- */
+.looks { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 14px; }
+.look { position: relative; border-radius: 20px; overflow: hidden; background: var(--bg-2); min-height: 460px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; transition: background .8s; }
+.look .stage { position: absolute; inset: 0 0 110px; }
+.look .stage > div { position: absolute; transition: transform .8s var(--ease); }
+.look .stage svg { width: 100%; height: 100%; filter: drop-shadow(0 16px 20px rgba(0,0,0,.18)); }
+.look:hover .stage > div:nth-child(1) { transform: translateY(-6px) rotate(-2deg); }
+.look:hover .stage > div:nth-child(2) { transform: translateY(-10px) rotate(2deg); }
+.look:hover .stage > div:nth-child(3) { transform: translateY(-4px); }
+.look .l1 { width: 46%; height: 80%; left: 8%; top: 8%; }
+.look .l2 { width: 36%; height: 50%; right: 8%; top: 10%; }
+.look .l3 { width: 30%; height: 36%; right: 16%; bottom: 0; }
+.look-info { position: relative; z-index: 2; background: var(--card); border-radius: 14px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.look-info h4 { font-family: var(--serif); font-weight: 400; font-size: 22px; }
+.look-info p { font-size: 12.5px; color: var(--dim); }
+.look-info .links { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; }
+.look-info .links a { font-size: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--dim); }
+.look-info .links a:hover { color: var(--ink); }
+.look-info b { white-space: nowrap; font-size: 15px; }
+
+/* ---------- preorder explainer ---------- */
+.pre-sec { background: var(--ink); color: var(--bg); border-radius: 28px; margin: 0 var(--pad); padding: clamp(40px, 6vw, 80px); transition: background .8s; }
+.pre-sec .sec-head p, .pre-sec .eyebrow { color: color-mix(in srgb, var(--bg) 65%, transparent); }
+.pre-sec .sec-head h2 em { color: var(--accent-2); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.step { border: 1px solid color-mix(in srgb, var(--bg) 16%, transparent); border-radius: 18px; padding: 24px; }
+.step b { font-family: var(--serif); font-weight: 300; font-size: 46px; color: var(--accent-2); display: block; line-height: 1; margin-bottom: 18px; }
+.step h4 { font-size: 16px; margin-bottom: 8px; }
+.step p { font-size: 13.5px; color: color-mix(in srgb, var(--bg) 66%, transparent); }
+
+/* ---------- perks ---------- */
+.perks { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--faint); border-bottom: 1px solid var(--faint); }
+.perk { padding: 30px 24px; border-right: 1px solid var(--faint); }
+.perk:last-child { border-right: 0; }
+.perk svg { width: 28px; height: 28px; stroke: var(--accent); fill: none; stroke-width: 1.5; margin-bottom: 16px; }
+.perk h4 { font-size: 15px; margin-bottom: 4px; }
+.perk p { font-size: 13px; color: var(--dim); }
+.pay { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.pay span { font-size: 11px; font-weight: 800; letter-spacing: .02em; padding: 4px 9px; border-radius: 6px; background: var(--bg-2); }
+
+/* ---------- store ---------- */
+.store { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.store-card { border-radius: 22px; background: var(--bg-2); padding: clamp(26px, 4vw, 48px); transition: background .8s; }
+.store-card h3 { font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; margin: 12px 0 22px; }
+.store-list { display: grid; gap: 14px; }
+.store-list div { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--faint); font-size: 14px; }
+.store-list span { color: var(--dim); }
+.map { border-radius: 22px; overflow: hidden; position: relative; min-height: 380px; background: var(--tile); }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map .pin { position: absolute; left: 52%; top: 46%; transform: translate(-50%, -100%); background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; white-space: nowrap; box-shadow: 0 12px 30px -8px rgba(0,0,0,.4); }
+.map .pin::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: var(--ink); transform: translateX(-50%) rotate(45deg); }
+.map .open { position: absolute; right: 16px; bottom: 16px; }
+.branches { margin-top: 18px; font-size: 13px; color: var(--dim); }
+
+/* ---------- subscribe & footer ---------- */
+.sub { text-align: center; }
+.sub h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(36px, 5.4vw, 74px); line-height: 1; letter-spacing: -.03em; margin: 14px auto 18px; max-width: 900px; }
+.sub h2 em { font-style: italic; color: var(--accent); }
+.sub p { color: var(--dim); max-width: 520px; margin: 0 auto 28px; }
+footer { border-top: 1px solid var(--faint); padding: 50px 0 34px; font-size: 13.5px; }
+.foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; }
+.foot h5 { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin-bottom: 14px; }
+.foot ul { list-style: none; display: grid; gap: 8px; }
+.foot a:hover { color: var(--accent); }
+.copy { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 44px; color: var(--dim); font-size: 12px; }
+
+/* ---------- overlays ---------- */
+.veil { position: fixed; inset: 0; z-index: 80; background: rgba(10,12,16,.45); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .4s; }
+.veil.on { opacity: 1; pointer-events: auto; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 90; width: min(480px, 100%); background: var(--bg); transform: translateX(102%); transition: transform .55s var(--ease); display: flex; flex-direction: column; box-shadow: -20px 0 60px -20px rgba(0,0,0,.25); }
+.drawer.on { transform: none; }
+.d-head { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--faint); }
+.d-head h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; }
+.d-body { flex: 1; overflow-y: auto; padding: 8px 24px 24px; }
+.d-foot { padding: 18px 24px 24px; border-top: 1px solid var(--faint); background: var(--card); }
+.ship-bar { margin: 14px 0 4px; font-size: 12.5px; }
+.ship-bar .track { height: 5px; border-radius: 5px; background: var(--faint); margin-top: 8px; overflow: hidden; }
+.ship-bar .track i { display: block; height: 100%; background: var(--accent); border-radius: 5px; transition: width .6s var(--ease); }
+.group-t { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--dim); margin: 22px 0 6px; display: flex; justify-content: space-between; }
+.line { display: grid; grid-template-columns: 78px 1fr auto; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--faint); }
+.line .th { aspect-ratio: 4/5; border-radius: 10px; background: var(--tile); padding: 8px; }
+.line .th svg { width: 100%; height: 100%; }
+.line h4 { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.line .opt { font-size: 12px; color: var(--dim); margin-top: 3px; }
+.line .pre-tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: var(--ink); color: var(--bg); margin-top: 6px; }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--faint); border-radius: 999px; margin-top: 10px; }
+.qty button { width: 30px; height: 30px; font-size: 16px; }
+.qty span { min-width: 22px; text-align: center; font-size: 13px; font-weight: 600; }
+.line .right { text-align: right; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
+.line .right b { font-size: 14px; white-space: nowrap; }
+.line .rm { font-size: 12px; color: var(--dim); text-decoration: underline; }
+.sum { display: grid; gap: 7px; font-size: 13.5px; margin-bottom: 16px; }
+.sum div { display: flex; justify-content: space-between; }
+.sum span { color: var(--dim); }
+.sum .total { font-size: 17px; font-weight: 700; padding-top: 9px; border-top: 1px solid var(--faint); }
+.sum .total span { color: var(--ink); }
+.empty { text-align: center; padding: 60px 10px; color: var(--dim); }
+.empty h4 { font-family: var(--serif); font-weight: 300; font-size: 30px; color: var(--ink); margin-bottom: 8px; }
+
+/* checkout form */
+.form { display: grid; gap: 12px; }
+.form label { display: grid; gap: 6px; font-size: 12px; font-weight: 600; color: var(--dim); }
+.form input, .form select, .form textarea { width: 100%; border: 1px solid var(--faint); background: var(--card); border-radius: 12px; padding: 13px 14px; font-size: 15px; color: var(--ink); outline: none; transition: border-color .2s; }
+.form input:focus, .form select:focus, .form textarea:focus { border-color: var(--ink); }
+.form .bad { border-color: #d33 !important; }
+.seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.seg.four { grid-template-columns: repeat(4, 1fr); }
+.seg button { border: 1px solid var(--faint); border-radius: 12px; padding: 12px 6px; font-size: 13px; font-weight: 600; background: var(--card); transition: all .2s; }
+.seg button.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.back { font-size: 13px; color: var(--dim); margin-bottom: 10px; display: inline-flex; gap: 6px; }
+.done { text-align: center; padding: 50px 6px; }
+.done .ok { width: 72px; height: 72px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; margin: 0 auto 20px; }
+.done .ok svg { width: 32px; height: 32px; stroke: currentColor; fill: none; stroke-width: 2.4; }
+.done h4 { font-family: var(--serif); font-weight: 300; font-size: 34px; margin-bottom: 10px; }
+.done p { color: var(--dim); font-size: 14px; }
+
+/* product modal */
+.modal { position: fixed; z-index: 95; left: 50%; top: 50%; width: min(1060px, calc(100% - 28px)); max-height: calc(100% - 40px); transform: translate(-50%, -46%) scale(.98); opacity: 0; pointer-events: none; transition: all .5s var(--ease); background: var(--bg); border-radius: 24px; overflow: hidden; display: grid; grid-template-columns: 1.05fr 1fr; box-shadow: 0 40px 100px -30px rgba(0,0,0,.45); }
+.modal.on { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.m-media { background: var(--tile); position: relative; display: grid; place-items: center; padding: 40px; min-height: 520px; }
+.m-media svg { width: 78%; height: auto; max-height: 560px; filter: drop-shadow(0 26px 30px rgba(0,0,0,.2)); transition: transform .6s var(--ease); }
+.m-media .badges { top: 18px; left: 18px; }
+.m-body { padding: 34px 34px 28px; overflow-y: auto; max-height: calc(100vh - 40px); }
+.m-close { position: absolute; top: 14px; right: 14px; z-index: 3; width: 40px; height: 40px; border-radius: 50%; background: var(--card); display: grid; place-items: center; }
+.m-close svg, .x svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; }
+.x { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+.x:hover { background: var(--faint); }
+.m-body h2 { font-family: var(--serif); font-weight: 300; font-size: 36px; line-height: 1.05; letter-spacing: -.02em; margin: 10px 0 12px; }
+.m-price { font-size: 22px; font-weight: 700; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.m-price s { font-size: 15px; font-weight: 500; color: var(--dim); }
+.m-price em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--on-accent); background: var(--accent); padding: 3px 8px; border-radius: 6px; }
+.opt-t { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin: 24px 0 10px; }
+.opt-t a { color: var(--dim); text-decoration: underline; cursor: pointer; font-weight: 500; }
+.m-colors { display: flex; gap: 10px; }
+.m-colors .sw { width: 30px; height: 30px; }
+.sizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 6px; }
+.sizes button { height: 44px; border-radius: 10px; border: 1px solid var(--faint); font-weight: 600; font-size: 13.5px; transition: all .2s; }
+.sizes button:hover { border-color: var(--ink); }
+.sizes button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.sizes.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.pre-box { margin-top: 20px; padding: 16px; border-radius: 14px; background: var(--bg-2); font-size: 13.5px; display: grid; gap: 6px; }
+.pre-box b { font-size: 14px; }
+.stock-box { margin-top: 20px; font-size: 13px; display: flex; gap: 8px; align-items: center; color: var(--dim); }
+.stock-box i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+.m-actions { display: grid; grid-template-columns: 1fr 52px; gap: 8px; margin-top: 20px; }
+.m-actions .fav { position: static; width: 52px; height: 52px; border: 1px solid var(--faint); }
+.acc { margin-top: 22px; border-top: 1px solid var(--faint); }
+.acc details { border-bottom: 1px solid var(--faint); }
+.acc summary { list-style: none; cursor: pointer; padding: 15px 0; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary::after { content: '+'; font-size: 18px; font-weight: 400; transition: transform .3s; }
+.acc details[open] summary::after { transform: rotate(45deg); }
+.acc p { font-size: 13.5px; color: var(--dim); padding-bottom: 16px; }
+
+/* size guide & search */
+.sheet { position: fixed; z-index: 99; left: 50%; top: 50%; transform: translate(-50%, -48%); opacity: 0; pointer-events: none; transition: all .4s var(--ease); width: min(620px, calc(100% - 28px)); background: var(--bg); border-radius: 22px; padding: 28px; box-shadow: 0 40px 100px -30px rgba(0,0,0,.45); }
+.sheet.on { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.sheet h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin-bottom: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { padding: 10px 8px; text-align: center; border-bottom: 1px solid var(--faint); }
+th { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.search { position: fixed; z-index: 99; inset: 0 0 auto 0; background: var(--bg); transform: translateY(-102%); transition: transform .5s var(--ease); padding: 22px 0 30px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.3); max-height: 86vh; overflow-y: auto; }
+.search.on { transform: none; }
+.search-in { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
+.search-in input { flex: 1; border: 0; background: none; outline: none; font-family: var(--serif); font-size: clamp(26px, 4vw, 44px); font-weight: 300; }
+.search-res { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 22px; }
+.search-res .card h3 { font-size: 13px; }
+.search-hint { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--dim); }
+.search-hint button { text-decoration: underline; color: var(--ink); }
+
+/* toast & demo */
+.toast { position: fixed; left: 50%; bottom: 26px; z-index: 120; transform: translate(-50%, calc(100% + 40px)); background: var(--ink); color: var(--bg); padding: 13px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600; transition: transform .5s var(--ease); display: flex; gap: 12px; align-items: center; white-space: nowrap; }
+.toast.on { transform: translate(-50%, 0); }
+.toast button { color: var(--accent-2); text-decoration: underline; }
+.demo { position: fixed; left: 18px; bottom: 18px; z-index: 70; background: var(--card); color: var(--ink); border-radius: 18px; padding: 10px; box-shadow: 0 18px 50px -16px rgba(0,0,0,.35); border: 1px solid var(--faint); font-size: 12px; }
+.demo p { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--dim); padding: 2px 6px 8px; display: flex; justify-content: space-between; gap: 10px; }
+.demo p button { font-size: 10px; letter-spacing: .1em; color: var(--dim); }
+.demo .row { display: flex; gap: 4px; }
+.demo .row button { padding: 8px 10px; border-radius: 10px; font-weight: 600; border: 1px solid var(--faint); }
+.demo .row button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.demo.min .row { display: none; }
+
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* mobile menu */
+.mnav { position: fixed; inset: 0; z-index: 85; background: var(--bg); transform: translateX(-100%); transition: transform .5s var(--ease); padding: 90px var(--pad) 30px; display: flex; flex-direction: column; gap: 6px; }
+.mnav.on { transform: none; }
+.mnav a { font-family: var(--serif); font-size: 38px; font-weight: 300; }
+.mnav .x { position: absolute; top: 14px; right: 14px; }
+
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .seasons { grid-template-columns: repeat(2, 1fr); }
+  .steps, .perks { grid-template-columns: repeat(2, 1fr); }
+  .perk:nth-child(2) { border-right: 0; }
+  .perk:nth-child(-n+2) { border-bottom: 1px solid var(--faint); }
+  .looks { grid-template-columns: 1fr 1fr; }
+  .looks .look:first-child { grid-column: 1 / -1; }
+  .search-res { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 860px) {
+  .nav, .top .lang { display: none; }
+  .burger { display: grid; }
+  .top .wrap { grid-template-columns: auto 1fr auto; gap: 6px; }
+  .logo { font-size: 24px; justify-content: center; }
+  .hero .wrap { grid-template-columns: 1fr; min-height: auto; padding-top: 36px; gap: 10px; }
+  .hero-art { height: 420px; order: -1; }
+  .modal { grid-template-columns: 1fr; top: auto; bottom: 0; left: 0; width: 100%; max-height: 94vh; border-radius: 24px 24px 0 0; transform: translateY(100%); overflow-y: auto; }
+  .modal.on { transform: none; }
+  .m-media { min-height: 340px; padding: 30px; }
+  .m-media svg { width: 56%; }
+  .m-body { max-height: none; overflow: visible; padding: 24px 20px 30px; }
+  .store { grid-template-columns: 1fr; }
+  .foot { grid-template-columns: 1fr 1fr; }
+  .search-res { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 620px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 10px; }
+  .card .row { flex-direction: column; gap: 4px; }
+  .card .price { text-align: left; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .card .price s { display: inline; }
+  .card h3 { font-size: 13.5px; }
+  .hp2 .tag, .hp3 .tag { display: none; }
+  .hero-art { height: 340px; }
+  .demo .row button i { display: none; }
+  .demo p { padding-bottom: 6px; }
+  .card .quick { display: none; }
+  .seasons { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .s-card { min-height: 220px; padding: 16px; }
+  .s-card h3 { font-size: 30px; }
+  .steps, .perks, .looks { grid-template-columns: 1fr; }
+  .perk { border-right: 0 !important; border-bottom: 1px solid var(--faint); }
+  .look { min-height: 400px; }
+  .hero-meta { gap: 22px; }
+  .hero-meta div b { font-size: 24px; }
+  .filters { flex-direction: column; align-items: stretch; }
+  .filters > * { min-width: 0; max-width: calc(100vw - 2 * var(--pad)); }
+  .chips { max-width: 100vw !important; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); }
+  .chip { white-space: nowrap; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)) 18px; padding: 0 var(--pad); }
+  .tab { flex: none; }
+  .seg.four { grid-template-columns: 1fr 1fr; }
+  .search-res { grid-template-columns: repeat(2, 1fr); }
+  .demo { left: 10px; bottom: 10px; }
+  .demo .row button { padding: 7px 8px; }
+  .pre-sec { border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body data-season="winter">
+
+<!-- общие градиенты для иллюстраций одежды -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="shade" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="shadeV" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".16"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="ann"><div class="ann-track" id="annTrack"></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <nav class="nav">
+      <a href="#catalog" data-go="w" data-i="nav_w">Женщинам</a>
+      <a href="#catalog" data-go="m" data-i="nav_m">Мужчинам</a>
+      <a href="#seasons" data-i="nav_seasons">Сезоны</a>
+      <a href="#preorder" data-i="nav_pre">Предзаказ</a>
+    </nav>
+    <button class="icon-btn burger" id="burger" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <a href="#" class="logo">FASL<i></i></a>
+    <div class="tools">
+      <div class="lang"><button data-lang="ru" class="on">RU</button><button data-lang="uz">UZ</button></div>
+      <button class="icon-btn" id="openSearch" aria-label="Поиск"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+      <button class="icon-btn" id="openFav" aria-label="Избранное"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg><span class="count" id="favCount">0</span></button>
+      <button class="icon-btn" id="openCart" aria-label="Корзина"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav">
+  <button class="x" id="mnavClose" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <a href="#catalog" data-go="w" data-i="nav_w">Женщинам</a>
+  <a href="#catalog" data-go="m" data-i="nav_m">Мужчинам</a>
+  <a href="#seasons" data-i="nav_seasons">Сезоны</a>
+  <a href="#preorder" data-i="nav_pre">Предзаказ</a>
+  <a href="#store" data-i="nav_store">Магазин</a>
+  <div class="lang" style="margin-top:24px; align-self:flex-start;"><button data-lang="ru" class="on">RU</button><button data-lang="uz">UZ</button></div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero" style="padding:0">
+  <canvas id="fx"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="hero-badge"><b id="heroIco">❄</b><span id="heroBadge"></span></span>
+      <h1 id="heroTitle"></h1>
+      <p class="lead" id="heroLead"></p>
+      <div class="ctas">
+        <a href="#catalog" class="btn btn-solid" id="heroCta1"></a>
+        <a href="#catalog" class="btn btn-line" id="heroCta2"></a>
+      </div>
+      <div class="hero-meta">
+        <div><b id="metaCount">0</b><span data-i="meta_items">моделей в наличии</span></div>
+        <div><b>1 <span data-i="meta_day_u" style="font-size:inherit;color:inherit">день</span></b><span data-i="meta_day">доставка по Ташкенту</span></div>
+        <div><b>−10%</b><span data-i="meta_pre">на предзаказ сезонов</span></div>
+      </div>
+    </div>
+    <div class="hero-art" id="heroArt">
+      <div class="hero-orb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEASONS -->
+<section id="seasons">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow" data-i="s_eyebrow">Четыре коллекции в году</span><h2 data-i="s_title" data-html>Одежда <em>по сезону</em></h2></div>
+      <p data-i="s_text">Текущий сезон — в наличии и с доставкой завтра. Будущие коллекции можно забронировать заранее со скидкой 10% и получить первыми.</p>
+    </div>
+    <div class="seasons" id="seasonCards"></div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow" data-i="c_eyebrow">Каталог</span><h2 id="catTitle"></h2></div>
+      <p id="catSub"></p>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="season-note" id="seasonNote"></div>
+    <div class="filters">
+      <div class="chips" id="genderChips"></div>
+      <div class="chips" id="catChips"></div>
+      <label class="sort"><span data-i="sort">Сортировка</span>
+        <select id="sort">
+          <option value="pop" data-i="sort_pop">Популярные</option>
+          <option value="asc" data-i="sort_asc">Сначала дешевле</option>
+          <option value="desc" data-i="sort_desc">Сначала дороже</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- LOOKS -->
+<section id="looks" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow" data-i="l_eyebrow">Готовые образы</span><h2 data-i="l_title" data-html>Собрали <em>за вас</em></h2></div>
+      <p data-i="l_text">Стилисты FASL подобрали сочетания из коллекции сезона. Нажмите на вещь — откроется карточка с размерами.</p>
+    </div>
+    <div class="looks" id="looksGrid"></div>
+  </div>
+</section>
+
+<!-- PREORDER -->
+<div class="pre-sec reveal" id="preorder">
+  <div class="sec-head">
+    <div><span class="eyebrow" data-i="p_eyebrow">Предзаказ</span><h2 data-i="p_title" data-html>Следующий сезон — <em>раньше всех</em></h2></div>
+    <p data-i="p_text">Коллекции, которые ещё не поступили, можно забронировать сейчас. Вещь будет отшита и отложена именно в вашем размере.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><b>01</b><h4 data-i="st1_t">Выберите вещь</h4><p data-i="st1_p">Откройте вкладку будущего сезона, выберите цвет и размер.</p></div>
+    <div class="step"><b>02</b><h4 data-i="st2_t">Внесите 30%</h4><p data-i="st2_p">Предоплата через Payme, Click или Uzum. Цена со скидкой 10% фиксируется.</p></div>
+    <div class="step"><b>03</b><h4 data-i="st3_t">Ждите старта сезона</h4><p data-i="st3_p">Напомним в Telegram, когда коллекция приедет на склад в Ташкенте.</p></div>
+    <div class="step"><b>04</b><h4 data-i="st4_t">Примерьте и доплатите</h4><p data-i="st4_p">Курьер привезёт в первые дни сезона. Не подошло — вернём предоплату.</p></div>
+  </div>
+</div>
+
+<!-- PERKS -->
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="perks reveal">
+      <div class="perk"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><h4 data-i="pk1_t">Доставка за 1 день</h4><p data-i="pk1_p">По всему Ташкенту. Бесплатно от 500 000 сум.</p></div>
+      <div class="perk"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg><h4 data-i="pk2_t">Примерка при курьере</h4><p data-i="pk2_p">Платите только за то, что подошло.</p></div>
+      <div class="perk"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><h4 data-i="pk3_t">Обмен и возврат</h4><p data-i="pk3_p">10 дней на обмен и возврат с чеком и бирками.</p></div>
+      <div class="perk"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><h4 data-i="pk4_t">Удобная оплата</h4><p data-i="pk4_p">Онлайн, картой или наличными.</p><div class="pay"><span>Payme</span><span>Click</span><span>Uzum</span><span>Uzcard</span><span>Humo</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORE -->
+<section id="store">
+  <div class="wrap">
+    <div class="store reveal">
+      <div class="store-card">
+        <span class="eyebrow" data-i="sh_eyebrow">Магазин в Ташкенте</span>
+        <h3 data-i="sh_title">Приходите примерить всю коллекцию</h3>
+        <div class="store-list">
+          <div><span data-i="sh_addr">Адрес</span><b id="stAddr"></b></div>
+          <div><span data-i="sh_hours">Часы работы</span><b data-i="sh_hours_v">Ежедневно 10:00–21:00</b></div>
+          <div><span data-i="sh_phone">Телефон</span><a id="stPhone"></a></div>
+          <div><span>Telegram</span><a id="stTg" target="_blank" rel="noopener"></a></div>
+          <div><span>Instagram</span><a id="stIg" target="_blank" rel="noopener"></a></div>
+        </div>
+        <p class="branches" data-i="sh_branches">Скоро — филиалы в Самарканде, Бухаре и Фергане.</p>
+      </div>
+      <div class="map">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="400" fill="var(--tile)"/>
+          <g stroke="var(--card)" stroke-width="14" fill="none" stroke-linecap="round">
+            <path d="M-20 120 C 120 110, 220 160, 330 150 S 520 90, 640 110"/>
+            <path d="M-20 300 C 140 280, 260 320, 380 290 S 560 250, 640 270"/>
+            <path d="M180 -20 C 190 120, 160 260, 200 420"/>
+            <path d="M420 -20 C 400 140, 460 260, 430 420"/>
+          </g>
+          <g stroke="var(--card)" stroke-width="5" fill="none" opacity=".8">
+            <path d="M-20 210 L 640 200"/><path d="M300 -20 L 320 420"/><path d="M60 -20 L 90 420"/><path d="M530 -20 L 520 420"/>
+            <path d="M-20 40 L 640 60"/><path d="M-20 360 L 640 350"/>
+          </g>
+          <path d="M-20 250 C 100 230, 200 240, 260 220 S 400 180, 640 190" stroke="var(--accent-2)" stroke-width="10" fill="none" opacity=".45"/>
+          <circle cx="312" cy="190" r="60" fill="var(--accent)" opacity=".08"/>
+          <circle cx="312" cy="190" r="26" fill="var(--accent)" opacity=".14"/>
+        </svg>
+        <div class="pin">FASL · <span data-i="tashkent">Ташкент</span></div>
+        <a class="btn btn-solid open" id="mapLink" target="_blank" rel="noopener" data-i="sh_route">Маршрут в Яндекс Картах</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="sub reveal" style="padding-top:20px">
+  <div class="wrap">
+    <span class="eyebrow" data-i="sub_eyebrow">Telegram-канал FASL</span>
+    <h2 data-i="sub_title" data-html>Узнавайте о новом сезоне <em>первыми</em></h2>
+    <p data-i="sub_text">Старт предзаказа, закрытые распродажи и образы недели — раньше, чем в Instagram.</p>
+    <a class="btn btn-accent" id="subLink" target="_blank" rel="noopener" data-i="sub_btn">Подписаться в Telegram</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="#">FASL<i></i></a><p style="color:var(--dim);margin-top:12px;max-width:300px" data-i="f_about">Одежда по сезону. Магазин и доставка по Ташкенту.</p></div>
+      <div><h5 data-i="f_shop">Магазин</h5><ul><li><a href="#catalog" data-go="w" data-i="nav_w">Женщинам</a></li><li><a href="#catalog" data-go="m" data-i="nav_m">Мужчинам</a></li><li><a href="#catalog" data-go="u" data-i="g_u">Аксессуары и унисекс</a></li><li><a href="#looks" data-i="f_looks">Образы</a></li></ul></div>
+      <div><h5 data-i="f_help">Покупателям</h5><ul><li><a href="#preorder" data-i="nav_pre">Предзаказ</a></li><li><a href="#" id="footSize" data-i="size_guide">Таблица размеров</a></li><li><a href="#store" data-i="f_delivery">Доставка и оплата</a></li><li><a href="#store" data-i="f_return">Обмен и возврат</a></li></ul></div>
+      <div><h5 data-i="f_contacts">Контакты</h5><ul><li><a id="fPhone"></a></li><li><a id="fTg" target="_blank" rel="noopener">Telegram</a></li><li><a id="fIg" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© <span id="year"></span> FASL. <span data-i="f_rights">Все права защищены.</span></span><span id="footSeason"></span></div>
+  </div>
+</footer>
+
+<!-- overlays -->
+<div class="veil" id="veil"></div>
+
+<aside class="drawer" id="cart" aria-label="Корзина">
+  <div class="d-head"><h3 id="cartTitle">Корзина</h3><button class="x" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="d-body" id="cartBody"></div>
+  <div class="d-foot" id="cartFoot"></div>
+</aside>
+
+<div class="modal" id="pModal" role="dialog" aria-modal="true">
+  <button class="m-close" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="m-media" id="mMedia"></div>
+  <div class="m-body" id="mBody"></div>
+</div>
+
+<div class="sheet" id="sizeSheet">
+  <div style="display:flex;justify-content:space-between;align-items:start"><h3 data-i="size_guide">Таблица размеров</h3><button class="x" data-close-sheet><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <table>
+    <thead><tr><th data-i="sz_int">Размер</th><th>RU</th><th data-i="sz_chest">Грудь, см</th><th data-i="sz_waist">Талия, см</th><th data-i="sz_hips">Бёдра, см</th></tr></thead>
+    <tbody>
+      <tr><td>XS</td><td>42</td><td>82–86</td><td>64–68</td><td>88–92</td></tr>
+      <tr><td>S</td><td>44</td><td>86–90</td><td>68–72</td><td>92–96</td></tr>
+      <tr><td>M</td><td>46–48</td><td>90–98</td><td>72–80</td><td>96–102</td></tr>
+      <tr><td>L</td><td>50</td><td>98–104</td><td>80–88</td><td>102–108</td></tr>
+      <tr><td>XL</td><td>52–54</td><td>104–112</td><td>88–96</td><td>108–114</td></tr>
+      <tr><td>XXL</td><td>56</td><td>112–120</td><td>96–104</td><td>114–120</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px;color:var(--dim);margin-top:14px" data-i="sz_note">Обувь — в европейских размерах (36–45). Сомневаетесь — напишите в Telegram, подберём по меркам.</p>
+</div>
+
+<div class="search" id="search">
+  <div class="wrap">
+    <div class="search-in">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <input id="searchInput" type="search" autocomplete="off" />
+      <button class="x" data-close-search aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-hint" id="searchHint"></div>
+    <div class="search-res" id="searchRes"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="demo" id="demo">
+  <p><span data-i="demo_t">Демо: дизайн сезона</span><button id="demoMin">—</button></p>
+  <div class="row" id="demoRow"></div>
+</div>
+
+<script>
+/* =========================================================
+   НАСТРОЙКИ МАГАЗИНА — заменить на данные клиента
+   ========================================================= */
+const CONFIG = {
+  name: 'FASL',
+  city: { ru: 'Ташкент', uz: 'Toshkent' },
+  address: { ru: 'Ташкент, Мирабадский район', uz: 'Toshkent, Mirobod tumani' }, // ← точный адрес магазина
+  phone: '+998 71 200-00-00',           // ← телефон клиента (сейчас заглушка)
+  telegram: 'fasl_uz',                  // ← @username менеджера / бота, куда уходят заказы
+  telegramChannel: 'fasl_uz',           // ← канал
+  instagram: 'fasl.uz',
+  freeShipFrom: 500000,                 // бесплатная доставка от суммы, сум
+  shipPrice: 30000,                     // доставка по Ташкенту, сум
+  preorderDiscount: 0.10,               // скидка на предзаказ
+  preorderPrepay: 0.30,                 // предоплата за предзаказ
+  showDemoSwitcher: true,               // панель «Демо: дизайн сезона» — выключить на боевом сайте
+  ORDER_ENDPOINT: null,                 // позже: POST-адрес Telegram-бота / CRM, напр. 'https://api.fasl.uz/order'
+};
+
+/* Сезоны (по календарю Узбекистана, часовой пояс Asia/Tashkent) */
+const SEASONS = ['winter', 'spring', 'summer', 'autumn'];
+const SEASON_START = { spring: 3, summer: 6, autumn: 9, winter: 12 }; // месяц начала (1-го числа)
+
+/* ---------- i18n ---------- */
+const T = {
+  ru: {
+    nav_w: 'Женщинам', nav_m: 'Мужчинам', nav_seasons: 'Сезоны', nav_pre: 'Предзаказ', nav_store: 'Магазин',
+    winter: 'Зима', spring: 'Весна', summer: 'Лето', autumn: 'Осень',
+    winter_in: 'зимы', spring_in: 'весны', summer_in: 'лета', autumn_in: 'осени',
+    ann: ['Доставка по Ташкенту за 1 день', 'Бесплатно от 500 000 сум', 'Примерка при курьере', 'Оплата Payme · Click · Uzum', 'Предзаказ следующего сезона −10%', 'Обмен и возврат 10 дней'],
+    hero_badge: (s) => `Сезон «${s}» уже в магазине`,
+    hero_lead: {
+      winter: 'Тёплые пуховики, шерстяные пальто и кашемир для ташкентской зимы. Всё в наличии, привезём завтра.',
+      spring: 'Лёгкие тренчи, платья в цветок и кеды для первых тёплых дней. Всё в наличии, привезём завтра.',
+      summer: 'Лён, хлопок и панамы для +40°. Дышащие ткани, светлые цвета. Всё в наличии, привезём завтра.',
+      autumn: 'Пальто, свитеры с косами и челси для золотой осени. Всё в наличии, привезём завтра.',
+    },
+    hero_title: { winter: 'Тепло <em>в&nbsp;деталях</em>', spring: 'Цветёт <em>всё</em>', summer: 'Лето <em>налегке</em>', autumn: 'Осень <em>в&nbsp;цвете</em>' },
+    cta1: (s) => `Смотреть ${s}`, cta2: (s) => `Предзаказ: ${s}`,
+    meta_items: 'моделей в наличии', meta_day: 'доставка по Ташкенту', meta_day_u: 'день', meta_pre: 'на предзаказ сезонов',
+    s_eyebrow: 'Четыре коллекции в году', s_title: 'Одежда <em>по сезону</em>',
+    s_text: 'Текущий сезон — в наличии и с доставкой завтра. Будущие коллекции можно забронировать заранее со скидкой 10% и получить первыми.',
+    now: 'Сейчас в наличии', pre_from: (d) => `Предзаказ · с ${d}`, days_left: (n) => `до старта ${n} дн.`,
+    open_season: 'Открыть коллекцию',
+    c_eyebrow: 'Каталог', cat_title_now: (s) => `${s} — <em>в наличии</em>`, cat_title_pre: (s) => `${s} — <em>предзаказ</em>`, cat_title_fav: 'Избранное',
+    cat_sub_now: 'Отправим сегодня, если закажете до 16:00. Примерка при курьере.',
+    cat_sub_pre: (d) => `Коллекция поступит ${d}. Бронируйте сейчас со скидкой 10% и предоплатой 30%.`,
+    cat_sub_fav: 'Вещи, которые вы отметили сердечком.',
+    note_now: (s) => `<b>Сезон «${s}» в наличии.</b> Цены финальные, доставка по Ташкенту завтра — или заберите в магазине сегодня.`,
+    note_pre: (s, d) => `<b>Это предзаказ коллекции «${s}».</b> Вещи поступят ${d}. Сейчас платите 30%, остальное — при получении. Скидка 10% уже в цене.`,
+    note_fav: '<b>Избранное</b> хранится в этом браузере. Вещи из будущих сезонов оформляются как предзаказ.',
+    tab_now: 'сейчас', tab_pre: 'предзаказ', tab_fav: 'Избранное',
+    g_all: 'Все', g_w: 'Женщинам', g_m: 'Мужчинам', g_u: 'Аксессуары и унисекс',
+    c_all: 'Всё', c_outer: 'Верхняя одежда', c_knit: 'Трикотаж', c_tops: 'Рубашки и футболки', c_bottoms: 'Брюки и юбки', c_dresses: 'Платья', c_acc: 'Аксессуары', c_shoes: 'Обувь',
+    sort: 'Сортировка', sort_pop: 'Популярные', sort_asc: 'Сначала дешевле', sort_desc: 'Сначала дороже',
+    b_pre: 'Предзаказ', b_hot: 'Хит', b_new: 'Новинка', b_low: (n) => `Осталось ${n}`,
+    quick: 'Быстро добавить — размер', empty_grid: 'Здесь пока пусто.',
+    l_eyebrow: 'Готовые образы', l_title: 'Собрали <em>за вас</em>', l_text: 'Стилисты FASL подобрали сочетания из коллекции сезона. Нажмите на вещь — откроется карточка с размерами.',
+    look_word: 'Образ',
+    p_eyebrow: 'Предзаказ', p_title: 'Следующий сезон — <em>раньше всех</em>', p_text: 'Коллекции, которые ещё не поступили, можно забронировать сейчас. Вещь будет отшита и отложена именно в вашем размере.',
+    st1_t: 'Выберите вещь', st1_p: 'Откройте вкладку будущего сезона, выберите цвет и размер.',
+    st2_t: 'Внесите 30%', st2_p: 'Предоплата через Payme, Click или Uzum. Цена со скидкой 10% фиксируется.',
+    st3_t: 'Ждите старта сезона', st3_p: 'Напомним в Telegram, когда коллекция приедет на склад в Ташкенте.',
+    st4_t: 'Примерьте и доплатите', st4_p: 'Курьер привезёт в первые дни сезона. Не подошло — вернём предоплату.',
+    pk1_t: 'Доставка за 1 день', pk1_p: 'По всему Ташкенту. Бесплатно от 500 000 сум.', pk2_t: 'Примерка при курьере', pk2_p: 'Платите только за то, что подошло.',
+    pk3_t: 'Обмен и возврат', pk3_p: '10 дней на обмен и возврат с чеком и бирками.', pk4_t: 'Удобная оплата', pk4_p: 'Онлайн, картой или наличными.',
+    sh_eyebrow: 'Магазин в Ташкенте', sh_title: 'Приходите примерить всю коллекцию', sh_addr: 'Адрес', sh_hours: 'Часы работы', sh_hours_v: 'Ежедневно 10:00–21:00', sh_phone: 'Телефон',
+    sh_branches: 'Скоро — филиалы в Самарканде, Бухаре и Фергане.', sh_route: 'Маршрут в Яндекс Картах', tashkent: 'Ташкент',
+    sub_eyebrow: 'Telegram-канал FASL', sub_title: 'Узнавайте о новом сезоне <em>первыми</em>', sub_text: 'Старт предзаказа, закрытые распродажи и образы недели — раньше, чем в Instagram.', sub_btn: 'Подписаться в Telegram',
+    f_about: 'Одежда по сезону. Магазин и доставка по Ташкенту.', f_shop: 'Магазин', f_looks: 'Образы', f_help: 'Покупателям', f_delivery: 'Доставка и оплата', f_return: 'Обмен и возврат', f_contacts: 'Контакты', f_rights: 'Все права защищены.',
+    f_season: (s) => `Дизайн сайта: ${s}. Меняется автоматически со сменой сезона.`,
+    size_guide: 'Таблица размеров', sz_int: 'Размер', sz_chest: 'Грудь, см', sz_waist: 'Талия, см', sz_hips: 'Бёдра, см', sz_note: 'Обувь — в европейских размерах (36–45). Сомневаетесь — напишите в Telegram, подберём по меркам.',
+    color: 'Цвет', size: 'Размер', choose_size: 'Выберите размер', add: 'В корзину', add_pre: 'Оформить предзаказ', added: 'Добавлено в корзину', added_pre: 'Предзаказ добавлен в корзину', view_cart: 'Открыть',
+    in_stock: 'В наличии в Ташкенте — доставка завтра', pre_box_t: (s) => `Предзаказ коллекции «${s}»`,
+    pre_box: (d, pp) => `Поступление: <b>${d}</b><br>Предоплата сейчас: <b>${pp}</b> (30%)<br>Остаток — при получении. Отмена предзаказа — с возвратом предоплаты.`,
+    acc_comp: 'Состав и уход', acc_del: 'Доставка', acc_ret: 'Обмен и возврат',
+    acc_del_p: 'По Ташкенту — на следующий день, 30 000 сум, бесплатно от 500 000 сум. Самовывоз из магазина — сегодня. Примерка при курьере 15 минут.',
+    acc_ret_p: 'Обмен и возврат в течение 10 дней при сохранении товарного вида, бирок и чека. Деньги вернём тем же способом оплаты.',
+    cart: 'Корзина', cart_empty_t: 'Корзина пуста', cart_empty_p: 'Начните с коллекции текущего сезона — она в наличии.', to_catalog: 'В каталог',
+    grp_now: 'В наличии', grp_pre: 'Предзаказ', remove: 'Удалить',
+    ship_left: (s) => `Добавьте ещё ${s} — и доставка бесплатно`, ship_free: 'Доставка по Ташкенту бесплатно 🎉',
+    s_stock: 'Товары в наличии', s_pre: 'Предзаказ (со скидкой 10%)', s_ship: 'Доставка', s_free: 'Бесплатно', s_prepay: 'Предоплата за предзаказ (30%)', s_now: 'К оплате сейчас', s_later: 'Доплата при получении предзаказа', s_total: 'Итого',
+    checkout: 'Оформить заказ', back: '← Назад в корзину',
+    f_name: 'Имя', f_phone: 'Телефон', f_delivery_t: 'Получение', f_courier: 'Курьером', f_pickup: 'Самовывоз', f_district: 'Район Ташкента', f_address: 'Адрес (улица, дом, квартира)', f_pay: 'Оплата', f_cash: 'Наличными', f_comment: 'Комментарий',
+    place: 'Подтвердить заказ', placing: 'Отправляем…', done_t: 'Заказ принят', done_p: (n) => `Номер заказа <b>${n}</b>. Менеджер свяжется с вами в течение 15 минут, чтобы подтвердить детали и отправить ссылку на оплату.`, done_btn: 'Продолжить покупки',
+    err_form: 'Заполните имя, телефон и адрес',
+    search_ph: 'Что ищете? Пальто, лён, шарф…', search_try: 'Популярное:', search_none: 'Ничего не нашли — попробуйте другое слово.',
+    fav_added: 'Добавлено в избранное', fav_removed: 'Убрано из избранного',
+    demo_t: 'Демо: дизайн сезона', demo_auto: 'Авто',
+    order_msg: 'Новый заказ FASL', sum: 'сум', pcs: 'шт',
+    months: ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+    cat_names: { outer: 'Верхняя одежда', knit: 'Трикотаж', tops: 'Рубашки и футболки', bottoms: 'Брюки и юбки', dresses: 'Платья', acc: 'Аксессуары', shoes: 'Обувь' },
+    g_names: { w: 'Женское', m: 'Мужское', u: 'Унисекс' },
+  },
+  uz: {
+    nav_w: 'Ayollar', nav_m: 'Erkaklar', nav_seasons: 'Fasllar', nav_pre: 'Oldindan buyurtma', nav_store: "Do'kon",
+    winter: 'Qish', spring: 'Bahor', summer: 'Yoz', autumn: 'Kuz',
+    winter_in: 'qish', spring_in: 'bahor', summer_in: 'yoz', autumn_in: 'kuz',
+    ann: ["Toshkent bo'ylab 1 kunda yetkazish", "500 000 so'mdan bepul", 'Kuryer oldida kiyib ko\'rish', "To'lov Payme · Click · Uzum", "Keyingi fasl oldindan buyurtma −10%", 'Almashtirish va qaytarish 10 kun'],
+    hero_badge: (s) => `«${s}» fasli do'konda`,
+    hero_lead: {
+      winter: "Toshkent qishi uchun issiq kurtkalar, jun paltolar va kashemir. Hammasi mavjud, ertaga yetkazamiz.",
+      spring: "Iliq kunlar uchun yengil trenchlar, gulli ko'ylaklar va kedlar. Hammasi mavjud, ertaga yetkazamiz.",
+      summer: "+40° uchun zig'ir, paxta va panamalar. Nafas oluvchi matolar. Hammasi mavjud, ertaga yetkazamiz.",
+      autumn: "Oltin kuz uchun paltolar, to'qilgan sviterlar va chelsi. Hammasi mavjud, ertaga yetkazamiz.",
+    },
+    hero_title: { winter: 'Iliqlik <em>tafsilotlarda</em>', spring: 'Hamma narsa <em>gullaydi</em>', summer: 'Yoz <em>yengil</em>', autumn: 'Kuz <em>ranglarda</em>' },
+    cta1: (s) => `${s} kolleksiyasi`, cta2: (s) => `Oldindan buyurtma: ${s}`,
+    meta_items: 'model mavjud', meta_day: "Toshkent bo'ylab yetkazish", meta_day_u: 'kun', meta_pre: 'fasllarga oldindan buyurtma',
+    s_eyebrow: "Yilda to'rtta kolleksiya", s_title: "Faslga mos <em>kiyim</em>",
+    s_text: "Joriy fasl — mavjud va ertaga yetkaziladi. Kelgusi kolleksiyalarni 10% chegirma bilan oldindan band qiling va birinchi bo'lib oling.",
+    now: 'Hozir mavjud', pre_from: (d) => `Oldindan buyurtma · ${d} dan`, days_left: (n) => `boshlanishiga ${n} kun`,
+    open_season: 'Kolleksiyani ochish',
+    c_eyebrow: 'Katalog', cat_title_now: (s) => `${s} — <em>mavjud</em>`, cat_title_pre: (s) => `${s} — <em>oldindan buyurtma</em>`, cat_title_fav: 'Sevimlilar',
+    cat_sub_now: "Soat 16:00 gacha buyurtma bersangiz, bugun jo'natamiz. Kuryer oldida kiyib ko'rish.",
+    cat_sub_pre: (d) => `Kolleksiya ${d} keladi. Hozir 10% chegirma va 30% oldindan to'lov bilan band qiling.`,
+    cat_sub_fav: "Yurakcha bilan belgilagan narsalaringiz.",
+    note_now: (s) => `<b>«${s}» fasli mavjud.</b> Narxlar yakuniy, Toshkent bo'ylab ertaga yetkazamiz — yoki bugun do'kondan olib keting.`,
+    note_pre: (s, d) => `<b>Bu «${s}» kolleksiyasiga oldindan buyurtma.</b> Mahsulotlar ${d} keladi. Hozir 30% to'laysiz, qolgani — olganda. 10% chegirma narxda.`,
+    note_fav: "<b>Sevimlilar</b> shu brauzerda saqlanadi. Kelgusi fasl mahsulotlari oldindan buyurtma sifatida rasmiylashtiriladi.",
+    tab_now: 'hozir', tab_pre: 'oldindan', tab_fav: 'Sevimlilar',
+    g_all: 'Hammasi', g_w: 'Ayollar', g_m: 'Erkaklar', g_u: 'Aksessuarlar va uniseks',
+    c_all: 'Hammasi', c_outer: 'Ustki kiyim', c_knit: 'Trikotaj', c_tops: "Ko'ylak va futbolkalar", c_bottoms: 'Shim va yubkalar', c_dresses: "Ko'ylaklar", c_acc: 'Aksessuarlar', c_shoes: 'Poyabzal',
+    sort: 'Saralash', sort_pop: 'Ommabop', sort_asc: 'Avval arzonlari', sort_desc: 'Avval qimmatlari',
+    b_pre: 'Oldindan', b_hot: 'Xit', b_new: 'Yangi', b_low: (n) => `${n} ta qoldi`,
+    quick: "Tez qo'shish — o'lcham", empty_grid: "Hozircha bo'sh.",
+    l_eyebrow: 'Tayyor obrazlar', l_title: "Siz uchun <em>tanladik</em>", l_text: "FASL stilistlari fasl kolleksiyasidan uyg'unliklarni tanladi. Mahsulotni bosing — o'lchamlar bilan karta ochiladi.",
+    look_word: 'Obraz',
+    p_eyebrow: 'Oldindan buyurtma', p_title: "Keyingi fasl — <em>hammadan oldin</em>", p_text: "Hali kelmagan kolleksiyalarni hozir band qilish mumkin. Mahsulot aynan sizning o'lchamingizda tikiladi va saqlab qo'yiladi.",
+    st1_t: 'Mahsulotni tanlang', st1_p: "Kelgusi fasl bo'limini oching, rang va o'lchamni tanlang.",
+    st2_t: "30% to'lang", st2_p: "Payme, Click yoki Uzum orqali oldindan to'lov. 10% chegirmali narx qotiriladi.",
+    st3_t: 'Fasl boshlanishini kuting', st3_p: "Kolleksiya Toshkentdagi omborga kelganda Telegramda eslatamiz.",
+    st4_t: "Kiyib ko'ring va to'lang", st4_p: "Kuryer faslning birinchi kunlarida olib keladi. Mos kelmasa — oldindan to'lovni qaytaramiz.",
+    pk1_t: '1 kunda yetkazish', pk1_p: "Butun Toshkent bo'ylab. 500 000 so'mdan bepul.", pk2_t: "Kuryer oldida kiyib ko'rish", pk2_p: "Faqat mos kelganiga to'laysiz.",
+    pk3_t: 'Almashtirish va qaytarish', pk3_p: "Chek va yorliqlar bilan 10 kun ichida.", pk4_t: "Qulay to'lov", pk4_p: 'Onlayn, karta yoki naqd.',
+    sh_eyebrow: "Toshkentdagi do'kon", sh_title: "Butun kolleksiyani kiyib ko'ring", sh_addr: 'Manzil', sh_hours: 'Ish vaqti', sh_hours_v: 'Har kuni 10:00–21:00', sh_phone: 'Telefon',
+    sh_branches: "Tez orada — Samarqand, Buxoro va Farg'onada filiallar.", sh_route: 'Yandex Xaritada yo\'nalish', tashkent: 'Toshkent',
+    sub_eyebrow: 'FASL Telegram kanali', sub_title: "Yangi fasl haqida <em>birinchi</em> biling", sub_text: "Oldindan buyurtma boshlanishi, yopiq chegirmalar va hafta obrazlari — Instagramdan oldin.", sub_btn: "Telegramda obuna bo'lish",
+    f_about: "Faslga mos kiyim. Toshkentda do'kon va yetkazib berish.", f_shop: "Do'kon", f_looks: 'Obrazlar', f_help: 'Xaridorlarga', f_delivery: "Yetkazish va to'lov", f_return: 'Almashtirish va qaytarish', f_contacts: 'Aloqa', f_rights: 'Barcha huquqlar himoyalangan.',
+    f_season: (s) => `Sayt dizayni: ${s}. Fasl almashganda avtomatik o'zgaradi.`,
+    size_guide: "O'lchamlar jadvali", sz_int: "O'lcham", sz_chest: "Ko'krak, sm", sz_waist: 'Bel, sm', sz_hips: 'Son, sm', sz_note: "Poyabzal — Yevropa o'lchamlarida (36–45). Ikkilansangiz — Telegramga yozing, o'lchovlar bo'yicha tanlaymiz.",
+    color: 'Rang', size: "O'lcham", choose_size: "O'lchamni tanlang", add: "Savatga", add_pre: 'Oldindan buyurtma berish', added: "Savatga qo'shildi", added_pre: "Oldindan buyurtma savatga qo'shildi", view_cart: 'Ochish',
+    in_stock: 'Toshkentda mavjud — ertaga yetkazamiz', pre_box_t: (s) => `«${s}» kolleksiyasiga oldindan buyurtma`,
+    pre_box: (d, pp) => `Kelishi: <b>${d}</b><br>Hozir oldindan to'lov: <b>${pp}</b> (30%)<br>Qolgani — olganda. Bekor qilinsa, oldindan to'lov qaytariladi.`,
+    acc_comp: 'Tarkibi va parvarish', acc_del: 'Yetkazish', acc_ret: 'Almashtirish va qaytarish',
+    acc_del_p: "Toshkent bo'ylab — ertasi kuni, 30 000 so'm, 500 000 so'mdan bepul. Do'kondan olib ketish — bugun. Kuryer oldida 15 daqiqa kiyib ko'rish.",
+    acc_ret_p: "Tovar ko'rinishi, yorliqlar va chek saqlangan holda 10 kun ichida almashtirish va qaytarish. Pul o'sha to'lov usuli bilan qaytariladi.",
+    cart: 'Savat', cart_empty_t: "Savat bo'sh", cart_empty_p: "Joriy fasl kolleksiyasidan boshlang — u mavjud.", to_catalog: 'Katalogga',
+    grp_now: 'Mavjud', grp_pre: 'Oldindan buyurtma', remove: "O'chirish",
+    ship_left: (s) => `Yana ${s} qo'shing — yetkazish bepul`, ship_free: "Toshkent bo'ylab yetkazish bepul 🎉",
+    s_stock: 'Mavjud mahsulotlar', s_pre: 'Oldindan buyurtma (10% chegirma)', s_ship: 'Yetkazish', s_free: 'Bepul', s_prepay: "Oldindan to'lov (30%)", s_now: "Hozir to'lanadi", s_later: "Olganda to'lanadi", s_total: 'Jami',
+    checkout: 'Buyurtma berish', back: '← Savatga qaytish',
+    f_name: 'Ism', f_phone: 'Telefon', f_delivery_t: 'Qabul qilish', f_courier: 'Kuryer', f_pickup: "Olib ketish", f_district: 'Toshkent tumani', f_address: "Manzil (ko'cha, uy, xonadon)", f_pay: "To'lov", f_cash: 'Naqd', f_comment: 'Izoh',
+    place: 'Buyurtmani tasdiqlash', placing: 'Yuborilmoqda…', done_t: 'Buyurtma qabul qilindi', done_p: (n) => `Buyurtma raqami <b>${n}</b>. Menejer 15 daqiqa ichida bog'lanib, tafsilotlarni tasdiqlaydi va to'lov havolasini yuboradi.`, done_btn: 'Xaridni davom ettirish',
+    err_form: 'Ism, telefon va manzilni kiriting',
+    search_ph: 'Nima izlayapsiz? Palto, zig\'ir, sharf…', search_try: 'Ommabop:', search_none: "Hech narsa topilmadi — boshqa so'z bilan urinib ko'ring.",
+    fav_added: "Sevimlilarga qo'shildi", fav_removed: 'Sevimlilardan olib tashlandi',
+    demo_t: 'Demo: fasl dizayni', demo_auto: 'Avto',
+    order_msg: 'Yangi FASL buyurtmasi', sum: "so'm", pcs: 'dona',
+    months: ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],
+    cat_names: { outer: 'Ustki kiyim', knit: 'Trikotaj', tops: "Ko'ylak va futbolkalar", bottoms: 'Shim va yubkalar', dresses: "Ko'ylaklar", acc: 'Aksessuarlar', shoes: 'Poyabzal' },
+    g_names: { w: 'Ayollar', m: 'Erkaklar', u: 'Uniseks' },
+  }
+};
+let lang = localStorage.getItem('fasl_lang') || 'ru';
+const t = (k) => T[lang][k] ?? T.ru[k] ?? k;
+
+/* =========================================================
+   АССОРТИМЕНТ
+   [id, сезон, пол, категория, тип рисунка, RU, UZ, цена, цвета, размеры, метка, состав RU, состав UZ]
+   цвета: [hex, RU, UZ]; метка: hot | new | low:N
+   ========================================================= */
+const C = {
+  milk: ['#efe9df','Молочный','Sutrang'], graphite: ['#2f3338','Графит','Grafit'], ice: ['#b9cde0','Ледяной','Muzrang'],
+  camel: ['#b48a5a','Кэмел','Kemel'], charcoal: ['#3a3a3c','Антрацит','Antratsit'], sand: ['#d9c7ad','Песочный','Qumrang'],
+  choco: ['#6b4f3a','Шоколад','Shokolad'], navy: ['#1d2a3a','Тёмно-синий','To\'q ko\'k'], olive: ['#5b6b4a','Оливковый','Zaytun'],
+  cream: ['#e7dccb','Кремовый','Krem'], wine: ['#8a2f3a','Бордо','Bordo'], steel: ['#3c4a5c','Стальной','Po\'lat'],
+  ink: ['#2b2f36','Чёрно-синий','Qora-ko\'k'], oat: ['#a7926f','Овсяный','Suli'], grey: ['#6d7a86','Серый','Kulrang'],
+  black: ['#1f1f22','Чёрный','Qora'], stone: ['#4a4540','Тёмный камень','To\'q tosh'], bone: ['#d8cfc2','Светлый','Och'],
+  caramel: ['#c9a27a','Карамель','Karamel'], sky: ['#9aa9b8','Пепельно-голубой','Kul-ko\'k'], rust: ['#b5562b','Ржавый','Zang'],
+  brown: ['#3a2a20','Коричневый','Jigarrang'], beige: ['#cdb48e','Бежевый','Bej'], khaki: ['#6f7d5c','Хаки','Xaki'],
+  rose: ['#f0c9cf','Пудровый','Pudra'], mint: ['#c9d8b6','Мятный','Yalpiz'], oxford: ['#cfe0ef','Голубой','Havorang'], white: ['#f7f5f0','Белый','Oq'],
+  vanilla: ['#f4e3c7','Ваниль','Vanil'], sage: ['#c7d6c0','Шалфей','Shalfey'], denim: ['#5a7392','Деним','Denim'], rawd: ['#2a3a52','Тёмный деним','To\'q denim'],
+  lilac: ['#e6d3e6','Сиреневый','Siren'], pistachio: ['#a9b98f','Фисташковый','Pista'], canvas: ['#e9dcc6','Натуральный','Tabiiy'], forest: ['#4c5a3f','Лесной','O\'rmon'],
+  linen: ['#f6efe2','Лён','Zig\'ir'], terracotta: ['#e98a5a','Терракота','Terrakota'], lsand: ['#f2ece0','Белый лён','Oq zig\'ir'], lagoon: ['#9cc0d6','Лагуна','Laguna'],
+  mustard: ['#e3b25a','Горчичный','Xantal'], khakil: ['#d8c4a0','Светлый хаки','Och xaki'], sun: ['#ffd27a','Солнечный','Quyosh'], sea: ['#7fb7a7','Морской','Dengiz'],
+  tort: ['#8b5a2b','Черепаховый','Toshbaqa'], coral: ['#ff6b3d','Коралл','Marjon'], fog: ['#eef0f2','Белый туман','Oq tuman'], straw: ['#d6b98a','Солома','Somon'],
+  cognac: ['#8a5a3a','Коньячный','Konyak'], moss: ['#5b5f46','Мох','Mox'], tobacco: ['#6b4a2e','Табачный','Tamaki'], pine: ['#3d4a3a','Хвойный','Archa'],
+  ash: ['#5a5a52','Пепельный','Kul'], honey: ['#e6c79a','Медовый','Asal'], brick: ['#7a3b2a','Кирпичный','G\'isht'], tartan: ['#a4462a','Красная клетка','Qizil katak'],
+  saddle: ['#5a3a22','Седло','Egar'], jet: ['#1b1b1b','Чёрный','Qora'], greenTweed: ['#6e6a4a','Твид','Tvid'],
+};
+const SZ = { w: ['XS','S','M','L','XL'], m: ['S','M','L','XL','XXL'], u: ['S','M','L','XL'], shoes: ['36','37','38','39','40','41','42','43','44','45'], one: ['ONE'] };
+const CARE = {
+  down: ['Наполнитель: 90% пух, 10% перо. Верх: нейлон с водоотталкивающей пропиткой. Деликатная стирка 30°.', "To'ldiruvchi: 90% par, 10% pat. Ust: suv o'tkazmaydigan neylon. 30° da yumshoq yuvish."],
+  wool: ['80% шерсть, 20% полиамид. Подкладка: вискоза. Только химчистка.', '80% jun, 20% poliamid. Astar: viskoza. Faqat kimyoviy tozalash.'],
+  merino: ['100% мериносовая шерсть. Ручная стирка 30°, сушить в расправленном виде.', "100% merinos juni. Qo'lda 30° da yuvish, yoyib quritish."],
+  cotton: ['100% хлопок. Стирка 30°, не отбеливать.', '100% paxta. 30° da yuvish, oqartirmaslik.'],
+  linen: ['100% лён. Стирка 40°, гладить влажным.', "100% zig'ir. 40° da yuvish, nam holda dazmollash."],
+  denim: ['99% хлопок, 1% эластан. Стирать наизнанку 30°.', "99% paxta, 1% elastan. Teskari aylantirib 30° da yuvish."],
+  leather: ['Натуральная кожа, подошва — термопластичная резина. Уход кремом в тон.', "Tabiiy charm, tagi — termoplastik rezina. Rangiga mos krem bilan parvarish."],
+  cashmere: ['100% кашемир. Ручная стирка 20°, не отжимать.', "100% kashemir. Qo'lda 20° da yuvish, siqmaslik."],
+  poly: ['Полиэстер с пропиткой, хлопковая подкладка. Стирка 30°.', "Shimdirilgan poliester, paxta astar. 30° da yuvish."],
+  straw: ['Натуральная рафия, хлопковая подкладка. Протирать влажной тканью.', "Tabiiy rafiya, paxta astar. Nam mato bilan artish."],
+};
+const RAW = [
+  // ---- ЗИМА ----
+  ['w1','winter','w','outer','puffer','Пуховик оверсайз «Чимган»','«Chimyon» oversayz kurtka',1890000,['milk','graphite','ice'],'w','hot','down'],
+  ['w2','winter','m','outer','coat','Пальто из шерсти «Северное»','«Shimoliy» jun palto',2450000,['camel','charcoal'],'m','','wool'],
+  ['w3','winter','w','outer','coatBelt','Пальто-халат с поясом','Kamarli xalat-palto',2190000,['sand','choco'],'w','new','wool'],
+  ['w4','winter','m','outer','puffer','Пуховик Arctic с капюшоном','Kapyushonli Arctic kurtka',2090000,['navy','olive'],'m','low:3','down'],
+  ['w5','winter','w','knit','sweater','Свитер из мериноса','Merinos sviter',690000,['cream','wine','steel'],'w','hot','merino'],
+  ['w6','winter','m','knit','turtleneck','Джемпер с высоким горлом','Baland yoqali jemper',640000,['ink','oat'],'m','','merino'],
+  ['w7','winter','u','knit','hoodie','Худи утеплённое','Issiq xudi',520000,['grey','black'],'u','','cotton'],
+  ['w8','winter','w','bottoms','trousers','Брюки из шерсти','Jun shim',790000,['stone','bone'],'w','','wool'],
+  ['w9','winter','u','acc','scarf','Шарф из кашемира','Kashemir sharf',450000,['caramel','sky','wine'],'one','hot','cashmere'],
+  ['w10','winter','u','acc','beanie','Шапка в рубчик','Qovurg\'ali shapka',240000,['milk','ink','rust'],'one','','merino'],
+  ['w11','winter','u','shoes','boots','Ботинки на меху','Mo\'ynali botinka',1290000,['brown','black'],'shoes','low:4','leather'],
+  ['w12','winter','w','dresses','sweaterDress','Платье-свитер','Sviter-ko\'ylak',890000,['oat','steel'],'w','new','merino'],
+  // ---- ВЕСНА ----
+  ['s1','spring','w','outer','coatBelt','Тренч классический','Klassik trench',1690000,['beige','navy'],'w','hot','poly'],
+  ['s2','spring','m','outer','bomber','Бомбер лёгкий','Yengil bomber',890000,['khaki','navy'],'m','','poly'],
+  ['s3','spring','w','dresses','dress','Платье миди в цветок','Gulli midi ko\'ylak',790000,['rose','mint'],'w','new','cotton'],
+  ['s4','spring','m','tops','shirt','Рубашка оксфорд','Oksford ko\'ylak',420000,['oxford','white'],'m','','cotton'],
+  ['s5','spring','w','knit','cardigan','Кардиган тонкий','Yupqa kardigan',560000,['vanilla','sage'],'w','','cotton'],
+  ['s6','spring','m','bottoms','jeans','Джинсы прямые','To\'g\'ri jinsi',590000,['denim','rawd'],'m','hot','denim'],
+  ['s7','spring','w','bottoms','skirt','Юбка плиссе','Plisse yubka',520000,['lilac','pistachio'],'w','','poly'],
+  ['s8','spring','u','shoes','sneakers','Кеды кожаные','Charm kedlar',890000,['white','black'],'shoes','','leather'],
+  ['s9','spring','u','acc','tote','Шопер холщовый','Brezent shoper',220000,['canvas','forest'],'one','','cotton'],
+  ['s10','spring','m','bottoms','trousers','Чиносы','Chinos shim',520000,['beige','olive'],'m','','cotton'],
+  // ---- ЛЕТО ----
+  ['y1','summer','w','dresses','sundress','Сарафан льняной','Zig\'ir sarafan',650000,['linen','terracotta'],'w','hot','linen'],
+  ['y2','summer','m','tops','shirt','Рубашка из льна','Zig\'ir ko\'ylak',480000,['lsand','lagoon'],'m','hot','linen'],
+  ['y3','summer','u','tops','tee','Футболка basic','Basic futbolka',169000,['white','black','mustard'],'u','','cotton'],
+  ['y4','summer','m','bottoms','shorts','Шорты льняные','Zig\'ir shortik',340000,['khakil','steel'],'m','','linen'],
+  ['y5','summer','w','bottoms','skirt','Юбка макси','Maksi yubka',490000,['sun','sea'],'w','new','linen'],
+  ['y6','summer','u','acc','panama','Панама хлопковая','Paxta panama',190000,['linen','navy'],'one','','cotton'],
+  ['y7','summer','u','acc','glasses','Очки солнцезащитные','Quyosh ko\'zoynagi',350000,['jet','tort'],'one','','leather'],
+  ['y8','summer','w','bottoms','shorts','Шорты с высокой посадкой','Baland belli shortik',360000,['linen','denim'],'w','','denim'],
+  ['y9','summer','u','shoes','sneakers','Кроссовки из сетки','To\'rli krossovka',790000,['fog','coral'],'shoes','','poly'],
+  ['y10','summer','u','acc','tote','Сумка плетёная','To\'qilgan sumka',390000,['straw'],'one','new','straw'],
+  // ---- ОСЕНЬ ----
+  ['a1','autumn','w','outer','coat','Пальто оверсайз','Oversayz palto',2290000,['cognac','moss'],'w','hot','wool'],
+  ['a2','autumn','m','outer','bomber','Куртка-рубашка','Ko\'ylak-kurtka',790000,['tobacco','pine'],'m','','wool'],
+  ['a3','autumn','u','knit','hoodie','Худи оверсайз','Oversayz xudi',480000,['rust','ash'],'u','','cotton'],
+  ['a4','autumn','w','knit','sweater','Свитер с косами','To\'qima sviter',640000,['honey','brick'],'w','new','merino'],
+  ['a5','autumn','m','bottoms','jeans','Джинсы тёмные','To\'q jinsi',620000,['rawd','jet'],'m','','denim'],
+  ['a6','autumn','u','acc','scarf','Шарф в клетку','Katak sharf',290000,['tartan','pine'],'one','','wool'],
+  ['a7','autumn','u','shoes','boots','Челси кожаные','Charm chelsi',1090000,['saddle','jet'],'shoes','hot','leather'],
+  ['a8','autumn','w','outer','coatBelt','Тренч удлинённый','Uzun trench',1790000,['camel'],'w','','poly'],
+  ['a9','autumn','m','knit','cardigan','Кардиган на пуговицах','Tugmali kardigan',690000,['greenTweed','oat'],'m','','merino'],
+  ['a10','autumn','u','acc','cap','Кепка из вельвета','Velvet kepka',180000,['saddle','khakil'],'one','','cotton'],
+];
+const PRODUCTS = RAW.map((r, i) => ({
+  id: r[0], season: r[1], g: r[2], cat: r[3], type: r[4], name: { ru: r[5], uz: r[6] }, price: r[7],
+  colors: r[8].map(k => ({ hex: C[k][0], ru: C[k][1], uz: C[k][2] })), sizes: SZ[r[9]],
+  tag: r[10], care: CARE[r[11]], pop: i,
+  img: null, // ← сюда можно подставить фото: 'img/w1.jpg' — тогда вместо рисунка будет фотография
+}));
+const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+
+/* Образы сезона: [id вещей] */
+const LOOKS = {
+  winter: [['w1','w8','w10'], ['w2','w6','w9'], ['w3','w5','w11']],
+  spring: [['s1','s3','s8'], ['s2','s4','s6'], ['s5','s7','s9']],
+  summer: [['y1','y6','y10'], ['y2','y4','y9'], ['y3','y5','y7']],
+  autumn: [['a1','a4','a7'], ['a2','a5','a10'], ['a8','a3','a6']],
+};
+
+/* =========================================================
+   ИЛЛЮСТРАЦИИ ОДЕЖДЫ (SVG) — работают без фотографий
+   ========================================================= */
+function shade(c, amt) { // amt -1..1
+  const n = parseInt(c.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const f = (x) => Math.round(amt < 0 ? x * (1 + amt) : x + (255 - x) * amt);
+  return '#' + [f(r), f(g), f(b)].map(x => Math.max(0, Math.min(255, x)).toString(16).padStart(2, '0')).join('');
+}
+function lum(c) { const n = parseInt(c.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; }
+const OV = (d) => `<path d="${d}" fill="url(#shade)"/><path d="${d}" fill="url(#shadeV)"/>`;
+function garment(type, c) {
+  const d1 = shade(c, -0.18), d2 = shade(c, -0.32), l1 = shade(c, 0.25);
+  const st = lum(c) > 0.55 ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.22)';
+  const body = (d, extra = '') => `<path d="${d}" fill="${c}"/>${OV(d)}${extra}`;
+  let s = '';
+  switch (type) {
+    case 'tee': {
+      const d = 'M74 64 L102 50 Q120 64 138 50 L166 64 L204 100 L182 124 L164 110 L164 246 L76 246 L76 110 L58 124 L36 100 Z';
+      s = body(d, `<path d="M102 50 Q120 74 138 50" fill="none" stroke="${d2}" stroke-width="4"/><path d="M80 240 L160 240" stroke="${st}" stroke-dasharray="3 4"/>`);
+      break; }
+    case 'sweater': case 'turtleneck': case 'cardigan': case 'hoodie': {
+      const d = 'M74 62 L102 50 Q120 62 138 50 L166 62 Q192 72 198 112 L206 232 L182 236 L170 124 L168 240 L72 240 L70 124 L58 236 L34 232 L42 112 Q48 72 74 62 Z';
+      let ex = `<path d="M70 226 L170 226 L168 240 L72 240 Z" fill="${d1}"/><path d="M34 222 L58 224 L58 236 L34 232 Z M206 222 L182 224 L182 236 L206 232Z" fill="${d1}"/>`;
+      ex += Array.from({ length: 9 }, (_, i) => `<path d="M${78 + i * 11} 228 V238" stroke="${st}" stroke-width="1.4"/>`).join('');
+      if (type === 'sweater') ex += `<path d="M102 50 Q120 70 138 50" fill="none" stroke="${d1}" stroke-width="6"/>` + (c ? `<path d="M110 90 q10 14 0 28 q-10 14 0 28 q10 14 0 28 M130 90 q-10 14 0 28 q10 14 0 28 q-10 14 0 28" fill="none" stroke="${st}" stroke-width="3"/>` : '');
+      if (type === 'turtleneck') ex += `<path d="M98 30 L142 30 L140 56 Q120 64 100 56 Z" fill="${d1}"/>` + Array.from({ length: 6 }, (_, i) => `<path d="M${103 + i * 7} 33 V54" stroke="${st}" stroke-width="1.2"/>`).join('');
+      if (type === 'cardigan') ex += `<path d="M102 50 L120 120 L138 50" fill="none" stroke="${d2}" stroke-width="3"/><path d="M120 120 V240" stroke="${d2}" stroke-width="2"/>` + [140, 165, 190, 215].map(y => `<circle cx="125" cy="${y}" r="3.5" fill="${l1}"/>`).join('');
+      if (type === 'hoodie') ex += `<path d="M92 58 Q90 22 120 20 Q150 22 148 58 Q134 72 120 72 Q106 72 92 58Z" fill="${d1}"/><path d="M100 58 Q120 80 140 58" fill="none" stroke="${d2}" stroke-width="3"/><path d="M90 170 L150 170 L160 214 L80 214 Z" fill="${d1}" opacity=".55"/><path d="M112 74 V110 M128 74 V106" stroke="${l1}" stroke-width="2"/>`;
+      s = body(d, ex); break; }
+    case 'shirt': {
+      const d = 'M76 60 L104 48 L120 58 L136 48 L164 60 Q188 70 194 106 L204 234 L182 238 L170 122 L168 248 L72 248 L70 122 L58 238 L36 234 L46 106 Q52 70 76 60 Z';
+      s = body(d, `<path d="M104 48 L120 58 L110 76 L96 58Z M136 48 L120 58 L130 76 L144 58Z" fill="${l1}"/><path d="M120 58 V248" stroke="${d1}" stroke-width="2"/>` + [90, 120, 150, 180, 210].map(y => `<circle cx="124" cy="${y}" r="2.6" fill="${d2}"/>`).join('') + `<path d="M140 92 h16 v18 h-16z" fill="none" stroke="${st}"/>`);
+      break; }
+    case 'coat': case 'coatBelt': {
+      const d = 'M78 54 L104 44 L120 72 L136 44 L162 54 Q188 64 194 102 L204 252 L184 256 L172 132 L176 284 L64 284 L68 132 L56 256 L36 252 L46 102 Q52 64 78 54 Z';
+      let ex = `<path d="M104 44 L120 72 L136 44 L146 52 L132 130 L120 150 L108 130 L94 52 Z" fill="${d1}"/><path d="M120 150 V284" stroke="${d2}" stroke-width="2"/>`;
+      ex += [168, 204, 240].map(y => `<circle cx="110" cy="${y}" r="4" fill="${d2}"/><circle cx="132" cy="${y}" r="4" fill="${d2}"/>`).join('');
+      ex += `<path d="M78 200 L100 200 M140 200 L162 200" stroke="${st}" stroke-width="2"/>`;
+      if (type === 'coatBelt') ex += `<path d="M68 160 L172 160 L172 174 L68 174 Z" fill="${d1}"/><rect x="112" y="156" width="16" height="22" rx="3" fill="none" stroke="${d2}" stroke-width="3"/><path d="M128 172 q14 20 4 46 M136 172 q10 26 -2 50" stroke="${d1}" stroke-width="8" fill="none"/>`;
+      s = body(d, ex); break; }
+    case 'puffer': {
+      const d = 'M76 56 Q120 42 164 56 Q198 66 202 104 L208 228 Q198 240 180 234 L172 130 L174 252 Q120 266 66 252 L68 130 L60 234 Q42 240 32 228 L38 104 Q42 66 76 56 Z';
+      let ex = `<path d="M86 32 Q120 20 154 32 L158 62 Q120 52 82 62 Z" fill="${d1}"/>`;
+      ex += [92, 124, 156, 188, 220].map(y => `<path d="M68 ${y} Q120 ${y + 10} 172 ${y}" fill="none" stroke="${d1}" stroke-width="3"/>`).join('');
+      ex += [120, 150, 180, 210].map(y => `<path d="M40 ${y} Q50 ${y + 4} 62 ${y - 2} M200 ${y} Q190 ${y + 4} 178 ${y - 2}" fill="none" stroke="${d1}" stroke-width="2.5"/>`).join('');
+      ex += `<path d="M120 36 V258" stroke="${d2}" stroke-width="2.5"/><rect x="117" y="70" width="6" height="12" rx="2" fill="${l1}"/>`;
+      s = body(d, ex); break; }
+    case 'bomber': {
+      const d = 'M76 58 L104 48 Q120 56 136 48 L164 58 Q190 68 196 106 L204 222 L182 226 L172 126 L170 226 L70 226 L68 126 L58 226 L36 222 L44 106 Q50 68 76 58 Z';
+      s = body(d, `<path d="M70 210 L170 210 L170 230 L70 230 Z M36 210 L58 212 L58 230 L36 226 Z M204 210 L182 212 L182 230 L204 226Z" fill="${d2}"/><path d="M100 48 Q120 62 140 48 L140 56 Q120 70 100 56Z" fill="${d2}"/><path d="M120 60 V212" stroke="${d2}" stroke-width="2.5"/><path d="M84 130 l18 6 M156 130 l-18 6" stroke="${st}" stroke-width="3"/>`);
+      break; }
+    case 'dress': case 'sundress': case 'sweaterDress': {
+      let d;
+      if (type === 'sweaterDress') d = 'M78 56 L104 46 Q120 58 136 46 L162 56 Q186 66 192 104 L200 214 L180 218 L168 120 L176 282 L64 282 L72 120 L60 218 L40 214 L48 104 Q54 66 78 56 Z';
+      else d = 'M98 40 L142 40 L148 90 Q152 112 144 124 L196 282 L44 282 L96 124 Q88 112 92 90 Z';
+      let ex = '';
+      if (type === 'sweaterDress') ex = `<path d="M102 46 Q120 64 138 46" fill="none" stroke="${d1}" stroke-width="6"/>` + Array.from({ length: 12 }, (_, i) => `<path d="M${70 + i * 9.5} 270 V282" stroke="${st}"/>`).join('');
+      else {
+        ex = `<path d="M98 40 L100 14 M142 40 L140 14" stroke="${d1}" stroke-width="3"/><path d="M92 124 Q120 134 148 124" fill="none" stroke="${d2}" stroke-width="3"/>`;
+        ex += `<path d="M96 124 L70 282 M120 128 V282 M144 124 L170 282" stroke="${d1}" stroke-width="1.5" opacity=".6"/>`;
+        if (type === 'dress') ex += [[90, 170], [140, 160], [112, 210], [76, 250], [160, 236], [128, 262], [114, 92]].map(([x, y]) => `<g transform="translate(${x} ${y})" fill="${lum(c) > .6 ? '#d9707f' : '#fff'}" opacity=".85">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="3" ry="6" transform="rotate(${a}) translate(0 -5)"/>`).join('')}<circle r="2.4" fill="#e9b949"/></g>`).join('');
+        if (type === 'sundress') ex += `<path d="M92 92 L148 92" stroke="${d1}" stroke-width="2" stroke-dasharray="4 3"/>`;
+      }
+      s = body(d, ex); break; }
+    case 'skirt': {
+      const d = 'M82 54 L158 54 L206 268 L34 268 Z';
+      s = body(d, `<path d="M80 40 L160 40 L158 58 L82 58 Z" fill="${d1}"/>` + Array.from({ length: 11 }, (_, i) => `<path d="M${88 + i * 6.4} 58 L${44 + i * 15.2} 268" stroke="${d1}" stroke-width="1.6" opacity=".7"/>`).join(''));
+      break; }
+    case 'trousers': case 'jeans': case 'shorts': {
+      const L = type === 'shorts' ? 150 : 282;
+      const d = `M78 42 L162 42 L${type === 'shorts' ? 176 : 176} ${L} L${type === 'shorts' ? 128 : 132} ${L} L120 ${type === 'shorts' ? 104 : 120} L${type === 'shorts' ? 112 : 108} ${L} L${type === 'shorts' ? 64 : 64} ${L} Z`;
+      let ex = `<path d="M78 42 L162 42 L162 58 L78 58 Z" fill="${d1}"/><path d="M120 58 V100" stroke="${d2}" stroke-width="2"/>` + [90, 110, 130, 150].map(x => `<rect x="${x - 2}" y="40" width="4" height="20" fill="${d2}"/>`).join('');
+      if (type === 'jeans' || (type === 'shorts' && lum(c) < .55)) ex += `<path d="M82 62 Q96 86 112 64 M158 62 Q144 86 128 64" fill="none" stroke="#d39a3a" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M120 60 V104" stroke="#d39a3a" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+      else ex += `<path d="M96 60 L90 ${L} M144 60 L150 ${L}" stroke="${d1}" stroke-width="1.5" opacity=".7"/>`;
+      if (type === 'shorts') ex += `<path d="M64 ${L - 12} L112 ${L - 12} M128 ${L - 12} L176 ${L - 12}" stroke="${d1}" stroke-width="3"/>`;
+      s = body(d, ex);
+      if (type === 'shorts') s = `<g transform="translate(0 50)">${s}</g>`;
+      break; }
+    case 'scarf': {
+      const d = 'M72 44 Q120 76 168 44 L176 78 Q150 98 140 102 L154 270 L118 270 L114 106 Q88 96 64 76 Z';
+      s = body(d, `<path d="M118 270 L154 270 M90 74 Q120 92 150 74" stroke="${d1}" stroke-width="3" fill="none"/>` + Array.from({ length: 7 }, (_, i) => `<path d="M${121 + i * 5} 270 v14" stroke="${c}" stroke-width="2.5"/>`).join('') + (c.toLowerCase() === '#a4462a' || c.toLowerCase() === '#3d4a3a' ? `<path d="M124 120 V266 M140 120 V266 M118 150 H150 M118 200 H152 M118 240 H154" stroke="${lum(c) < .3 ? '#c9a24a' : '#1f2a22'}" stroke-width="3" opacity=".7"/>` : ''));
+      break; }
+    case 'beanie': {
+      const d = 'M60 190 Q56 90 120 84 Q184 90 180 190 Z';
+      s = `<circle cx="120" cy="74" r="22" fill="${l1}"/>` + body(d, `<path d="M54 180 L186 180 L186 228 L54 228 Z" fill="${d1}"/>` + Array.from({ length: 14 }, (_, i) => `<path d="M${62 + i * 9} 184 V224" stroke="${st}" stroke-width="2"/>`).join('') + Array.from({ length: 9 }, (_, i) => `<path d="M${76 + i * 11} 100 Q${74 + i * 11} 140 ${72 + i * 12} 178" fill="none" stroke="${st}" stroke-width="1.6"/>`).join(''));
+      break; }
+    case 'cap': {
+      s = body('M58 176 Q56 98 120 94 Q184 98 182 176 Z', `<path d="M120 94 V176 M88 104 Q84 140 86 176 M152 104 Q156 140 154 176" stroke="${d1}" stroke-width="2" fill="none"/><circle cx="120" cy="96" r="6" fill="${d1}"/>`) + `<path d="M54 172 Q120 160 186 172 Q200 200 214 204 Q160 214 120 196 Q80 186 54 186Z" fill="${d1}"/>`;
+      break; }
+    case 'panama': {
+      s = `<ellipse cx="120" cy="186" rx="104" ry="34" fill="${d1}"/>` + body('M66 186 Q60 104 120 100 Q180 104 174 186 Q120 200 66 186 Z', `<path d="M68 160 Q120 172 172 160 L174 176 Q120 188 66 176 Z" fill="${d2}"/>`) + Array.from({ length: 5 }, (_, i) => `<ellipse cx="120" cy="186" rx="${96 - i * 6}" ry="${30 - i * 2}" fill="none" stroke="${st}" stroke-width="1"/>`).join('');
+      break; }
+    case 'tote': {
+      const isStraw = c.toLowerCase() === '#d6b98a';
+      s = `<path d="M84 110 Q84 40 120 40 Q156 40 156 110" fill="none" stroke="${d2}" stroke-width="9"/>` + body('M56 104 L184 104 L196 268 L44 268 Z', isStraw ? Array.from({ length: 10 }, (_, i) => `<path d="M${48 + i * 0} ${118 + i * 15} L${192} ${118 + i * 15}" stroke="${d1}" stroke-width="5" stroke-dasharray="10 5"/>`).join('') : `<path d="M60 128 L180 128" stroke="${st}" stroke-dasharray="4 4"/><text x="120" y="200" text-anchor="middle" font-family="Fraunces, serif" font-size="30" fill="${d2}" letter-spacing="5">FASL</text>`);
+      break; }
+    case 'glasses': {
+      s = `<g transform="translate(0 40)"><path d="M20 112 Q120 96 220 112" stroke="${c}" stroke-width="8" fill="none"/><rect x="26" y="104" width="84" height="66" rx="30" fill="${c}"/><rect x="130" y="104" width="84" height="66" rx="30" fill="${c}"/><rect x="34" y="112" width="68" height="50" rx="24" fill="#1b2130" opacity=".9"/><rect x="138" y="112" width="68" height="50" rx="24" fill="#1b2130" opacity=".9"/><path d="M46 124 q12 -8 26 -6 M150 124 q12 -8 26 -6" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/><path d="M110 122 q10 -8 20 0" stroke="${c}" stroke-width="7" fill="none"/></g>`;
+      break; }
+    case 'sneakers': {
+      const sole = lum(c) > .6 ? '#e9e6df' : '#f4f2ee';
+      const shoe = (dx, dy, sc) => `<g transform="translate(${dx} ${dy}) scale(${sc})">${body('M30 150 Q34 110 70 104 L112 96 Q140 120 176 126 Q206 132 212 160 L212 172 L30 172 Z', `<path d="M70 104 L112 96 Q118 126 92 140 Q76 136 70 104Z" fill="${d1}"/>` + [0, 1, 2, 3].map(i => `<path d="M${84 + i * 10} ${112 + i * 3} l14 -6" stroke="${lum(c) > .6 ? '#bbb' : '#eee'}" stroke-width="3"/>`).join(''))}<path d="M24 168 L216 168 Q220 186 206 188 L30 188 Q20 186 24 168Z" fill="${sole}"/><path d="M30 178 H210" stroke="rgba(0,0,0,.12)"/></g>`;
+      s = shoe(10, 20, .95) + shoe(-6, 92, 1.02);
+      break; }
+    case 'boots': {
+      const boot = (dx, dy) => `<g transform="translate(${dx} ${dy})">${body('M70 40 L128 40 L132 150 Q170 156 192 172 Q204 184 200 198 L64 198 Z', `<path d="M70 40 L128 40 L128 58 L70 58Z" fill="${c === '#3a2a20' || c === '#1f1f22' ? '#d9c8ac' : d1}"/><path d="M96 70 L100 170" stroke="${d1}" stroke-width="10" opacity=".5"/>`)}<path d="M60 196 L204 196 L204 212 L60 212 Z" fill="#1a1512"/></g>`;
+      s = boot(-28, 20) + boot(22, 54);
+      break; }
+    default: s = body('M60 60 H180 V240 H60Z');
+  }
+  return `<svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}</svg>`;
+}
+function art(p, ci = 0) {
+  if (p.img) return `<img src="${p.img}" alt="${p.name[lang]}" style="width:100%;height:100%;object-fit:cover">`;
+  return garment(p.type, p.colors[ci % p.colors.length].hex);
+}
+
+/* =========================================================
+   СЕЗОН ПО КАЛЕНДАРЮ (Asia/Tashkent)
+   ========================================================= */
+function tashkentNow() {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tashkent', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+  const g = (k) => +parts.find(x => x.type === k).value;
+  return { y: g('year'), m: g('month'), d: g('day') };
+}
+function seasonOfMonth(m) { return m === 12 || m <= 2 ? 'winter' : m <= 5 ? 'spring' : m <= 8 ? 'summer' : 'autumn'; }
+const NOW = tashkentNow();
+const AUTO_SEASON = seasonOfMonth(NOW.m);
+const urlSeason = new URLSearchParams(location.search).get('season');
+let current = SEASONS.includes(urlSeason) ? urlSeason : (sessionStorage.getItem('fasl_demo') || AUTO_SEASON);
+if (!SEASONS.includes(current)) current = AUTO_SEASON;
+
+// «виртуальная» дата для демо-режима: первое число середины выбранного сезона
+function refDate() {
+  if (current === AUTO_SEASON) return NOW;
+  const mid = { winter: 1, spring: 4, summer: 7, autumn: 10 }[current];
+  let y = NOW.y; if (mid < NOW.m && !(current === 'winter' && NOW.m === 12)) y++;
+  return { y, m: mid, d: 15 };
+}
+function nextStart(s) { // ближайшее начало сезона s после refDate
+  const r = refDate(); const m = SEASON_START[s];
+  let y = r.y; if (m <= r.m) y++;
+  return { y, m, d: 1 };
+}
+function daysUntil(dt) { const r = refDate(); return Math.round((Date.UTC(dt.y, dt.m - 1, dt.d) - Date.UTC(r.y, r.m - 1, r.d)) / 864e5); }
+const fmtDate = (dt) => `1 ${t('months')[dt.m - 1]} ${dt.y}`;
+const seasonOrder = () => { const i = SEASONS.indexOf(current); return [0, 1, 2, 3].map(k => SEASONS[(i + k) % 4]); };
+const isPre = (p) => p.season !== current;
+function seasonYearLabel(s) {
+  if (s === current) { const r = refDate(); return s === 'winter' ? (r.m === 12 ? `${r.y}/${String(r.y + 1).slice(2)}` : `${r.y - 1}/${String(r.y).slice(2)}`) : `${r.y}`; }
+  const n = nextStart(s); return s === 'winter' ? `${n.y}/${String(n.y + 1).slice(2)}` : `${n.y}`;
+}
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const money = (n) => Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ' + t('sum');
+const prePrice = (p) => Math.round(p.price * (1 - CONFIG.preorderDiscount) / 1000) * 1000;
+const priceOf = (p) => isPre(p) ? prePrice(p) : p.price;
+const sName = (s) => t(s);
+
+/* ---------- state ---------- */
+let cart = JSON.parse(localStorage.getItem('fasl_cart') || '[]').filter(l => byId[l.id]);
+let favs = new Set(JSON.parse(localStorage.getItem('fasl_favs') || '[]').filter(id => byId[id]));
+let view = { tab: current, g: 'all', cat: 'all', sort: 'pop' };
+let cartStep = 'cart';
+const saveCart = () => localStorage.setItem('fasl_cart', JSON.stringify(cart));
+const saveFavs = () => localStorage.setItem('fasl_favs', JSON.stringify([...favs]));
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+const SEASON_ICON = { winter: '❄', spring: '✿', summer: '☀', autumn: '❦' };
+const META_COLOR = { winter: '#0f1a2a', spring: '#f7dfe2', summer: '#ffd36b', autumn: '#3a2416' };
+
+function applySeason() {
+  document.body.dataset.season = current;
+  $('meta[name="theme-color"]').setAttribute('content', META_COLOR[current]);
+  view.tab = view.tab === 'fav' ? 'fav' : current;
+  startFx();
+}
+
+function renderStatic() {
+  document.documentElement.lang = lang === 'uz' ? 'uz' : 'ru';
+  $$('[data-i]').forEach(el => {
+    const v = t(el.dataset.i); if (typeof v !== 'string') return;
+    if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
+  });
+  $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  const items = t('ann'); $('#annTrack').innerHTML = [...items, ...items].map(x => `<span>${x}</span>`).join('');
+  $('#stAddr').textContent = CONFIG.address[lang];
+  const tel = CONFIG.phone.replace(/[^+\d]/g, '');
+  [$('#stPhone'), $('#fPhone')].forEach(a => { a.textContent = CONFIG.phone; a.href = 'tel:' + tel; });
+  $('#stTg').textContent = '@' + CONFIG.telegram; $('#stTg').href = $('#fTg').href = 'https://t.me/' + CONFIG.telegram;
+  $('#stIg').textContent = '@' + CONFIG.instagram; $('#stIg').href = $('#fIg').href = 'https://instagram.com/' + CONFIG.instagram;
+  $('#subLink').href = 'https://t.me/' + CONFIG.telegramChannel;
+  $('#mapLink').href = 'https://yandex.uz/maps/?text=' + encodeURIComponent('FASL ' + CONFIG.address.ru);
+  $('#year').textContent = NOW.y;
+  $('#searchInput').placeholder = t('search_ph');
+  $('#footSeason').textContent = t('f_season')(sName(current));
+}
+
+function renderHero() {
+  const S = sName(current);
+  const nxt = seasonOrder()[1];
+  $('#heroIco').textContent = SEASON_ICON[current];
+  $('#heroBadge').textContent = t('hero_badge')(`${S} ${seasonYearLabel(current)}`);
+  $('#heroTitle').innerHTML = t('hero_title')[current];
+  $('#heroLead').textContent = t('hero_lead')[current];
+  $('#heroCta1').textContent = t('cta1')(lang === 'ru' ? { winter: 'зиму', spring: 'весну', summer: 'лето', autumn: 'осень' }[current] : S);
+  $('#heroCta1').onclick = () => setTab(current);
+  $('#heroCta2').textContent = t('cta2')(lang === 'ru' ? sName(nxt).toLowerCase() : sName(nxt));
+  $('#heroCta2').onclick = () => setTab(nxt);
+  $('#metaCount').textContent = PRODUCTS.filter(p => p.season === current).length * 6;
+  const hits = PRODUCTS.filter(p => p.season === current);
+  const pick = [];
+  [['outer', 'dresses'], ['knit', 'tops', 'dresses', 'bottoms'], ['acc', 'shoes']].forEach(cs => { const p = hits.find(x => cs.includes(x.cat) && !pick.includes(x)) || hits.find(x => !pick.includes(x)); pick.push(p); });
+  $('#heroArt').innerHTML = `<div class="hero-orb"></div>` + pick.map((p, i) => `<div class="hero-piece hp${i + 1}" data-open="${p.id}">${art(p, i === 0 ? 0 : 1)}<div class="tag"><span>${p.name[lang]}</span><b>${money(p.price)}</b></div></div>`).join('');
+}
+
+function renderSeasonCards() {
+  const order = seasonOrder();
+  const reps = { winter: ['puffer', '#efe9df'], spring: ['coatBelt', '#cdb48e'], summer: ['panama', '#f6efe2'], autumn: ['coat', '#8a5a3a'] };
+  $('#seasonCards').innerHTML = order.map(s => {
+    const now = s === current; const n = nextStart(s);
+    return `<div class="s-card ${now ? 'now' : ''}" data-s="${s}" data-tab="${s}">
+      <div class="s-ico">${garment(reps[s][0], reps[s][1])}</div>
+      <span class="s-status">${now ? t('now') : t('pre_from')(fmtDate(n))}</span>
+      <div><h3>${sName(s)}</h3><small>${seasonYearLabel(s)} · ${now ? t('open_season') + ' →' : t('days_left')(daysUntil(n))}</small></div>
+    </div>`;
+  }).join('');
+}
+
+function renderTabs() {
+  const order = seasonOrder();
+  $('#tabs').innerHTML = order.map(s => `<button class="tab ${view.tab === s ? 'on' : ''}" data-tab="${s}">${SEASON_ICON[s]} ${sName(s)} <small class="${s === current ? '' : 'pre'}">${s === current ? t('tab_now') : t('tab_pre')}</small></button>`).join('')
+    + `<button class="tab ${view.tab === 'fav' ? 'on' : ''}" data-tab="fav">♡ ${t('tab_fav')} ${favs.size ? `<small class="pre">${favs.size}</small>` : ''}</button>`;
+  const gs = ['all', 'w', 'm', 'u'];
+  $('#genderChips').innerHTML = gs.map(g => `<button class="chip ${view.g === g ? 'on' : ''}" data-g="${g}">${t('g_' + g)}</button>`).join('');
+  const pool = view.tab === 'fav' ? PRODUCTS.filter(p => favs.has(p.id)) : PRODUCTS.filter(p => p.season === view.tab);
+  const cats = ['all', ...['outer', 'knit', 'tops', 'dresses', 'bottoms', 'shoes', 'acc'].filter(c => pool.some(p => p.cat === c))];
+  if (!cats.includes(view.cat)) view.cat = 'all';
+  $('#catChips').innerHTML = cats.map(c => `<button class="chip ${view.cat === c ? 'on' : ''}" data-cat="${c}">${t('c_' + c)}</button>`).join('');
+  $('#sort').value = view.sort;
+}
+
+function badgeHTML(p) {
+  let b = '';
+  if (isPre(p)) b += `<span class="badge pre">${t('b_pre')} · ${t('months')[SEASON_START[p.season] - 1].slice(0, 3)}</span>`;
+  if (p.tag === 'hot') b += `<span class="badge hot">${t('b_hot')}</span>`;
+  if (p.tag === 'new') b += `<span class="badge">${t('b_new')}</span>`;
+  if (p.tag.startsWith('low') && !isPre(p)) b += `<span class="badge low">${t('b_low')(p.tag.split(':')[1])}</span>`;
+  return `<div class="badges">${b}</div>`;
+}
+function priceHTML(p) { return isPre(p) ? `<div class="price">${money(prePrice(p))}<s>${money(p.price)}</s></div>` : `<div class="price">${money(p.price)}</div>`; }
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg>';
+function cardHTML(p, quick = true) {
+  const alt = p.colors.length > 1 && !p.img ? `<div class="art alt">${art(p, 1)}</div>` : '';
+  return `<article class="card" data-id="${p.id}">
+    <div class="media" data-open="${p.id}">
+      ${badgeHTML(p)}
+      <button class="fav ${favs.has(p.id) ? 'on' : ''}" data-fav="${p.id}" aria-label="♡">${HEART}</button>
+      <div class="art main">${art(p, 0)}</div>${alt}
+      ${quick ? `<div class="quick"><p>${t('quick')}</p><div class="sz">${p.sizes.map(s => `<button data-quick="${p.id}" data-size="${s}">${s}</button>`).join('')}</div></div>` : ''}
+    </div>
+    <div class="info">
+      <div class="row"><div><h3 data-open="${p.id}">${p.name[lang]}</h3><div class="cat">${t('cat_names')[p.cat]} · ${t('g_names')[p.g]}</div></div>${priceHTML(p)}</div>
+      ${p.colors.length > 1 ? `<div class="swatches">${p.colors.map((c, i) => `<span class="sw ${i === 0 ? 'on' : ''}" data-sw="${i}" title="${c[lang]}" style="background:${c.hex}"></span>`).join('')}</div>` : ''}
+    </div>
+  </article>`;
+}
+
+function renderGrid() {
+  const fav = view.tab === 'fav';
+  let list = fav ? PRODUCTS.filter(p => favs.has(p.id)) : PRODUCTS.filter(p => p.season === view.tab);
+  if (view.g !== 'all') list = list.filter(p => p.g === view.g);
+  if (view.cat !== 'all') list = list.filter(p => p.cat === view.cat);
+  if (view.sort === 'asc') list.sort((a, b) => priceOf(a) - priceOf(b));
+  else if (view.sort === 'desc') list.sort((a, b) => priceOf(b) - priceOf(a));
+  else list.sort((a, b) => (b.tag === 'hot') - (a.tag === 'hot') || a.pop - b.pop);
+  $('#grid').innerHTML = list.length ? list.map(p => cardHTML(p)).join('') : `<div class="empty-grid">${t('empty_grid')}</div>`;
+
+  const S = fav ? '' : sName(view.tab);
+  const pre = !fav && view.tab !== current;
+  const dt = pre ? fmtDate(nextStart(view.tab)) : '';
+  $('#catTitle').innerHTML = fav ? t('cat_title_fav') : pre ? t('cat_title_pre')(S) : t('cat_title_now')(S);
+  $('#catSub').textContent = fav ? t('cat_sub_fav') : pre ? t('cat_sub_pre')(dt) : t('cat_sub_now');
+  const icon = pre ? '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>' : '<svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>';
+  $('#seasonNote').innerHTML = `<span class="dot">${fav ? '♡' : icon}</span><span>${fav ? t('note_fav') : pre ? t('note_pre')(S, dt) : t('note_now')(S)}</span>`;
+}
+
+function renderLooks() {
+  $('#looksGrid').innerHTML = LOOKS[current].map((ids, i) => {
+    const ps = ids.map(id => byId[id]);
+    const total = ps.reduce((s, p) => s + p.price, 0);
+    return `<div class="look reveal in">
+      <div class="stage">${ps.map((p, k) => `<div class="l${k + 1}" data-open="${p.id}" style="cursor:pointer">${art(p, (i + k) % p.colors.length)}</div>`).join('')}</div>
+      <div class="look-info"><div><h4>${t('look_word')} ${String(i + 1).padStart(2, '0')}</h4><div class="links">${ps.map(p => `<a data-open="${p.id}">${p.name[lang]}</a>`).join('')}</div></div><b>${money(total)}</b></div>
+    </div>`;
+  }).join('');
+}
+
+function renderDemo() {
+  const box = $('#demo');
+  if (!CONFIG.showDemoSwitcher) { box.style.display = 'none'; return; }
+  $('#demoRow').innerHTML = SEASONS.map(s => `<button class="${current === s ? 'on' : ''}" data-demo="${s}" title="${sName(s)}">${SEASON_ICON[s]}<i style="font-style:normal"> ${sName(s)}</i></button>`).join('')
+    + `<button data-demo="auto" title="${t('demo_auto')}">↺<i style="font-style:normal"> ${t('demo_auto')}</i></button>`;
+}
+
+function renderAll() {
+  renderStatic(); renderHero(); renderSeasonCards(); renderTabs(); renderGrid(); renderLooks(); renderDemo(); renderCart(); renderCounts();
+}
+
+function setTab(tab, scroll = true) {
+  view.tab = tab; view.cat = 'all';
+  renderTabs(); renderGrid();
+  if (scroll) $('#catalog').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* =========================================================
+   PRODUCT MODAL
+   ========================================================= */
+let mState = null;
+function openProduct(id, ci = 0) {
+  const p = byId[id]; if (!p) return;
+  mState = { p, ci, size: p.sizes.length === 1 ? p.sizes[0] : null };
+  drawModal(); show('#pModal');
+}
+function drawModal() {
+  const { p, ci, size } = mState; const pre = isPre(p);
+  $('#mMedia').innerHTML = badgeHTML(p) + art(p, ci);
+  const n = nextStart(p.season);
+  $('#mBody').innerHTML = `
+    <span class="eyebrow">${SEASON_ICON[p.season]} ${sName(p.season)} ${seasonYearLabel(p.season)} · ${t('cat_names')[p.cat]}</span>
+    <h2>${p.name[lang]}</h2>
+    <div class="m-price">${pre ? `${money(prePrice(p))} <s>${money(p.price)}</s> <em>−${CONFIG.preorderDiscount * 100}%</em>` : money(p.price)}</div>
+    <div class="opt-t"><span>${t('color')}: <b>${p.colors[ci][lang]}</b></span></div>
+    <div class="m-colors">${p.colors.map((c, i) => `<span class="sw ${i === ci ? 'on' : ''}" data-mcolor="${i}" title="${c[lang]}" style="background:${c.hex}"></span>`).join('')}</div>
+    <div class="opt-t"><span>${t('size')}${size ? ': <b>' + size + '</b>' : ''}</span>${p.sizes.length > 1 ? `<a data-sizeguide>${t('size_guide')}</a>` : ''}</div>
+    <div class="sizes" id="mSizes">${p.sizes.map(s => `<button class="${s === size ? 'on' : ''}" data-msize="${s}">${s}</button>`).join('')}</div>
+    ${pre ? `<div class="pre-box"><b>${t('pre_box_t')(sName(p.season))}</b><span>${t('pre_box')(fmtDate(n), money(prePrice(p) * CONFIG.preorderPrepay))}</span></div>`
+          : `<div class="stock-box"><i></i>${t('in_stock')}</div>`}
+    <div class="m-actions">
+      <button class="btn ${pre ? 'btn-solid' : 'btn-accent'}" id="mAdd">${pre ? t('add_pre') : t('add')}</button>
+      <button class="fav ${favs.has(p.id) ? 'on' : ''}" data-fav="${p.id}" aria-label="♡">${HEART}</button>
+    </div>
+    <div class="acc">
+      <details open><summary>${t('acc_comp')}</summary><p>${p.care[lang === 'uz' ? 1 : 0]}</p></details>
+      <details><summary>${t('acc_del')}</summary><p>${t('acc_del_p')}</p></details>
+      <details><summary>${t('acc_ret')}</summary><p>${t('acc_ret_p')}</p></details>
+    </div>`;
+}
+$('#pModal').addEventListener('click', (e) => {
+  const c = e.target.closest('[data-mcolor]'); if (c) { mState.ci = +c.dataset.mcolor; drawModal(); return; }
+  const s = e.target.closest('[data-msize]'); if (s) { mState.size = s.dataset.msize; drawModal(); return; }
+  if (e.target.closest('[data-sizeguide]')) { show('#sizeSheet', true); return; }
+  if (e.target.closest('#mAdd')) {
+    if (!mState.size) { const el = $('#mSizes'); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); toast(t('choose_size')); return; }
+    addToCart(mState.p.id, mState.ci, mState.size); hideAll();
+  }
+});
+
+/* =========================================================
+   CART
+   ========================================================= */
+function addToCart(id, ci, size) {
+  const ex = cart.find(l => l.id === id && l.ci === ci && l.size === size);
+  if (ex) ex.qty++; else cart.push({ id, ci, size, qty: 1 });
+  saveCart(); renderCart(); renderCounts();
+  const pre = isPre(byId[id]);
+  toast(pre ? t('added_pre') : t('added'), true);
+}
+function totals() {
+  let stock = 0, pre = 0;
+  cart.forEach(l => { const p = byId[l.id]; if (isPre(p)) pre += prePrice(p) * l.qty; else stock += p.price * l.qty; });
+  const ship = stock === 0 ? 0 : (stock + pre >= CONFIG.freeShipFrom ? 0 : CONFIG.shipPrice);
+  const prepay = Math.round(pre * CONFIG.preorderPrepay);
+  return { stock, pre, ship, prepay, now: stock + ship + prepay, later: pre - prepay, total: stock + pre + ship };
+}
+function lineHTML(l, i) {
+  const p = byId[l.id]; const pre = isPre(p);
+  return `<div class="line">
+    <div class="th">${art(p, l.ci)}</div>
+    <div><h4>${p.name[lang]}</h4><div class="opt">${p.colors[l.ci][lang]} · ${l.size}</div>
+      ${pre ? `<span class="pre-tag">${t('b_pre')} · ${fmtDate(nextStart(p.season))}</span><br>` : ''}
+      <div class="qty"><button data-q="${i}" data-d="-1">−</button><span>${l.qty}</span><button data-q="${i}" data-d="1">+</button></div></div>
+    <div class="right"><b>${money(priceOf(p) * l.qty)}</b><button class="rm" data-rm="${i}">${t('remove')}</button></div>
+  </div>`;
+}
+function renderCart() {
+  const body = $('#cartBody'), foot = $('#cartFoot');
+  $('#cartTitle').textContent = t('cart');
+  if (cartStep === 'done') return;
+  if (!cart.length) {
+    cartStep = 'cart';
+    body.innerHTML = `<div class="empty"><h4>${t('cart_empty_t')}</h4><p>${t('cart_empty_p')}</p><a class="btn btn-solid" style="margin-top:22px" data-close data-tabgo="${current}">${t('to_catalog')}</a></div>`;
+    foot.innerHTML = ''; foot.style.display = 'none'; return;
+  }
+  foot.style.display = '';
+  const T_ = totals();
+  if (cartStep === 'cart') {
+    const idx = cart.map((l, i) => [l, i]);
+    const now = idx.filter(([l]) => !isPre(byId[l.id])), pre = idx.filter(([l]) => isPre(byId[l.id]));
+    const left = CONFIG.freeShipFrom - (T_.stock + T_.pre);
+    const ship = T_.stock ? `<div class="ship-bar">${left > 0 ? t('ship_left')(money(left)) : t('ship_free')}<div class="track"><i style="width:${Math.min(100, (T_.stock + T_.pre) / CONFIG.freeShipFrom * 100)}%"></i></div></div>` : '';
+    body.innerHTML = ship
+      + (now.length ? `<div class="group-t"><span>${t('grp_now')}</span><span>${now.length}</span></div>` + now.map(([l, i]) => lineHTML(l, i)).join('') : '')
+      + (pre.length ? `<div class="group-t"><span>${t('grp_pre')}</span><span>${pre.length}</span></div>` + pre.map(([l, i]) => lineHTML(l, i)).join('') : '');
+    foot.innerHTML = summaryHTML(T_) + `<button class="btn btn-accent" style="width:100%" id="toCheckout">${t('checkout')}</button>`;
+  } else if (cartStep === 'checkout') {
+    const D = ['Алмазарский|Olmazor', 'Бектемирский|Bektemir', 'Мирабадский|Mirobod', 'Мирзо-Улугбекский|Mirzo Ulug\'bek', 'Сергелийский|Sergeli', 'Учтепинский|Uchtepa', 'Чиланзарский|Chilonzor', 'Шайхантахурский|Shayxontohur', 'Юнусабадский|Yunusobod', 'Яккасарайский|Yakkasaroy', 'Яшнабадский|Yashnobod', 'Янгихаётский|Yangihayot'];
+    const f = checkoutData;
+    body.innerHTML = `<button class="back" id="toCart">${t('back')}</button>
+      <div class="form" id="coForm">
+        <label>${t('f_name')}<input id="coName" autocomplete="name" value="${esc(f.name)}"></label>
+        <label>${t('f_phone')}<input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 __ ___-__-__" value="${esc(f.phone)}"></label>
+        <label>${t('f_delivery_t')}<div class="seg"><button data-del="courier" class="${f.del === 'courier' ? 'on' : ''}">${t('f_courier')}</button><button data-del="pickup" class="${f.del === 'pickup' ? 'on' : ''}">${t('f_pickup')}</button></div></label>
+        ${f.del === 'courier' ? `<label>${t('f_district')}<select id="coDistrict">${D.map(x => { const [ru, uz] = x.split('|'); return `<option value="${ru}" ${f.district === ru ? 'selected' : ''}>${lang === 'uz' ? uz : ru}</option>`; }).join('')}</select></label>
+        <label>${t('f_address')}<input id="coAddr" autocomplete="street-address" value="${esc(f.addr)}"></label>` : `<label>${t('sh_addr')}<input value="${CONFIG.address[lang]}" disabled></label>`}
+        <label>${t('f_pay')}<div class="seg four">${['Payme', 'Click', 'Uzum', 'cash'].map(m => `<button data-pay="${m}" class="${f.pay === m ? 'on' : ''}">${m === 'cash' ? t('f_cash') : m}</button>`).join('')}</div></label>
+        <label>${t('f_comment')}<textarea id="coComment" rows="2">${esc(f.comment)}</textarea></label>
+      </div>`;
+    foot.innerHTML = summaryHTML(T_, f.del === 'pickup') + `<button class="btn btn-accent" style="width:100%" id="placeOrder">${t('place')}</button>`;
+  }
+}
+function summaryHTML(T_, pickup = false) {
+  const ship = pickup ? 0 : T_.ship;
+  return `<div class="sum">
+    ${T_.stock ? `<div><span>${t('s_stock')}</span><b>${money(T_.stock)}</b></div>` : ''}
+    ${T_.pre ? `<div><span>${t('s_pre')}</span><b>${money(T_.pre)}</b></div>` : ''}
+    ${T_.stock ? `<div><span>${t('s_ship')}</span><b>${ship ? money(ship) : t('s_free')}</b></div>` : ''}
+    ${T_.pre ? `<div><span>${t('s_prepay')}</span><b>${money(T_.prepay)}</b></div><div><span>${t('s_later')}</span><b>${money(T_.later)}</b></div>` : ''}
+    <div class="total"><span>${T_.pre ? t('s_now') : t('s_total')}</span><span>${money(T_.stock + ship + T_.prepay)}</span></div>
+  </div>`;
+}
+const esc = (s) => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let checkoutData = { name: '', phone: '', del: 'courier', district: 'Мирабадский', addr: '', pay: 'Payme', comment: '' };
+function grabForm() {
+  const v = (id) => $('#' + id) ? $('#' + id).value : undefined;
+  ['name:coName', 'phone:coPhone', 'district:coDistrict', 'addr:coAddr', 'comment:coComment'].forEach(x => { const [k, id] = x.split(':'); const val = v(id); if (val !== undefined) checkoutData[k] = val; });
+}
+function phoneMask(el) {
+  let d = el.value.replace(/\D/g, ''); if (d.startsWith('998')) d = d.slice(3); d = d.slice(0, 9);
+  const p = [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7, 9)];
+  el.value = '+998' + (p[0] ? ' ' + p[0] : '') + (p[1] ? ' ' + p[1] : '') + (p[2] ? '-' + p[2] : '') + (p[3] ? '-' + p[3] : '');
+}
+async function placeOrder() {
+  grabForm(); const f = checkoutData;
+  const okName = f.name.trim().length > 1, okPhone = f.phone.replace(/\D/g, '').length === 12, okAddr = f.del === 'pickup' || f.addr.trim().length > 3;
+  $('#coName').classList.toggle('bad', !okName); $('#coPhone').classList.toggle('bad', !okPhone); if ($('#coAddr')) $('#coAddr').classList.toggle('bad', !okAddr);
+  if (!okName || !okPhone || !okAddr) { toast(t('err_form')); return; }
+  const btn = $('#placeOrder'); btn.disabled = true; btn.textContent = t('placing');
+  const T_ = totals(); const ship = f.del === 'pickup' ? 0 : T_.ship;
+  const num = 'F' + String(Date.now()).slice(-6);
+  const items = cart.map(l => { const p = byId[l.id]; return { id: p.id, name: p.name.ru, color: p.colors[l.ci].ru, size: l.size, qty: l.qty, price: priceOf(p), preorder: isPre(p), arrival: isPre(p) ? fmtDate(nextStart(p.season)) : null }; });
+  const order = { number: num, ...f, items, stock: T_.stock, preorder: T_.pre, ship, prepay: T_.prepay, payNow: T_.stock + ship + T_.prepay, season: current, lang };
+  let sent = false;
+  if (CONFIG.ORDER_ENDPOINT) {
+    try { const r = await fetch(CONFIG.ORDER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order) }); sent = r.ok; } catch (e) { sent = false; }
+  }
+  if (!sent) { // запасной вариант: заказ уходит менеджеру в Telegram
+    const msg = [`${t('order_msg')} ${num}`, `${f.name}, ${f.phone}`, f.del === 'pickup' ? t('f_pickup') : `${f.district}, ${f.addr}`, `${t('f_pay')}: ${f.pay === 'cash' ? t('f_cash') : f.pay}`, '',
+      ...items.map(i => `• ${i.name} (${i.color}, ${i.size}) × ${i.qty} — ${money(i.price * i.qty)}${i.preorder ? ` [${t('b_pre')} ${i.arrival}]` : ''}`), '',
+      `${t('s_now')}: ${money(order.payNow)}`, f.comment ? `${t('f_comment')}: ${f.comment}` : ''].filter(x => x !== undefined).join('\n');
+    window.open(`https://t.me/${CONFIG.telegram}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  }
+  cart = []; saveCart(); renderCounts(); cartStep = 'done';
+  $('#cartBody').innerHTML = `<div class="done"><div class="ok"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></div><h4>${t('done_t')}</h4><p>${t('done_p')(num)}</p><button class="btn btn-solid" style="margin-top:24px" data-close>${t('done_btn')}</button></div>`;
+  $('#cartFoot').style.display = 'none';
+}
+$('#cart').addEventListener('click', (e) => {
+  const q = e.target.closest('[data-q]');
+  if (q) { const l = cart[+q.dataset.q]; l.qty += +q.dataset.d; if (l.qty < 1) cart.splice(+q.dataset.q, 1); saveCart(); renderCart(); renderCounts(); return; }
+  const rm = e.target.closest('[data-rm]'); if (rm) { cart.splice(+rm.dataset.rm, 1); saveCart(); renderCart(); renderCounts(); return; }
+  if (e.target.closest('#toCheckout')) { cartStep = 'checkout'; renderCart(); return; }
+  if (e.target.closest('#toCart')) { grabForm(); cartStep = 'cart'; renderCart(); return; }
+  const dl = e.target.closest('[data-del]'); if (dl) { grabForm(); checkoutData.del = dl.dataset.del; renderCart(); return; }
+  const pm = e.target.closest('[data-pay]'); if (pm) { grabForm(); checkoutData.pay = pm.dataset.pay; renderCart(); return; }
+  if (e.target.closest('#placeOrder')) { placeOrder(); return; }
+  const tg = e.target.closest('[data-tabgo]'); if (tg) { hideAll(); setTab(tg.dataset.tabgo); }
+});
+$('#cart').addEventListener('input', (e) => { if (e.target.id === 'coPhone') phoneMask(e.target); });
+$('#cart').addEventListener('focusin', (e) => { if (e.target.id === 'coPhone' && !e.target.value) e.target.value = '+998 '; });
+
+function renderCounts() {
+  const n = cart.reduce((s, l) => s + l.qty, 0);
+  $('#cartCount').textContent = n; $('#cartCount').classList.toggle('on', n > 0);
+  $('#favCount').textContent = favs.size; $('#favCount').classList.toggle('on', favs.size > 0);
+}
+
+/* =========================================================
+   OVERLAYS
+   ========================================================= */
+function show(sel, keep = false) {
+  if (!keep) $$('.drawer.on, .modal.on, .sheet.on, .search.on, .mnav.on').forEach(x => x.classList.remove('on'));
+  $(sel).classList.add('on'); $('#veil').classList.add('on'); document.body.classList.add('locked');
+}
+function hideAll() {
+  $$('.drawer.on, .modal.on, .sheet.on, .search.on, .mnav.on').forEach(x => x.classList.remove('on'));
+  $('#veil').classList.remove('on'); document.body.classList.remove('locked');
+  if (cartStep === 'done') { cartStep = 'cart'; setTimeout(renderCart, 500); }
+}
+$('#veil').addEventListener('click', () => { if ($('#sizeSheet').classList.contains('on') && $('#pModal').classList.contains('on')) { $('#sizeSheet').classList.remove('on'); return; } hideAll(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideAll(); });
+$('#openCart').onclick = () => { if (cartStep === 'done') cartStep = 'cart'; renderCart(); show('#cart'); };
+$('#openFav').onclick = () => setTab('fav');
+$('#openSearch').onclick = () => { show('#search'); renderSearch(''); setTimeout(() => $('#searchInput').focus(), 300); };
+$('#burger').onclick = () => show('#mnav');
+$('#mnavClose').onclick = hideAll;
+$('#footSize').onclick = (e) => { e.preventDefault(); show('#sizeSheet'); };
+
+let toastTimer;
+function toast(msg, withCart = false) {
+  const el = $('#toast');
+  el.innerHTML = `<span>${msg}</span>${withCart ? `<button id="toastCart">${t('view_cart')}</button>` : ''}`;
+  el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2600);
+  const b = $('#toastCart'); if (b) b.onclick = () => { el.classList.remove('on'); $('#openCart').click(); };
+}
+
+/* search */
+function renderSearch(q) {
+  q = q.trim().toLowerCase();
+  const hints = lang === 'ru' ? ['пальто', 'пуховик', 'лён', 'шарф', 'джинсы', 'платье'] : ['palto', 'kurtka', "zig'ir", 'sharf', 'jinsi', "ko'ylak"];
+  $('#searchHint').innerHTML = `<span>${t('search_try')}</span>` + hints.map(h => `<button data-hint="${h}">${h}</button>`).join('');
+  let list = q ? PRODUCTS.filter(p => (p.name.ru + ' ' + p.name.uz + ' ' + T.ru.cat_names[p.cat] + ' ' + T.uz.cat_names[p.cat] + ' ' + p.colors.map(c => c.ru + ' ' + c.uz).join(' ')).toLowerCase().includes(q)) : PRODUCTS.filter(p => p.season === current && p.tag === 'hot');
+  list.sort((a, b) => (a.season !== current) - (b.season !== current));
+  $('#searchRes').innerHTML = list.length ? list.slice(0, 12).map(p => cardHTML(p, false)).join('') : `<p style="grid-column:1/-1;color:var(--dim)">${t('search_none')}</p>`;
+}
+$('#searchInput').addEventListener('input', (e) => renderSearch(e.target.value));
+$('#search').addEventListener('click', (e) => {
+  const h = e.target.closest('[data-hint]'); if (h) { $('#searchInput').value = h.dataset.hint; renderSearch(h.dataset.hint); }
+  if (e.target.closest('[data-close-search]')) hideAll();
+});
+
+/* global delegation */
+document.addEventListener('click', (e) => {
+  const fav = e.target.closest('[data-fav]');
+  if (fav) {
+    e.stopPropagation(); const id = fav.dataset.fav;
+    if (favs.has(id)) { favs.delete(id); toast(t('fav_removed')); } else { favs.add(id); toast(t('fav_added')); }
+    saveFavs(); renderCounts(); $$(`[data-fav="${id}"]`).forEach(b => b.classList.toggle('on', favs.has(id)));
+    if (view.tab === 'fav') renderGrid(); renderTabs(); return;
+  }
+  const qk = e.target.closest('[data-quick]');
+  if (qk) { e.stopPropagation(); const card = qk.closest('.card'); const sw = card.querySelector('.sw.on'); addToCart(qk.dataset.quick, sw ? +sw.dataset.sw : 0, qk.dataset.size); return; }
+  const sw = e.target.closest('.card [data-sw]');
+  if (sw) {
+    const card = sw.closest('.card'); const p = byId[card.dataset.id]; const i = +sw.dataset.sw;
+    card.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === sw));
+    card.querySelector('.art.main').innerHTML = art(p, i); const alt = card.querySelector('.art.alt'); if (alt) alt.innerHTML = art(p, i + 1);
+    return;
+  }
+  const op = e.target.closest('[data-open]');
+  if (op) { const card = op.closest('.card'); const sel = card && card.querySelector('.sw.on'); openProduct(op.dataset.open, sel ? +sel.dataset.sw : 0); return; }
+  const tab = e.target.closest('[data-tab]'); if (tab) { setTab(tab.dataset.tab, !!tab.closest('.s-card')); return; }
+  const g = e.target.closest('[data-g]'); if (g) { view.g = g.dataset.g; renderTabs(); renderGrid(); return; }
+  const c = e.target.closest('[data-cat]'); if (c) { view.cat = c.dataset.cat; renderTabs(); renderGrid(); return; }
+  const go = e.target.closest('[data-go]'); if (go) { hideAll(); view.g = go.dataset.go; view.tab = view.tab === 'fav' ? current : view.tab; renderTabs(); renderGrid(); return; }
+  const lb = e.target.closest('.lang button'); if (lb) { lang = lb.dataset.lang; localStorage.setItem('fasl_lang', lang); renderAll(); return; }
+  const dm = e.target.closest('[data-demo]');
+  if (dm) {
+    const s = dm.dataset.demo;
+    if (s === 'auto') { sessionStorage.removeItem('fasl_demo'); current = AUTO_SEASON; } else { sessionStorage.setItem('fasl_demo', s); current = s; }
+    if (urlSeason) history.replaceState(null, '', location.pathname);
+    view.tab = current; applySeason(); renderAll(); return;
+  }
+  if (e.target.closest('[data-close]')) { hideAll(); return; }
+  if (e.target.closest('[data-close-sheet]')) { $('#sizeSheet').classList.remove('on'); if (!$('#pModal').classList.contains('on')) hideAll(); }
+});
+$('#sort').addEventListener('change', (e) => { view.sort = e.target.value; renderGrid(); });
+$('#demoMin').onclick = () => { $('#demo').classList.toggle('min'); $('#demoMin').textContent = $('#demo').classList.contains('min') ? '+' : '—'; };
+
+/* =========================================================
+   СЕЗОННАЯ АНИМАЦИЯ В HERO: снег / лепестки / блики солнца / листья
+   ========================================================= */
+const fx = { cv: $('#fx'), ctx: null, parts: [], raf: 0, w: 0, h: 0 };
+fx.ctx = fx.cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeFx() { const r = fx.cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); fx.w = r.width; fx.h = r.height; fx.cv.width = r.width * dpr; fx.cv.height = r.height * dpr; fx.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+function spawn(init) {
+  const s = current, w = fx.w, h = fx.h, R = Math.random;
+  const p = { x: R() * w, y: init ? R() * h : -20, r: 0, vx: 0, vy: 0, a: R() * 6.28, va: (R() - .5) * .04, ph: R() * 6.28 };
+  if (s === 'winter') { p.r = 1 + R() * 3.2; p.vy = .4 + p.r * .28; p.vx = (R() - .5) * .3; p.o = .35 + R() * .6; }
+  if (s === 'spring') { p.r = 5 + R() * 6; p.vy = .5 + R() * .7; p.vx = .3 + R() * .6; p.o = .55 + R() * .4; p.col = ['#f5b7c5', '#f9d4dc', '#ffffff', '#f2a7b8'][R() * 4 | 0]; }
+  if (s === 'summer') { p.r = 2 + R() * 10; p.vy = -(.15 + R() * .35); p.vx = (R() - .5) * .2; p.o = .15 + R() * .35; if (!init) p.y = h + 20; }
+  if (s === 'autumn') { p.r = 7 + R() * 8; p.vy = .6 + R() * .8; p.vx = (R() - .3) * .8; p.o = .7 + R() * .3; p.col = ['#d9822b', '#b0532a', '#e3b04b', '#8a3b1f', '#c9652b'][R() * 5 | 0]; }
+  return p;
+}
+function leaf(ctx, r) { ctx.beginPath(); ctx.moveTo(0, -r); ctx.bezierCurveTo(r * .9, -r * .5, r * .7, r * .6, 0, r); ctx.bezierCurveTo(-r * .7, r * .6, -r * .9, -r * .5, 0, -r); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(0, r * 1.2); ctx.stroke(); }
+function petal(ctx, r) { ctx.beginPath(); ctx.ellipse(0, 0, r * .55, r, 0, 0, 6.283); ctx.fill(); }
+function tick() {
+  const { ctx, w, h } = fx; ctx.clearRect(0, 0, w, h);
+  const s = current;
+  if (s === 'summer') { const g = ctx.createRadialGradient(w * .82, h * .12, 10, w * .82, h * .12, h * .7); g.addColorStop(0, 'rgba(255,250,220,.55)'); g.addColorStop(1, 'rgba(255,250,220,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); }
+  for (const p of fx.parts) {
+    p.ph += .02; p.a += p.va;
+    p.x += p.vx + Math.sin(p.ph) * (s === 'winter' ? .35 : s === 'summer' ? .1 : .8); p.y += p.vy;
+    ctx.save(); ctx.globalAlpha = p.o; ctx.translate(p.x, p.y);
+    if (s === 'winter') { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, p.r, 0, 6.283); ctx.fill(); }
+    else if (s === 'spring') { ctx.rotate(p.a); ctx.scale(1, Math.abs(Math.sin(p.ph)) * .6 + .4); ctx.fillStyle = p.col; petal(ctx, p.r); }
+    else if (s === 'summer') { const g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.r); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, p.r, 0, 6.283); ctx.fill(); }
+    else { ctx.rotate(p.a); ctx.scale(Math.abs(Math.sin(p.ph)) * .5 + .5, 1); ctx.fillStyle = p.col; leaf(ctx, p.r); }
+    ctx.restore();
+    if (p.y > h + 30 || p.y < -40 || p.x > w + 40 || p.x < -40) Object.assign(p, spawn(false));
+  }
+  fx.raf = requestAnimationFrame(tick);
+}
+function startFx() {
+  cancelAnimationFrame(fx.raf); sizeFx();
+  const n = { winter: 140, spring: 46, summer: 34, autumn: 38 }[current] * (fx.w < 700 ? .5 : 1);
+  fx.parts = Array.from({ length: Math.round(n) }, () => spawn(true));
+  if (reduce) { tick(); cancelAnimationFrame(fx.raf); } else tick();
+}
+addEventListener('resize', () => { clearTimeout(fx.rt); fx.rt = setTimeout(startFx, 200); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(fx.raf); else if (!reduce) tick(); });
+new IntersectionObserver(([en]) => { if (!en.isIntersecting) cancelAnimationFrame(fx.raf); else if (!reduce) { cancelAnimationFrame(fx.raf); tick(); } }).observe($('#hero'));
+
+/* reveal on scroll */
+const io = new IntersectionObserver((es) => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
+$$('.reveal').forEach(el => io.observe(el));
+
+/* start */
+applySeason();
+renderAll();
+</script>
+</body>
+</html>

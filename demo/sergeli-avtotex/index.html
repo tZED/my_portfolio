@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>SERGELI AVTO TEX — официальный дилер UzAuto Motors в Сергели</title>
+<meta name="description" content="SERGELI AVTO TEX — официальный дилер UzAuto Motors в Сергелийском районе Ташкента. Новые Chevrolet, кредит, Trade-in, тест-драйв и сервис." />
+<meta name="theme-color" content="#08090b" />
+<meta property="og:title" content="SERGELI AVTO TEX — официальный дилер UzAuto Motors" />
+<meta property="og:description" content="Новые Chevrolet в Сергели: Cobalt, Onix, Tracker, Captiva, Equinox, Traverse, Tahoe. Кредит, Trade-in, тест-драйв." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #08090b;
+    --ink-2: #0f1114;
+    --ink-3: #16191d;
+    --line: rgba(255,255,255,.09);
+    --line-2: rgba(255,255,255,.18);
+    --white: #f4f4f1;
+    --dim: rgba(244,244,241,.62);
+    --faint: rgba(244,244,241,.38);
+    --gold: #d6a84e;
+    --gold-2: #f0cf86;
+    --gold-soft: rgba(214,168,78,.16);
+    --red: #ff3b30;
+    --display: 'Unbounded', 'Arial Black', sans-serif;
+    --sans: 'Manrope', system-ui, sans-serif;
+    --ease: cubic-bezier(.22,1,.36,1);
+    --pad: clamp(20px, 4.2vw, 72px);
+    --r: 18px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    background: var(--ink);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.locked { overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  img, svg { display: block; }
+  ::selection { background: var(--gold); color: var(--ink); }
+
+  /* grain */
+  body::after {
+    content: ''; position: fixed; inset: -50%; z-index: 200; pointer-events: none; opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 1.2s steps(6) infinite;
+  }
+  @keyframes grain { 0%{transform:translate(0,0)} 33%{transform:translate(-3%,2%)} 66%{transform:translate(2%,-3%)} 100%{transform:translate(0,0)} }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold);
+  }
+  .eyebrow::before { content: ''; width: 26px; height: 1px; background: currentColor; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -.02em; line-height: 1.04; }
+  .h2 { font-size: clamp(32px, 5.4vw, 78px); }
+  .h2 em { font-style: normal; color: var(--gold); }
+  .lead { color: var(--dim); font-size: clamp(15px, 1.2vw, 18px); max-width: 560px; }
+
+  .btn {
+    position: relative; display: inline-flex; align-items: center; gap: 14px;
+    height: 54px; padding: 0 28px; border-radius: 100px; overflow: hidden;
+    font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    border: 1px solid var(--line-2); transition: border-color .4s var(--ease), color .4s var(--ease), transform .3s var(--ease);
+    isolation: isolate; white-space: nowrap;
+  }
+  .btn::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; background: var(--white);
+    transform: translateY(101%); transition: transform .5s var(--ease); border-radius: inherit;
+  }
+  .btn:hover::before { transform: none; }
+  .btn:hover { color: var(--ink); border-color: var(--white); }
+  .btn.gold { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .btn.gold::before { background: var(--white); }
+  .btn .arr { transition: transform .4s var(--ease); }
+  .btn:hover .arr { transform: translateX(4px); }
+
+  /* ============ PRELOADER ============ */
+  #loader {
+    position: fixed; inset: 0; z-index: 300; background: var(--ink);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: var(--pad);
+    transition: transform 1.1s var(--ease) .15s;
+  }
+  #loader.done { transform: translateY(-100%); }
+  #loader .lname { font-family: var(--display); font-size: clamp(36px, 9vw, 150px); line-height: .9; letter-spacing: -.03em; }
+  #loader .lname span { display: block; overflow: hidden; }
+  #loader .lname i { display: block; font-style: normal; transform: translateY(105%); animation: up 1s var(--ease) forwards; }
+  #loader .lname span:nth-child(2) i { animation-delay: .1s; color: var(--gold); }
+  #loader .lrow { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 32px; color: var(--faint); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+  #loader .lcount { font-family: var(--display); font-size: clamp(40px, 6vw, 90px); color: var(--white); letter-spacing: -.04em; }
+  #loader .lbar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--gold); width: 0; transition: width .3s linear; }
+  @keyframes up { to { transform: none; } }
+
+  /* ============ HEADER ============ */
+  header.site {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 18px var(--pad); transition: background .5s, padding .5s var(--ease), transform .5s var(--ease);
+  }
+  header.site.scrolled { background: rgba(8,9,11,.72); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); padding-top: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  header.site.hide { transform: translateY(-100%); }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-mark {
+    width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--gold-2), var(--gold) 55%, #8d6a26); color: var(--ink);
+    font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: -.02em;
+    box-shadow: 0 6px 30px rgba(214,168,78,.25);
+  }
+  .logo-txt b { display: block; font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: .04em; line-height: 1.1; }
+  .logo-txt small { display: block; font-size: 9.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); margin-top: 3px; }
+  nav.main { display: flex; gap: 30px; }
+  nav.main a { font-size: 13px; color: var(--dim); position: relative; transition: color .3s; }
+  nav.main a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); }
+  nav.main a:hover { color: var(--white); }
+  nav.main a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .h-right { display: flex; align-items: center; gap: 14px; }
+  .lang { display: flex; border: 1px solid var(--line-2); border-radius: 100px; padding: 3px; }
+  .lang button { font-size: 11px; font-weight: 600; letter-spacing: .1em; padding: 6px 11px; border-radius: 100px; color: var(--dim); transition: .3s; }
+  .lang button.on { background: var(--white); color: var(--ink); }
+  .h-phone { font-size: 13.5px; font-weight: 600; letter-spacing: .02em; }
+  .h-phone small { display: block; font-size: 10px; color: var(--faint); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+  header .btn { height: 44px; padding: 0 22px; font-size: 11.5px; }
+  .burger { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); position: relative; }
+  .burger i { position: absolute; left: 13px; right: 13px; height: 1.5px; background: var(--white); transition: .4s var(--ease); }
+  .burger i:nth-child(1) { top: 17px; } .burger i:nth-child(2) { top: 25px; }
+  body.menu-open .burger i:nth-child(1) { top: 21px; transform: rotate(45deg); }
+  body.menu-open .burger i:nth-child(2) { top: 21px; transform: rotate(-45deg); }
+  .mnav {
+    position: fixed; inset: 0; z-index: 90; background: var(--ink); padding: 110px var(--pad) 40px;
+    display: flex; flex-direction: column; gap: 6px; clip-path: inset(0 0 100% 0); transition: clip-path .7s var(--ease);
+  }
+  body.menu-open .mnav { clip-path: inset(0 0 0 0); }
+  .mnav a.big { font-family: var(--display); font-size: 34px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .mnav .mfoot { margin-top: auto; color: var(--dim); font-size: 14px; }
+
+  /* ============ 3D STAGE ============ */
+  #stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; transition: opacity .6s; }
+  #stage canvas { width: 100%; height: 100%; display: block; }
+  .stage-bg {
+    position: fixed; inset: 0; z-index: -1;
+    background:
+      radial-gradient(60% 55% at 50% 62%, rgba(214,168,78,.10), transparent 70%),
+      radial-gradient(120% 80% at 50% 120%, #1a1c21 0%, var(--ink) 60%);
+  }
+  .floor-lines {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 46vh; z-index: -1; pointer-events: none; opacity: .5;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 80px 80px; transform: perspective(500px) rotateX(62deg); transform-origin: bottom;
+    mask-image: linear-gradient(to top, #000 10%, transparent 85%); -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+    transition: opacity .6s;
+  }
+
+  main { position: relative; z-index: 1; }
+
+  /* ============ HERO ============ */
+  .hero { position: relative; height: 100svh; min-height: 640px; padding: 0 var(--pad); display: flex; flex-direction: column; justify-content: space-between; }
+  .hero-top { padding-top: 132px; display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; }
+  .hero h1 { font-size: clamp(40px, 7.6vw, 128px); line-height: .94; letter-spacing: -.035em; }
+  .hero h1 .ln { display: block; overflow: hidden; }
+  .hero h1 .ln > span { display: block; transform: translateY(110%); }
+  body.ready .hero h1 .ln > span { animation: up 1.2s var(--ease) forwards; }
+  body.ready .hero h1 .ln:nth-child(2) > span { animation-delay: .08s; }
+  .hero h1 .gold { color: var(--gold); }
+  .hero-badge { text-align: right; flex-shrink: 0; opacity: 0; transition: opacity 1s .6s; }
+  body.ready .hero-badge { opacity: 1; }
+  .hero-badge .seal {
+    width: 112px; height: 112px; border-radius: 50%; margin-left: auto; position: relative;
+    display: grid; place-items: center; border: 1px solid var(--line-2);
+  }
+  .hero-badge .seal svg { position: absolute; inset: 0; animation: spin 18s linear infinite; }
+  .hero-badge .seal b { font-family: var(--display); font-size: 12px; color: var(--gold); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero-bottom { padding-bottom: 38px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px; opacity: 0; transform: translateY(20px); transition: 1s var(--ease) .5s; }
+  body.ready .hero-bottom { opacity: 1; transform: none; }
+  .hero-bottom p { color: var(--dim); max-width: 380px; font-size: 15px; }
+  .hero-cta { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
+  .scroll-hint { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--faint); }
+  .scroll-hint i { width: 1px; height: 52px; background: linear-gradient(var(--gold), transparent); position: relative; overflow: hidden; }
+  .scroll-hint i::after { content: ''; position: absolute; left: 0; top: -50%; width: 1px; height: 50%; background: var(--white); animation: drip 2s var(--ease) infinite; }
+  @keyframes drip { to { top: 110%; } }
+
+  /* ============ STORY (pinned, drives 3D) ============ */
+  .story { position: relative; height: 340vh; }
+  .story-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .chapter {
+    position: absolute; left: var(--pad); top: 50%; transform: translateY(-50%); max-width: 430px;
+    opacity: 0; transition: opacity .6s var(--ease), transform .8s var(--ease); pointer-events: none;
+  }
+  .chapter.on { opacity: 1; pointer-events: auto; }
+  .chapter.right { left: auto; right: var(--pad); text-align: left; }
+  .chapter .num { font-family: var(--display); font-size: 13px; color: var(--gold); letter-spacing: .1em; }
+  .chapter h2 { font-size: clamp(30px, 4vw, 58px); margin: 14px 0 18px; }
+  .chapter p { color: var(--dim); }
+  .swatches { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+  .sw {
+    width: 44px; height: 44px; border-radius: 50%; position: relative; border: 1px solid var(--line-2);
+    background: var(--c); box-shadow: inset 0 -8px 16px rgba(0,0,0,.35), inset 0 6px 12px rgba(255,255,255,.25);
+    transition: transform .3s var(--ease);
+  }
+  .sw:hover { transform: scale(1.08); }
+  .sw.on::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--gold); }
+  .mchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
+  .mchips button { padding: 7px 12px; border-radius: 100px; border: 1px solid var(--line-2); font-size: 12px; color: var(--dim); background: rgba(8,9,11,.4); transition: .3s var(--ease); }
+  .mchips button:hover { color: var(--white); border-color: var(--white); }
+  .mchips button.on { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; }
+  .swatches { margin-top: 18px !important; }
+  .sw-name { margin-top: 14px; font-size: 13px; color: var(--white); letter-spacing: .04em; }
+  .story-progress { position: absolute; right: var(--pad); bottom: 40px; display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--faint); letter-spacing: .2em; }
+  .story-progress span { width: 120px; height: 1px; background: var(--line-2); position: relative; }
+  .story-progress span i { position: absolute; inset: 0; background: var(--gold); transform-origin: left; transform: scaleX(0); }
+  .spec-chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+  .chip { border: 1px solid var(--line-2); border-radius: 100px; padding: 8px 14px; font-size: 12px; color: var(--dim); background: rgba(8,9,11,.4); backdrop-filter: blur(8px); }
+  .chip b { color: var(--white); font-weight: 600; }
+
+  /* ============ SECTIONS (solid, cover 3D) ============ */
+  .solid { position: relative; z-index: 2; background: var(--ink); }
+  section.block { padding: clamp(90px, 12vw, 170px) var(--pad); }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: clamp(40px, 6vw, 80px); flex-wrap: wrap; }
+  .sec-head .h2 { margin-top: 18px; }
+
+  /* marquee */
+  .marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 26px 0; background: var(--ink); position: relative; z-index: 2; }
+  .marquee-track { display: flex; gap: 60px; width: max-content; animation: marq 40s linear infinite; }
+  .marquee-track span { font-family: var(--display); font-size: clamp(26px, 3.6vw, 52px); letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1px rgba(244,244,241,.35); display: flex; align-items: center; gap: 60px; white-space: nowrap; }
+  .marquee-track span::after { content: '✦'; -webkit-text-stroke: 0; color: var(--gold); font-size: .45em; }
+  @keyframes marq { to { transform: translateX(-50%); } }
+
+  /* ============ MODELS ============ */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters button { padding: 11px 18px; border: 1px solid var(--line-2); border-radius: 100px; font-size: 12.5px; color: var(--dim); transition: .3s var(--ease); }
+  .filters button:hover { color: var(--white); border-color: var(--white); }
+  .filters button.on { background: var(--white); color: var(--ink); border-color: var(--white); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+  .card {
+    position: relative; border-radius: var(--r); background: linear-gradient(180deg, var(--ink-3), var(--ink-2)); border: 1px solid var(--line);
+    padding: 26px 26px 24px; overflow: hidden; cursor: pointer; transition: transform .6s var(--ease), border-color .4s;
+    display: flex; flex-direction: column; min-height: 400px;
+  }
+  .card::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s;
+    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(214,168,78,.14), transparent 60%);
+  }
+  .card:hover { border-color: rgba(214,168,78,.4); transform: translateY(-6px); }
+  .card:hover::before { opacity: 1; }
+  .card .ctop { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .card .type { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); }
+  .card h3 { font-size: 30px; margin-top: 8px; }
+  .card .tag { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 6px 10px; border-radius: 100px; background: var(--gold-soft); color: var(--gold-2); white-space: nowrap; }
+  .card .car-art { flex: 1; display: grid; place-items: center; margin: 18px -10px 10px; min-height: 150px; }
+  .card .car-art svg { width: 100%; max-width: 360px; height: auto; transition: transform .8s var(--ease); }
+  .card:hover .car-art svg { transform: translateX(10px) scale(1.04); }
+  .card .cbot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .card .price small { display: block; font-size: 11px; color: var(--faint); letter-spacing: .08em; }
+  .card .price b { font-family: var(--display); font-weight: 400; font-size: 21px; }
+  .card .price b em { font-style: normal; font-size: 12px; color: var(--dim); font-family: var(--sans); margin-left: 4px; }
+  .card .go { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; transition: .4s var(--ease); flex-shrink: 0; }
+  .card:hover .go { background: var(--gold); border-color: var(--gold); color: var(--ink); transform: rotate(-45deg); }
+  .card .spec { font-size: 12.5px; color: var(--dim); margin-top: 4px; }
+  .price-note { margin-top: 26px; font-size: 12px; color: var(--faint); }
+
+  /* ============ WHY / BENTO ============ */
+  .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+  .tile {
+    grid-column: span 4; border-radius: var(--r); border: 1px solid var(--line); background: var(--ink-2);
+    padding: 30px; min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
+    transition: border-color .4s;
+  }
+  .tile:hover { border-color: var(--line-2); }
+  .tile.wide { grid-column: span 8; }
+  .tile.gold { background: linear-gradient(140deg, #e7c27a, var(--gold) 45%, #8f6b29); color: var(--ink); border: 0; }
+  .tile.gold p { color: rgba(8,9,11,.72); }
+  .tile .ico { width: 52px; height: 52px; border-radius: 14px; border: 1px solid var(--line-2); display: grid; place-items: center; color: var(--gold); }
+  .tile.gold .ico { border-color: rgba(8,9,11,.25); color: var(--ink); }
+  .tile h3 { font-size: clamp(20px, 1.9vw, 28px); margin: 26px 0 10px; }
+  .tile p { color: var(--dim); font-size: 14.5px; max-width: 460px; }
+  .tile .big-num { position: absolute; right: 26px; top: 18px; font-family: var(--display); font-size: 120px; line-height: 1; color: rgba(255,255,255,.035); pointer-events: none; }
+  .tile .link { margin-top: 20px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; display: inline-flex; gap: 10px; align-items: center; }
+
+  /* ============ CREDIT ============ */
+  .credit { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(30px, 5vw, 80px); align-items: start; }
+  .calc { border-radius: 24px; border: 1px solid var(--line); background: var(--ink-2); padding: clamp(24px, 3vw, 40px); }
+  .field { margin-bottom: 26px; }
+  .field label { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: 12px; }
+  .field label b { color: var(--white); font-weight: 600; letter-spacing: .02em; text-transform: none; font-size: 15px; }
+  select, input[type=text], input[type=tel], input[type=number], textarea {
+    width: 100%; height: 54px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--ink);
+    color: var(--white); font: inherit; font-size: 15px; outline: none; transition: border-color .3s; appearance: none; -webkit-appearance: none;
+  }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d6a84e' fill='none' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 18px center; padding-right: 44px; }
+  select option { background: var(--ink-2); }
+  textarea { height: 110px; padding: 16px 18px; resize: vertical; }
+  select:focus, input:focus, textarea:focus { border-color: var(--gold); }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 2px; background: linear-gradient(90deg, var(--gold) var(--p, 30%), var(--line-2) var(--p, 30%)); outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--white); border: 5px solid var(--gold); cursor: grab; }
+  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 5px solid var(--gold); cursor: grab; }
+  .terms { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .terms button { height: 46px; border-radius: 12px; border: 1px solid var(--line-2); font-size: 13px; color: var(--dim); transition: .3s; }
+  .terms button.on { background: var(--white); color: var(--ink); border-color: var(--white); }
+  .result { margin-top: 10px; padding-top: 26px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .result .main { grid-column: 1 / -1; }
+  .result small { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .result .main b { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4vw, 54px); color: var(--gold); letter-spacing: -.03em; }
+  .result .main b em { font-style: normal; font-family: var(--sans); font-size: 15px; color: var(--dim); margin-left: 6px; }
+  .result b { font-weight: 600; font-size: 17px; }
+  .calc .btn { width: 100%; justify-content: center; margin-top: 28px; }
+  .fine { font-size: 12px; color: var(--faint); margin-top: 16px; }
+  .steps { margin-top: 40px; display: grid; gap: 0; }
+  .step { display: grid; grid-template-columns: 60px 1fr; gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .step:last-child { border-bottom: 1px solid var(--line); }
+  .step .n { font-family: var(--display); color: var(--gold); font-size: 14px; }
+  .step b { display: block; font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .step p { color: var(--dim); font-size: 14px; }
+
+  /* ============ TRADE-IN ============ */
+  .tradein {
+    border-radius: 28px; overflow: hidden; position: relative; padding: clamp(36px, 6vw, 90px);
+    background: radial-gradient(80% 120% at 100% 0%, rgba(214,168,78,.22), transparent 60%), linear-gradient(160deg, #15171b, #0c0d10);
+    border: 1px solid var(--line); display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center;
+  }
+  .tradein .h2 { font-size: clamp(30px, 4.4vw, 64px); margin: 18px 0 20px; }
+  .tradein ul { list-style: none; display: grid; gap: 14px; margin-top: 26px; }
+  .tradein li { display: flex; gap: 14px; align-items: center; color: var(--dim); }
+  .tradein li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; box-shadow: 0 0 0 5px var(--gold-soft); }
+  .swap { position: relative; aspect-ratio: 1; max-width: 420px; justify-self: center; width: 100%; }
+  .swap svg { width: 100%; height: 100%; }
+
+  /* ============ SERVICE ============ */
+  .svc-list { border-top: 1px solid var(--line); }
+  .svc { display: grid; grid-template-columns: 80px 1.1fr 1.4fr 60px; gap: 24px; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--line); position: relative; transition: padding .5s var(--ease); }
+  .svc::before { content: ''; position: absolute; inset: 0; background: var(--ink-2); transform: scaleY(0); transform-origin: bottom; transition: transform .5s var(--ease); z-index: -1; }
+  .svc:hover { padding-left: 20px; padding-right: 20px; }
+  .svc:hover::before { transform: scaleY(1); }
+  .svc .n { font-family: var(--display); font-size: 13px; color: var(--faint); }
+  .svc h3 { font-size: clamp(20px, 2.2vw, 32px); }
+  .svc p { color: var(--dim); font-size: 14.5px; }
+  .svc .ar { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; transition: .4s var(--ease); }
+  .svc:hover .ar { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+  /* ============ LEAD ============ */
+  .lead-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 100px); }
+  .lead-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .lead-form .full { grid-column: 1 / -1; }
+  .goal { display: flex; gap: 8px; flex-wrap: wrap; }
+  .goal input { display: none; }
+  .goal label { padding: 12px 18px; border-radius: 100px; border: 1px solid var(--line-2); font-size: 13px; color: var(--dim); cursor: pointer; transition: .3s; }
+  .goal input:checked + label { background: var(--white); color: var(--ink); border-color: var(--white); }
+  .lead-form .btn { justify-content: center; }
+  .consent { font-size: 12px; color: var(--faint); }
+  .contacts-mini { margin-top: 40px; display: grid; gap: 22px; }
+  .contacts-mini a, .contacts-mini div { display: block; }
+  .contacts-mini small { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
+  .contacts-mini b { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 2vw, 28px); }
+  .contacts-mini a:hover b { color: var(--gold); }
+
+  /* ============ VISIT / MAP ============ */
+  .visit { display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; }
+  .visit-card { border-radius: var(--r); border: 1px solid var(--line); background: var(--ink-2); padding: 34px; display: flex; flex-direction: column; gap: 26px; }
+  .visit-card h3 { font-size: 26px; }
+  .visit-card .row small { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+  .visit-card .row p { color: var(--white); font-size: 16px; }
+  .visit-card .row p span { color: var(--dim); }
+  .hours { display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; font-size: 15px; }
+  .hours span:nth-child(odd) { color: var(--dim); }
+  .open-now { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 100px; background: rgba(52,199,89,.12); color: #5fe08a; }
+  .open-now.closed { background: rgba(255,59,48,.12); color: #ff7a70; }
+  .open-now::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .socials { display: flex; gap: 10px; flex-wrap: wrap; }
+  .socials a { padding: 11px 16px; border-radius: 100px; border: 1px solid var(--line-2); font-size: 13px; transition: .3s; }
+  .socials a:hover { background: var(--white); color: var(--ink); }
+  .map { border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); min-height: 460px; position: relative; background: var(--ink-2); }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(.92) contrast(.9) hue-rotate(180deg); }
+
+  /* ============ FOOTER ============ */
+  footer { padding: 80px var(--pad) 36px; border-top: 1px solid var(--line); position: relative; z-index: 2; background: var(--ink); overflow: hidden; }
+  .f-big { font-family: var(--display); font-size: clamp(48px, 12.5vw, 230px); line-height: .85; letter-spacing: -.05em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(244,244,241,.18); margin: 0 0 50px; }
+  .f-big span { color: var(--gold); -webkit-text-stroke: 0; }
+  .f-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 12.5px; color: var(--faint); }
+  .f-row a:hover { color: var(--white); }
+
+  /* ============ MODAL ============ */
+  .modal { position: fixed; inset: 0; z-index: 150; display: flex; justify-content: flex-end; visibility: hidden; }
+  .modal.open { visibility: visible; }
+  .modal .veil { position: absolute; inset: 0; background: rgba(0,0,0,.6); backdrop-filter: blur(6px); opacity: 0; transition: opacity .5s; }
+  .modal.open .veil { opacity: 1; }
+  .drawer {
+    position: relative; width: min(620px, 100%); height: 100%; background: var(--ink-2); border-left: 1px solid var(--line);
+    transform: translateX(100%); transition: transform .7s var(--ease); overflow-y: auto; padding: 34px clamp(22px, 3vw, 44px) 44px;
+  }
+  .modal.open .drawer { transform: none; }
+  .x { position: absolute; top: 22px; right: 22px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; transition: .4s var(--ease); }
+  .x:hover { transform: rotate(90deg); background: var(--white); color: var(--ink); }
+  .drawer h2 { font-size: clamp(34px, 4vw, 52px); margin-top: 14px; }
+  .drawer .d-art { margin: 26px 0 10px; padding: 26px; border-radius: var(--r); background: radial-gradient(70% 80% at 50% 80%, rgba(214,168,78,.14), transparent 70%), var(--ink); border: 1px solid var(--line); }
+  .drawer .d-art svg { width: 100%; height: auto; }
+  .drawer .d-art { padding: 10px 10px 18px; position: relative; }
+  .drawer .d-gl { width: 100%; height: 320px; display: block; cursor: grab; touch-action: pan-y; }
+  .drawer .d-gl:active { cursor: grabbing; }
+  .drawer .d-hint { position: absolute; top: 18px; left: 20px; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); display: flex; gap: 8px; align-items: center; }
+  .drawer .d-hint b { color: var(--gold); font-family: var(--display); font-weight: 500; letter-spacing: .05em; }
+  .card .d3 { font-family: var(--display); font-size: 10px; letter-spacing: .08em; color: var(--gold); border: 1px solid rgba(214,168,78,.4); border-radius: 100px; padding: 5px 9px; margin-right: 8px; }
+  .card .cbot-r { display: flex; align-items: center; }
+  @media (max-width: 720px) { .chapter[data-ch="1"] p, .chapter[data-ch="1"] .sw-name { display: none; } .chapter[data-ch="1"] .sw { width: 32px; height: 32px; } .chapter[data-ch="1"] .swatches { gap: 9px; } .drawer .d-gl { height: 250px; } .mchips button { font-size: 11px; padding: 6px 10px; } }
+  .d-colors { display: flex; gap: 10px; margin-top: 16px; justify-content: center; }
+  .d-mode { display: flex; gap: 6px; justify-content: center; margin: 4px 0 10px; }
+  .d-mode button { font: inherit; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 7px 12px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--faint); cursor: pointer; }
+  .d-mode button.on { border-color: var(--gold); color: var(--gold); }
+  .d-mode:not(:empty) ~ .d-hint { top: 62px; }
+  .drawer .d-real { width: 100%; height: 360px; border: 0; border-radius: 12px; display: block; background: #0d0e10; }
+  .d-credit { font-size: 11px; color: var(--faint); text-align: center; margin-top: 10px; line-height: 1.5; }
+  .d-credit a, .f-credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .f-credits { font-size: 11px; color: var(--faint); margin-top: 18px; line-height: 1.7; }
+  @media (max-width: 720px) { .drawer .d-real { height: 280px; } }
+  .d-colors .sw { width: 30px; height: 30px; }
+  .trims { margin-top: 30px; }
+  .trims h4, .d-feats h4 { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); font-weight: 600; margin-bottom: 12px; }
+  .trim { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .trim span { color: var(--dim); font-size: 14.5px; }
+  .trim b { font-weight: 600; white-space: nowrap; }
+  .d-feats { margin-top: 30px; }
+  .d-feats ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .d-feats li { padding: 14px 16px; border-radius: 12px; background: var(--ink); border: 1px solid var(--line); font-size: 13.5px; color: var(--dim); }
+  .d-feats li b { display: block; color: var(--white); font-size: 15px; }
+  .d-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 30px; }
+  .d-actions .btn { justify-content: center; padding: 0 16px; }
+
+  /* toast */
+  .toast { visibility: hidden; position: fixed; left: 50%; bottom: 30px; z-index: 250; transform: translate(-50%, 140%); background: var(--white); color: var(--ink); padding: 16px 24px; border-radius: 100px; font-size: 14px; font-weight: 600; transition: transform .6s var(--ease); max-width: calc(100% - 40px); text-align: center; }
+  .toast.show { transform: translate(-50%, 0); visibility: visible; }
+
+  /* floating call */
+  .fab { position: fixed; right: 20px; bottom: 20px; z-index: 95; display: none; opacity: 0; transform: scale(.6); pointer-events: none; transition: .4s var(--ease); width: 58px; height: 58px; border-radius: 50%; background: var(--gold); color: var(--ink); place-items: center; box-shadow: 0 10px 40px rgba(214,168,78,.4); }
+
+  /* reveal */
+  .rv { opacity: 0; transform: translateY(40px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+  .rv.in { opacity: 1; transform: none; }
+  .rv.d1 { transition-delay: .08s; } .rv.d2 { transition-delay: .16s; } .rv.d3 { transition-delay: .24s; }
+
+  /* cursor */
+  .cursor { position: fixed; top: 0; left: 0; z-index: 400; pointer-events: none; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--gold); mix-blend-mode: difference; transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease); }
+  .cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: var(--white); }
+  @media (hover: none) { .cursor { display: none; } }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1100px) {
+    nav.main, .h-phone { display: none; }
+    .burger { display: block; }
+    .tile, .tile.wide { grid-column: span 6; }
+    .credit, .lead-wrap, .tradein, .visit { grid-template-columns: 1fr; }
+    .svc { grid-template-columns: 50px 1fr 46px; }
+    .svc p { grid-column: 2 / 3; grid-row: 2; }
+    .svc .ar { grid-row: 1 / 3; grid-column: 3; }
+  }
+  @media (max-width: 720px) {
+    header .btn.cta-h { display: none; }
+    .logo-txt small { display: none; }
+    .hero-top { padding-top: 110px; flex-direction: column; }
+    .hero-badge { display: none; }
+    .hero-bottom { grid-template-columns: 1fr; }
+    .hero-bottom .scroll-hint { display: none; }
+    .hero-cta { justify-content: flex-start; }
+    .hero-cta .btn { flex: 1; justify-content: center; padding: 0 16px; }
+    .chapter, .chapter.right { left: var(--pad); right: var(--pad); top: auto; bottom: 70px; transform: none; max-width: none; padding: 22px; border-radius: 18px; background: rgba(8,9,11,.62); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); }
+    .chapter h2 { font-size: 26px; margin: 8px 0 10px; }
+    .chapter p { font-size: 14px; }
+    .story-progress { display: none; }
+    .tile, .tile.wide { grid-column: span 12; min-height: 220px; }
+    .terms { grid-template-columns: repeat(3, 1fr); }
+    .lead-form { grid-template-columns: 1fr; }
+    .d-feats ul, .d-actions { grid-template-columns: 1fr; }
+    .fab { display: grid; }
+    .fab.show { opacity: 1; transform: none; pointer-events: auto; }
+    .map { min-height: 340px; }
+    .card h3 { font-size: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<div id="loader">
+  <div class="lname"><span><i>SERGELI</i></span><span><i>AVTO TEX</i></span></div>
+  <div class="lrow"><span data-i18n="loader_sub">Официальный дилер UzAuto Motors</span><span class="lcount" id="lcount">0</span></div>
+  <div class="lbar" id="lbar"></div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+
+<header class="site" id="hdr">
+  <a href="#top" class="logo" aria-label="SERGELI AVTO TEX">
+    <span class="logo-mark">SAT</span>
+    <span class="logo-txt"><b>SERGELI AVTO TEX</b><small data-i18n="logo_sub">Официальный дилер UzAuto Motors</small></span>
+  </a>
+  <nav class="main">
+    <a href="#models" data-i18n="nav_models">Модели</a>
+    <a href="#credit" data-i18n="nav_credit">Кредит</a>
+    <a href="#tradein" data-i18n="nav_tradein">Trade-in</a>
+    <a href="#service" data-i18n="nav_service">Сервис</a>
+    <a href="#visit" data-i18n="nav_contacts">Контакты</a>
+  </nav>
+  <div class="h-right">
+    <div class="lang"><button data-lang="ru" class="on">RU</button><button data-lang="uz">UZ</button></div>
+    <a class="h-phone" href="tel:+998781477477"><small data-i18n="call">Звоните</small>+998 78 147-74-77</a>
+    <a href="#lead" class="btn gold cta-h" data-i18n="cta_testdrive">Тест-драйв</a>
+    <button class="burger" id="burger" aria-label="Меню"><i></i><i></i></button>
+  </div>
+</header>
+
+<nav class="mnav" id="mnav">
+  <a class="big" href="#models" data-i18n="nav_models">Модели</a>
+  <a class="big" href="#credit" data-i18n="nav_credit">Кредит</a>
+  <a class="big" href="#tradein" data-i18n="nav_tradein">Trade-in</a>
+  <a class="big" href="#service" data-i18n="nav_service">Сервис</a>
+  <a class="big" href="#visit" data-i18n="nav_contacts">Контакты</a>
+  <div class="mfoot"><a href="tel:+998781477477">+998 78 147-74-77</a><br><span data-i18n="addr_short">Ташкент, Сергели, ул. Обихаёт, 39</span></div>
+</nav>
+
+<div class="stage-bg"></div>
+<div class="floor-lines" id="floor"></div>
+<div id="stage"><canvas id="gl"></canvas></div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-top">
+      <h1>
+        <span class="ln"><span data-i18n="hero_1">Новый Chevrolet</span></span>
+        <span class="ln"><span class="gold" data-i18n="hero_2">в Сергели.</span></span>
+      </h1>
+      <div class="hero-badge">
+        <div class="seal">
+          <svg viewBox="0 0 112 112"><defs><path id="circ" d="M56,56 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+            <text font-size="8.6" letter-spacing="3.2" fill="rgba(244,244,241,.55)" font-family="Manrope" font-weight="600"><textPath href="#circ">OFFICIAL DEALER · UZAUTO MOTORS · </textPath></text></svg>
+          <b>SAT</b>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <p data-i18n="hero_lead">Официальный дилер UzAuto Motors в Сергелийском районе Ташкента. Весь модельный ряд Chevrolet, кредит, Trade-in и собственный сервис — в одном месте.</p>
+      <div class="scroll-hint"><i></i><span data-i18n="scroll">Листайте</span></div>
+      <div class="hero-cta">
+        <a href="#models" class="btn"><span data-i18n="cta_models">Модели и цены</span><span class="arr">→</span></a>
+        <a href="#lead" class="btn gold"><span data-i18n="cta_testdrive">Тест-драйв</span><span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY: 3D scroll -->
+  <section class="story" id="story">
+    <div class="story-pin">
+      <div class="chapter" data-ch="0">
+        <span class="num">01 / 03</span>
+        <h2 data-i18n="ch1_t">Форма, которая цепляет взгляд</h2>
+        <p data-i18n="ch1_p">Каждый автомобиль проходит предпродажную подготовку в нашем техцентре — вы получаете машину в идеальном состоянии, готовую к дороге.</p>
+        <div class="spec-chips">
+          <span class="chip"><b>10</b> <span data-i18n="chip_models">моделей Chevrolet</span></span>
+          <span class="chip"><b>0 км</b> <span data-i18n="chip_new">— только новые</span></span>
+        </div>
+      </div>
+      <div class="chapter right" data-ch="1">
+        <span class="num">02 / 03</span>
+        <h2 data-i18n="ch2_t">Любая модель. Любой цвет.</h2>
+        <p data-i18n="ch2_p">Все 10 моделей в 3D: выберите машину и оттенок — и посмотрите, как он играет на кузове. Наличие цветов уточнит менеджер.</p>
+        <div class="mchips" id="mchips"></div>
+        <div class="swatches" id="swatches"></div>
+        <div class="sw-name" id="sw-name">Summit White</div>
+      </div>
+      <div class="chapter" data-ch="2">
+        <span class="num">03 / 03</span>
+        <h2 data-i18n="ch3_t">Готов к тест-драйву</h2>
+        <p data-i18n="ch3_p">Запишитесь онлайн — подготовим автомобиль к вашему приезду. Без очередей и ожидания.</p>
+        <div class="spec-chips">
+          <a href="#lead" class="btn gold" style="height:48px"><span data-i18n="cta_book">Записаться</span><span class="arr">→</span></a>
+        </div>
+      </div>
+      <div class="story-progress"><em id="sp-num">01</em><span><i id="sp-bar"></i></span><em>03</em></div>
+    </div>
+  </section>
+
+  <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+
+  <div class="solid">
+    <!-- MODELS -->
+    <section class="block" id="models">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow rv" data-i18n="models_eyebrow">Модельный ряд</span>
+          <h2 class="h2 rv d1" data-i18n-html="models_title">Выберите свой <em>Chevrolet</em></h2>
+        </div>
+        <div class="filters rv d2" id="filters">
+          <button class="on" data-f="all" data-i18n="f_all">Все</button>
+          <button data-f="sedan" data-i18n="f_sedan">Седаны</button>
+          <button data-f="suv" data-i18n="f_suv">Кроссоверы</button>
+          <button data-f="big" data-i18n="f_big">Большие SUV</button>
+          <button data-f="work" data-i18n="f_work">Коммерческие</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="price-note" data-i18n="price_note">Цены — прайс UzAuto Motors на декабрь 2026, сум с НДС. Актуальную стоимость, наличие и скидки уточняйте у менеджера.</p>
+    </section>
+
+    <!-- WHY -->
+    <section class="block" style="padding-top:0">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow rv" data-i18n="why_eyebrow">Почему мы</span>
+          <h2 class="h2 rv d1" data-i18n-html="why_title">Покупка без <em>лишних</em> шагов</h2>
+        </div>
+        <p class="lead rv d2" data-i18n="why_lead">Мы — официальный дилер завода. Договор, гарантия и сервис — напрямую по стандартам UzAuto Motors.</p>
+      </div>
+      <div class="bento">
+        <div class="tile wide gold rv">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+          <div><h3 data-i18n="w1_t">Официальный дилер UzAuto Motors</h3><p data-i18n="w1_p">Заводская гарантия, официальный договор и прозрачные цены по прайсу производителя. Никаких переплат перекупщикам.</p></div>
+        </div>
+        <div class="tile rv d1">
+          <span class="big-num">01</span>
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+          <div><h3 data-i18n="w2_t">Кредит и рассрочка</h3><p data-i18n="w2_p">Поможем с банком-партнёром и соберём документы.</p></div>
+        </div>
+        <div class="tile rv">
+          <span class="big-num">02</span>
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></div>
+          <div><h3 data-i18n="w3_t">Trade-in</h3><p data-i18n="w3_p">Сдайте свой автомобиль в зачёт нового.</p></div>
+        </div>
+        <div class="tile rv d1">
+          <span class="big-num">03</span>
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><h3 data-i18n="w4_t">Тест-драйв</h3><p data-i18n="w4_p">Запишитесь на удобное время и прокатитесь перед покупкой.</p></div>
+        </div>
+        <div class="tile rv d2">
+          <span class="big-num">04</span>
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.5-2.5 2.5-2.5z"/></svg></div>
+          <div><h3 data-i18n="w5_t">Техцентр и запчасти</h3><p data-i18n="w5_p">ТО, ремонт и оригинальные запчасти на месте.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDIT -->
+    <section class="block" id="credit" style="padding-top:0">
+      <div class="credit">
+        <div>
+          <span class="eyebrow rv" data-i18n="credit_eyebrow">Кредит</span>
+          <h2 class="h2 rv d1" data-i18n-html="credit_title">Рассчитайте <em>платёж</em> за минуту</h2>
+          <p class="lead rv d2" style="margin-top:22px" data-i18n="credit_lead">Выберите модель, первый взнос и срок. Точные условия подберёт менеджер вместе с банком-партнёром.</p>
+          <div class="steps rv d3">
+            <div class="step"><span class="n">01</span><div><b data-i18n="s1_t">Заявка</b><p data-i18n="s1_p">Оставьте заявку онлайн или позвоните.</p></div></div>
+            <div class="step"><span class="n">02</span><div><b data-i18n="s2_t">Одобрение</b><p data-i18n="s2_p">Подаём документы в банк, вы ждёте решения.</p></div></div>
+            <div class="step"><span class="n">03</span><div><b data-i18n="s3_t">Ключи</b><p data-i18n="s3_p">Подписываем договор и передаём автомобиль.</p></div></div>
+          </div>
+        </div>
+        <div class="calc rv d1">
+          <div class="field">
+            <label data-i18n="c_model">Модель</label>
+            <select id="c-model"></select>
+          </div>
+          <div class="field">
+            <label><span data-i18n="c_price">Стоимость, сум</span><b id="c-price-l">—</b></label>
+            <input type="text" id="c-price" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label><span data-i18n="c_down">Первый взнос</span><b id="c-down-l">30%</b></label>
+            <input type="range" id="c-down" min="25" max="90" step="5" value="30" />
+          </div>
+          <div class="field">
+            <label data-i18n="c_term">Срок, месяцев</label>
+            <div class="terms" id="c-terms">
+              <button data-t="12">12</button><button data-t="24">24</button><button data-t="36" class="on">36</button><button data-t="48">48</button><button data-t="60">60</button>
+            </div>
+          </div>
+          <div class="field">
+            <label><span data-i18n="c_rate">Ставка, % годовых</span><b id="c-rate-l">24%</b></label>
+            <input type="range" id="c-rate" min="0" max="36" step="1" value="24" />
+          </div>
+          <div class="result">
+            <div class="main"><small data-i18n="c_month">Ежемесячный платёж</small><b id="c-pay">—<em>сум</em></b></div>
+            <div><small data-i18n="c_downsum">Первый взнос</small><b id="c-downsum">—</b></div>
+            <div><small data-i18n="c_loan">Сумма кредита</small><b id="c-loan">—</b></div>
+          </div>
+          <a href="#lead" class="btn gold" id="c-apply"><span data-i18n="c_apply">Отправить заявку на кредит</span><span class="arr">→</span></a>
+          <p class="fine" data-i18n="c_fine">Расчёт предварительный и не является офертой. Ставку и условия определяет банк.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRADE-IN -->
+    <section class="block" id="tradein" style="padding-top:0">
+      <div class="tradein rv">
+        <div>
+          <span class="eyebrow" data-i18n="ti_eyebrow">Trade-in</span>
+          <h2 class="h2" data-i18n-html="ti_title">Старый автомобиль — <em>первый взнос</em> за новый</h2>
+          <p class="lead" data-i18n="ti_lead">Привезите свою машину на оценку. Если цена устроит — оформим обмен в один визит, а стоимость зачтём в покупку нового Chevrolet.</p>
+          <ul>
+            <li data-i18n="ti_1">Бесплатная оценка при вас</li>
+            <li data-i18n="ti_2">Принимаем автомобили любых марок</li>
+            <li data-i18n="ti_3">Все документы оформляем сами</li>
+          </ul>
+          <div style="margin-top:34px"><a href="#lead" class="btn gold" data-goal="tradein"><span data-i18n="ti_cta">Записаться на оценку</span><span class="arr">→</span></a></div>
+        </div>
+        <div class="swap">
+          <svg viewBox="0 0 400 400" fill="none">
+            <circle cx="200" cy="200" r="190" stroke="rgba(255,255,255,.08)"/>
+            <circle cx="200" cy="200" r="140" stroke="rgba(214,168,78,.35)" stroke-dasharray="2 8"><animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="40s" repeatCount="indefinite"/></circle>
+            <g><animateTransform attributeName="transform" type="rotate" from="0 200 200" to="-360 200 200" dur="22s" repeatCount="indefinite"/>
+              <path d="M200 60 A140 140 0 0 1 340 200" stroke="#d6a84e" stroke-width="2"/>
+              <path d="M332 186 L340 202 L352 188" stroke="#d6a84e" stroke-width="2"/>
+              <path d="M200 340 A140 140 0 0 1 60 200" stroke="rgba(244,244,241,.6)" stroke-width="2"/>
+              <path d="M68 214 L60 198 L48 212" stroke="rgba(244,244,241,.6)" stroke-width="2"/>
+            </g>
+            <text x="200" y="190" text-anchor="middle" fill="#f4f4f1" font-family="Unbounded" font-size="34">TRADE</text>
+            <text x="200" y="232" text-anchor="middle" fill="#d6a84e" font-family="Unbounded" font-size="34">— IN</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE -->
+    <section class="block" id="service" style="padding-top:0">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow rv" data-i18n="svc_eyebrow">Сервис</span>
+          <h2 class="h2 rv d1" data-i18n-html="svc_title">Заботимся о машине <em>после</em> покупки</h2>
+        </div>
+      </div>
+      <div class="svc-list">
+        <a href="#lead" class="svc rv" data-goal="service"><span class="n">01</span><h3 data-i18n="sv1_t">Плановое ТО</h3><p data-i18n="sv1_p">Обслуживание по регламенту завода с сохранением гарантии.</p><span class="ar">↗</span></a>
+        <a href="#lead" class="svc rv" data-goal="service"><span class="n">02</span><h3 data-i18n="sv2_t">Диагностика и ремонт</h3><p data-i18n="sv2_p">Компьютерная диагностика, ходовая, двигатель, электрика.</p><span class="ar">↗</span></a>
+        <a href="#lead" class="svc rv" data-goal="service"><span class="n">03</span><h3 data-i18n="sv3_t">Оригинальные запчасти</h3><p data-i18n="sv3_p">Запчасти и расходники для всех моделей UzAuto Motors.</p><span class="ar">↗</span></a>
+        <a href="#lead" class="svc rv" data-goal="service"><span class="n">04</span><h3 data-i18n="sv4_t">Предпродажная подготовка</h3><p data-i18n="sv4_p">Проверяем каждый новый автомобиль перед выдачей клиенту.</p><span class="ar">↗</span></a>
+      </div>
+    </section>
+
+    <!-- LEAD -->
+    <section class="block" id="lead" style="padding-top:0">
+      <div class="lead-wrap">
+        <div>
+          <span class="eyebrow rv" data-i18n="lead_eyebrow">Заявка</span>
+          <h2 class="h2 rv d1" data-i18n-html="lead_title">Давайте <em>подберём</em> ваш автомобиль</h2>
+          <p class="lead rv d2" style="margin-top:22px" data-i18n="lead_lead">Оставьте номер — менеджер перезвонит в рабочее время, ответит на вопросы и запишет на тест-драйв.</p>
+          <div class="contacts-mini rv d3">
+            <a href="tel:+998781477477"><small data-i18n="phone">Телефон</small><b>+998 78 147-74-77</b></a>
+            <a href="https://t.me/sergeliatx" target="_blank" rel="noopener"><small>Telegram</small><b>@sergeliatx</b></a>
+          </div>
+        </div>
+        <form class="lead-form rv d1" id="lead-form" novalidate>
+          <div class="full goal" id="goal">
+            <input type="radio" name="goal" id="g1" value="testdrive" checked><label for="g1" data-i18n="g_td">Тест-драйв</label>
+            <input type="radio" name="goal" id="g2" value="buy"><label for="g2" data-i18n="g_buy">Покупка</label>
+            <input type="radio" name="goal" id="g3" value="credit"><label for="g3" data-i18n="g_credit">Кредит</label>
+            <input type="radio" name="goal" id="g4" value="tradein"><label for="g4">Trade-in</label>
+            <input type="radio" name="goal" id="g5" value="service"><label for="g5" data-i18n="g_service">Сервис</label>
+          </div>
+          <input type="text" name="name" id="f-name" data-i18n-ph="ph_name" placeholder="Ваше имя" autocomplete="name" required />
+          <input type="tel" name="phone" id="f-phone" placeholder="+998 __ ___-__-__" autocomplete="tel" required />
+          <select name="model" id="f-model" class="full"></select>
+          <textarea name="comment" id="f-comment" class="full" data-i18n-ph="ph_comment" placeholder="Комментарий: удобное время, комплектация, цвет…"></textarea>
+          <button type="submit" class="btn gold full"><span data-i18n="send">Отправить заявку</span><span class="arr">→</span></button>
+          <p class="consent full" data-i18n="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных для связи с вами.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="block" id="visit" style="padding-top:0">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow rv" data-i18n="visit_eyebrow">Салон</span>
+          <h2 class="h2 rv d1" data-i18n-html="visit_title">Ждём вас <em>в Сергели</em></h2>
+        </div>
+      </div>
+      <div class="visit">
+        <div class="visit-card rv">
+          <div><span class="open-now" id="open-now">—</span></div>
+          <div class="row"><small data-i18n="address">Адрес</small><p data-i18n-html="addr_full">г. Ташкент, Сергелийский район,<br>ул. Обихаёт, 39 <span>· напротив филиала «Асака банка»</span></p></div>
+          <div class="row"><small data-i18n="hours">Часы работы</small>
+            <div class="hours"><span data-i18n="h_week">Пн — Сб</span><span>09:00 — 18:00</span><span data-i18n="h_lunch">Обед</span><span>13:00 — 14:00</span><span data-i18n="h_sun">Воскресенье</span><span data-i18n="h_off">выходной</span></div>
+          </div>
+          <div class="row"><small data-i18n="phone">Телефон</small><p><a href="tel:+998781477477">+998 78 147-74-77</a></p></div>
+          <div class="socials">
+            <a href="https://t.me/sergeliatx" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://instagram.com/sergeliavtotexxizmat" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://yandex.uz/maps/?text=Sergeli-avtotexxizmat%20Obihayot%2039%20Tashkent" target="_blank" rel="noopener" data-i18n="route">Маршрут</a>
+          </div>
+        </div>
+        <div class="map rv d1">
+          <iframe loading="lazy" title="Карта" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Sergeli-avtotexxizmat%2C%20Obihayot%2039%2C%20Tashkent&z=15&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="f-big">SERGELI <span>AVTO TEX</span></div>
+  <div class="f-row">
+    <span>© <span id="year"></span> SERGELI AVTO TEX · <span data-i18n="logo_sub">Официальный дилер UzAuto Motors</span></span>
+    <span data-i18n="f_note">Chevrolet и названия моделей — товарные знаки их правообладателей.</span>
+    <a href="#top" data-i18n="to_top">Наверх ↑</a>
+  </div>
+  <div class="f-credits" id="f-credits"></div>
+</footer>
+
+<!-- MODEL DRAWER -->
+<div class="modal" id="modal">
+  <div class="veil" data-close></div>
+  <aside class="drawer">
+    <button class="x" data-close aria-label="Закрыть">✕</button>
+    <span class="eyebrow" id="d-type">—</span>
+    <h2 id="d-name">—</h2>
+    <p class="lead" id="d-desc" style="margin-top:12px"></p>
+    <div class="d-art" id="d-art"></div>
+    <div class="trims"><h4 data-i18n="trims">Комплектации и цены</h4><div id="d-trims"></div></div>
+    <div class="d-feats"><h4 data-i18n="feats">Коротко</h4><ul id="d-feats"></ul></div>
+    <div class="d-actions">
+      <button class="btn gold" id="d-td"><span data-i18n="cta_testdrive">Тест-драйв</span></button>
+      <button class="btn" id="d-credit"><span data-i18n="d_credit">Рассчитать кредит</span></button>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast"></div>
+<a class="fab" href="tel:+998781477477" aria-label="Позвонить"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></a>
+
+<!-- ===================== DATA, I18N, UI ===================== -->
+<script>
+/* ---------- НАСТРОЙКИ ДИЛЕРА (поменять здесь) ---------- */
+const DEALER = {
+  phone: '+998781477477',
+  telegram: 'sergeliatx',
+  // Сюда позже подключим Telegram-бота: POST JSON {goal,name,phone,model,comment,lang}
+  LEAD_ENDPOINT: ''
+};
+
+/* ---------- МОДЕЛИ И ЦЕНЫ (прайс UzAuto Motors, декабрь 2026) ----------
+   glb: '' — путь к настоящей 3D-модели (.glb), например 'models/cobalt.glb'. Пусто = модель собирается кодом.
+   sf:  реальная 3D-модель с Sketchfab (лицензия CC BY 4.0 — автор обязательно указывается,
+        это делается автоматически в карточке модели и в подвале сайта). Убрать sf — останется модель из кода. */
+const MODELS = [
+  { id:'cobalt', sf:{ uid:'d41d10543caf4893815c16b7c99eb709', title:'Chevrolet_ Cobalt', author:'UZBEK 3D', authorUrl:'https://sketchfab.com/Uzbek3D', url:'https://sketchfab.com/3d-models/chevrolet--cobalt-d41d10543caf4893815c16b7c99eb709' }, name:'Cobalt', cat:'sedan', body:'sedan', tag:'hit',
+    spec:{ru:'1.5 л · МКПП / АКПП', uz:'1.5 l · MKPP / AKPP'},
+    desc:{ru:'Самый популярный седан Узбекистана: вместительный, экономичный и простой в обслуживании.', uz:'Oʻzbekistonning eng mashhur sedani: keng, tejamkor va xizmat koʻrsatishda oddiy.'},
+    trims:[['Style MCM',156100000],['Midnight MCM',165200000]],
+    feats:[['1.5 л','двигатель'],['5 мест','салон'],['545 л','багажник'],['МКПП/АКПП','коробка']] },
+  { id:'onix', name:'Onix', cat:'sedan', body:'sedan', tag:'',
+    spec:{ru:'1.2 турбо · АКПП', uz:'1.2 turbo · AKPP'},
+    desc:{ru:'Современный турбо-седан с цифровой приборкой, мультимедиа и активной безопасностью.', uz:'Raqamli panel, multimedia va faol xavfsizlikka ega zamonaviy turbo-sedan.'},
+    trims:[['3LT MT',184750000],['Redline',230624800]],
+    feats:[['1.2 турбо','двигатель'],['6 АКПП','коробка'],['Wi-Fi','мультимедиа'],['6 подушек','безопасность']] },
+  { id:'tracker', sf:{ uid:'11af5e8331e742238e4c5fb121960df6', title:'Chevrolet Tracker 2', author:'UZBEK 3D', authorUrl:'https://sketchfab.com/Uzbek3D', url:'https://sketchfab.com/3d-models/chevrolet-tracker-2-11af5e8331e742238e4c5fb121960df6' }, name:'Tracker', cat:'suv', body:'suv', tag:'hit',
+    spec:{ru:'1.2 турбо · АКПП', uz:'1.2 turbo · AKPP'},
+    desc:{ru:'Городской кроссовер с высокой посадкой и турбомотором. Идеален для города и трассы.', uz:'Baland oʻtirgʻichli va turbo dvigatelli shahar krossoveri.'},
+    trims:[['LS Plus (2026)',220951360],['Redline',282474080]],
+    feats:[['1.2 турбо','двигатель'],['6 АКПП','коробка'],['Кроссовер','кузов'],['Камера','парковка']] },
+  { id:'captiva', name:'Captiva', cat:'suv', body:'suv', tag:'',
+    spec:{ru:'1.5 турбо · вариатор · до 7 мест', uz:'1.5 turbo · variator · 7 oʻringacha'},
+    desc:{ru:'Просторный семейный кроссовер: до семи мест, большой экран и богатое оснащение.', uz:'Keng oilaviy krossover: yetti oʻringacha, katta ekran va boy jihozlar.'},
+    trims:[['LT2',319900000],['Premier',349900000]],
+    feats:[['1.5 турбо','двигатель'],['CVT','коробка'],['до 7','мест'],['Premier','топ-версия']] },
+  { id:'equinox', sf:{ uid:'f9b935582076423790864ee5a66d0178', title:'Chevrolet Equinox', author:'Nieve5677', authorUrl:'https://sketchfab.com/niev', url:'https://sketchfab.com/3d-models/chevrolet-equinox-f9b935582076423790864ee5a66d0178' }, name:'Equinox PHEV', cat:'suv', body:'suv', tag:'new',
+    spec:{ru:'Плагин-гибрид · до 120 км на электричестве', uz:'Plagin-gibrid · elektrda 120 km gacha'},
+    desc:{ru:'Подключаемый гибрид: город на электричестве, трасса — без страха разряда.', uz:'Ulanadigan gibrid: shaharda elektrda, trassada — zaryad tashvishisiz.'},
+    trims:[['PHEV 80 km',463500000],['PHEV 120 km',478500000]],
+    feats:[['PHEV','гибрид'],['80–120 км','на электротяге'],['Зарядка','от розетки'],['Кроссовер','кузов']] },
+  { id:'traverse', sf:{ uid:'da39e686a2994a6ab6b914c87e12271a', title:'2025 Chevrolet Traverse LT', author:'twr422', authorUrl:'https://sketchfab.com/twr422', url:'https://sketchfab.com/3d-models/2025-chevrolet-traverse-lt-da39e686a2994a6ab6b914c87e12271a' }, name:'Traverse Z71', cat:'big', body:'bigsuv', tag:'',
+    spec:{ru:'Полный привод · 8 мест', uz:'Toʻliq privod · 8 oʻrin'},
+    desc:{ru:'Большой трёхрядный SUV для всей семьи с внедорожным пакетом Z71.', uz:'Z71 yoʻltanlamas paketli, butun oila uchun katta uch qatorli SUV.'},
+    trims:[['Z71 AWD',795000000]],
+    feats:[['AWD','привод'],['8 мест','салон'],['Z71','пакет'],['3 ряда','сидений']] },
+  { id:'tahoe', sf:{ uid:'39b86984238941b0b6a46da6a8c31907', title:'Chevrolet Tahoe Suv', author:'maznalamri80', authorUrl:'https://sketchfab.com/maznalamri80', url:'https://sketchfab.com/3d-models/chevrolet-tahoe-suv-39b86984238941b0b6a46da6a8c31907' }, name:'Tahoe', cat:'big', body:'bigsuv', tag:'premium',
+    spec:{ru:'6.2 V8 · High Country', uz:'6.2 V8 · High Country'},
+    desc:{ru:'Флагманский рамный внедорожник. Статус, мощь V8 и максимальный комфорт.', uz:'Flagman ramali yoʻltanlamas. Maqom, V8 kuchi va maksimal qulaylik.'},
+    trims:[['High Country',1464500000]],
+    feats:[['6.2 V8','двигатель'],['4WD','привод'],['Пневмо','подвеска'],['7–8','мест']] },
+  { id:'suburban', name:'Suburban', cat:'big', body:'bigsuv', tag:'premium',
+    spec:{ru:'6.2 V8 · High Country', uz:'6.2 V8 · High Country'},
+    desc:{ru:'Самый большой Chevrolet в линейке: огромный салон и багажник для дальних поездок.', uz:'Qatordagi eng katta Chevrolet: uzoq safarlar uchun ulkan salon va yukxona.'},
+    trims:[['High Country 2026',1485100000]],
+    feats:[['6.2 V8','двигатель'],['4WD','привод'],['3 ряда','сидений'],['XL','багажник']] },
+  { id:'damas', sf:{ uid:'d08929608f2343a8b93650cca33110fd', title:'Daewoo_ Damas_2012', author:'UZBEK 3D', authorUrl:'https://sketchfab.com/Uzbek3D', url:'https://sketchfab.com/3d-models/daewoo--damas-2012-d08929608f2343a8b93650cca33110fd' }, name:'Damas', cat:'work', body:'van', tag:'',
+    spec:{ru:'Микроавтобус и фургон · Damas Move', uz:'Mikroavtobus va furgon · Damas Move'},
+    desc:{ru:'Надёжный помощник для бизнеса: пассажирские и грузовые версии, включая новый Damas Move.', uz:'Biznes uchun ishonchli yordamchi: yoʻlovchi va yuk versiyalari, yangi Damas Move ham.'},
+    trims:[['Damas (базовые версии)',92909000],['Damas Move',134440000],['Damas Move PAS 1.5',154128000]],
+    feats:[['Бизнес','назначение'],['до 7','мест'],['Фургон','версия'],['Экономичный','расход']] },
+  { id:'labo', name:'Labo', cat:'work', body:'truck', tag:'',
+    spec:{ru:'Бортовой грузовичок', uz:'Bortli kichik yuk mashinasi'},
+    desc:{ru:'Компактный грузовик для доставки и малого бизнеса.', uz:'Yetkazib berish va kichik biznes uchun ixcham yuk mashinasi.'},
+    trims:[['LB3 Plus',93771000],['LB2 Plus',96370000]],
+    feats:[['Борт','кузов'],['2','места'],['Город','доставка'],['Экономичный','расход']] }
+];
+
+const PAINTS = [
+  { name:'Summit White', c:'#eef0f1' },
+  { name:'Mosaic Black', c:'#0c0d10' },
+  { name:'Satin Steel', c:'#7d8288' },
+  { name:'Cherry Red', c:'#9e1420' },
+  { name:'Abyss Blue', c:'#16305c' },
+  { name:'Golden Sand', c:'#b08a4a' }
+];
+
+/* ---------- ПЕРЕВОДЫ ---------- */
+const I18N = {
+  ru: {},
+  uz: {
+    loader_sub:'UzAuto Motors rasmiy dileri', logo_sub:'UzAuto Motors rasmiy dileri',
+    nav_models:'Modellar', nav_credit:'Kredit', nav_tradein:'Trade-in', nav_service:'Servis', nav_contacts:'Aloqa',
+    call:'Qoʻngʻiroq', cta_testdrive:'Test-drayv', addr_short:'Toshkent, Sergeli, Obihayot koʻchasi, 39',
+    hero_1:'Yangi Chevrolet', hero_2:'Sergelida.',
+    hero_lead:'Toshkentning Sergeli tumanidagi UzAuto Motors rasmiy dileri. Chevrolet modellarining toʻliq qatori, kredit, Trade-in va oʻz servisimiz — bir joyda.',
+    scroll:'Pastga', cta_models:'Modellar va narxlar',
+    ch1_t:'Koʻzni oʻziga tortadigan shakl', ch1_p:'Har bir avtomobil texmarkazimizda sotuvdan oldingi tayyorgarlikdan oʻtadi — siz yoʻlga tayyor, mukammal holatdagi mashinani olasiz.',
+    chip_models:'Chevrolet modeli', chip_new:'— faqat yangi',
+    ch2_t:'Istalgan model. Istalgan rang.', ch2_p:'Barcha 10 ta model 3D formatda: mashina va rangni tanlang — kuzovda qanday tovlanishini koʻring. Ranglar mavjudligini menejer aniqlaydi.', drag:'Aylantirish uchun torting',
+    ch3_t:'Test-drayvga tayyor', ch3_p:'Onlayn yoziling — kelishingizga avtomobilni tayyorlab qoʻyamiz. Navbat va kutishlarsiz.', cta_book:'Yozilish',
+    models_eyebrow:'Model qatori', models_title:'Oʻz <em>Chevrolet</em>ingizni tanlang',
+    f_all:'Barchasi', f_sedan:'Sedanlar', f_suv:'Krossoverlar', f_big:'Katta SUV', f_work:'Tijorat',
+    price_note:'Narxlar — UzAuto Motors 2026-yil dekabr narxnomasi, QQS bilan soʻmda. Aniq narx, mavjudlik va chegirmalarni menejerdan soʻrang.',
+    from:'dan', sum:'soʻm', mln:'mln', bln:'mlrd',
+    why_eyebrow:'Nega biz', why_title:'Ortiqcha qadamlarsiz <em>xarid</em>', why_lead:'Biz zavodning rasmiy dilerimiz. Shartnoma, kafolat va servis — toʻgʻridan-toʻgʻri UzAuto Motors standartlari boʻyicha.',
+    w1_t:'UzAuto Motors rasmiy dileri', w1_p:'Zavod kafolati, rasmiy shartnoma va ishlab chiqaruvchi narxnomasi boʻyicha shaffof narxlar. Qayta sotuvchilarga ortiqcha toʻlovsiz.',
+    w2_t:'Kredit va muddatli toʻlov', w2_p:'Hamkor bank bilan yordam beramiz va hujjatlarni yigʻamiz.',
+    w3_t:'Trade-in', w3_p:'Eski avtomobilingizni yangisi hisobiga topshiring.',
+    w4_t:'Test-drayv', w4_p:'Qulay vaqtga yoziling va xariddan oldin sinab koʻring.',
+    w5_t:'Texmarkaz va ehtiyot qismlar', w5_p:'TXK, taʼmirlash va original ehtiyot qismlar joyida.',
+    credit_eyebrow:'Kredit', credit_title:'Toʻlovni bir daqiqada <em>hisoblang</em>', credit_lead:'Model, boshlangʻich toʻlov va muddatni tanlang. Aniq shartlarni menejer hamkor bank bilan birga tanlaydi.',
+    s1_t:'Ariza', s1_p:'Onlayn ariza qoldiring yoki qoʻngʻiroq qiling.', s2_t:'Tasdiqlash', s2_p:'Hujjatlarni bankka topshiramiz, siz qarorni kutasiz.', s3_t:'Kalitlar', s3_p:'Shartnomani imzolaymiz va avtomobilni topshiramiz.',
+    c_model:'Model', c_price:'Narxi, soʻm', c_down:'Boshlangʻich toʻlov', c_term:'Muddat, oy', c_rate:'Stavka, yillik %',
+    c_month:'Oylik toʻlov', c_downsum:'Boshlangʻich toʻlov', c_loan:'Kredit summasi', c_apply:'Kreditga ariza yuborish',
+    c_fine:'Hisob-kitob taxminiy va oferta emas. Stavka va shartlarni bank belgilaydi.',
+    ti_eyebrow:'Trade-in', ti_title:'Eski avtomobil — yangisi uchun <em>boshlangʻich toʻlov</em>',
+    ti_lead:'Mashinangizni baholashga olib keling. Narx maʼqul boʻlsa — bir tashrifda almashtiramiz va qiymatini yangi Chevrolet xaridiga hisoblaymiz.',
+    ti_1:'Sizning koʻz oldingizda bepul baholash', ti_2:'Har qanday markadagi avtomobillarni qabul qilamiz', ti_3:'Barcha hujjatlarni oʻzimiz rasmiylashtiramiz', ti_cta:'Baholashga yozilish',
+    svc_eyebrow:'Servis', svc_title:'Xariddan <em>keyin</em> ham gʻamxoʻrlik',
+    sv1_t:'Rejali TXK', sv1_p:'Kafolatni saqlagan holda zavod reglamenti boʻyicha xizmat.', sv2_t:'Diagnostika va taʼmirlash', sv2_p:'Kompyuter diagnostikasi, yurish qismi, dvigatel, elektrika.',
+    sv3_t:'Original ehtiyot qismlar', sv3_p:'Barcha UzAuto Motors modellari uchun ehtiyot qismlar.', sv4_t:'Sotuvdan oldingi tayyorgarlik', sv4_p:'Har bir yangi avtomobilni mijozga berishdan oldin tekshiramiz.',
+    lead_eyebrow:'Ariza', lead_title:'Avtomobilingizni <em>birga tanlaymiz</em>', lead_lead:'Raqamingizni qoldiring — menejer ish vaqtida qoʻngʻiroq qiladi, savollarga javob beradi va test-drayvga yozadi.',
+    phone:'Telefon', g_td:'Test-drayv', g_buy:'Xarid', g_credit:'Kredit', g_service:'Servis',
+    ph_name:'Ismingiz', ph_comment:'Izoh: qulay vaqt, komplektatsiya, rang…', send:'Ariza yuborish',
+    consent:'Tugmani bosish orqali siz bilan bogʻlanish uchun shaxsiy maʼlumotlarni qayta ishlashga rozilik bildirasiz.',
+    visit_eyebrow:'Salon', visit_title:'Sizni <em>Sergelida</em> kutamiz', address:'Manzil',
+    addr_full:'Toshkent sh., Sergeli tumani,<br>Obihayot koʻchasi, 39 <span>· «Asaka bank» filiali roʻparasida</span>',
+    hours:'Ish vaqti', h_week:'Du — Sh', h_lunch:'Tushlik', h_sun:'Yakshanba', h_off:'dam olish kuni', route:'Yoʻnalish',
+    open:'Hozir ochiq', closed:'Hozir yopiq', lunch_now:'Tushlik tanaffusi',
+    f_note:'Chevrolet va model nomlari — ularning huquq egalarining tovar belgilari.', to_top:'Yuqoriga ↑',
+    trims:'Komplektatsiyalar va narxlar', feats:'Qisqacha', d_credit:'Kreditni hisoblash',
+    t_sedan:'Sedan', t_suv:'Krossover', t_big:'Katta SUV', t_work:'Tijorat',
+    tag_hit:'Xit', tag_new:'Yangi', tag_premium:'Premium', pick_model:'Model tanlanmagan',
+    sent_ok:'Rahmat! Ariza yuborildi — tez orada qoʻngʻiroq qilamiz.', sent_tg:'Ariza matni nusxalandi — Telegram ochilmoqda, yuboring.', bad_phone:'Telefon raqamini toʻliq kiriting',
+    sum_word:'soʻm'
+  }
+};
+const RU_EXTRA = { from:'от', sum:'сум', mln:'млн', bln:'млрд', open:'Сейчас открыто', closed:'Сейчас закрыто', lunch_now:'Обеденный перерыв',
+  t_sedan:'Седан', t_suv:'Кроссовер', t_big:'Большой SUV', t_work:'Коммерческий', tag_hit:'Хит', tag_new:'Новинка', tag_premium:'Премиум', pick_model:'Модель не выбрана',
+  drag:'Потяните, чтобы повернуть', sent_ok:'Спасибо! Заявка отправлена — скоро перезвоним.', sent_tg:'Текст заявки скопирован — открываем Telegram, отправьте его.', bad_phone:'Введите номер телефона полностью', sum_word:'сум' };
+
+let LANG = localStorage.getItem('sat_lang') || 'ru';
+
+// снимаем русские тексты из разметки как базовый словарь
+document.querySelectorAll('[data-i18n]').forEach(el => { I18N.ru[el.dataset.i18n] = el.textContent; });
+document.querySelectorAll('[data-i18n-html]').forEach(el => { I18N.ru[el.dataset.i18nHtml] = el.innerHTML; });
+document.querySelectorAll('[data-i18n-ph]').forEach(el => { I18N.ru[el.dataset.i18nPh] = el.placeholder; });
+Object.assign(I18N.ru, RU_EXTRA);
+const t = k => (I18N[LANG][k] ?? I18N.ru[k] ?? k);
+
+function applyLang() {
+  document.documentElement.lang = LANG === 'uz' ? 'uz' : 'ru';
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n-html]').forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
+  renderGrid(); fillSelects(); calc(); openStatus();
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { LANG = b.dataset.lang; localStorage.setItem('sat_lang', LANG); applyLang(); });
+
+/* ---------- ФОРМАТ ЦЕН ---------- */
+const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ');
+function short(n) {
+  if (n >= 1e9) return (n/1e9).toLocaleString('ru-RU', {maximumFractionDigits:2}) + ' ' + t('bln');
+  return (n/1e6).toLocaleString('ru-RU', {maximumFractionDigits:1}) + ' ' + t('mln');
+}
+const minPrice = m => Math.min(...m.trims.map(x => x[1]));
+
+/* ---------- SVG-СИЛУЭТЫ (заменим на фото, когда клиент пришлёт) ---------- */
+function carSVG(body, color = '#d6a84e', id = 'g') {
+  const P = {
+    sedan: 'M18 92 L30 78 Q46 70 78 66 L118 42 Q132 34 160 33 L222 34 Q244 36 262 52 L282 66 Q330 70 352 80 L360 92 Z',
+    suv: 'M16 94 L20 66 Q24 58 40 56 L96 52 L124 28 Q132 22 150 22 L266 22 Q284 23 296 36 L318 56 Q346 58 356 68 L362 94 Z',
+    bigsuv: 'M14 96 L16 60 Q18 50 34 48 L92 46 L112 20 Q118 14 132 14 L300 14 Q318 15 324 28 L336 48 Q356 50 362 60 L366 96 Z',
+    van: 'M24 94 L26 40 Q28 18 64 16 L250 16 Q272 18 290 36 L338 62 Q352 68 354 80 L356 94 Z',
+    truck: 'M20 94 L22 62 L196 62 L196 30 Q198 18 214 18 L268 18 Q284 20 296 36 L330 62 Q350 66 354 78 L356 94 Z'
+  }[body];
+  const wheels = { sedan:[88,290], suv:[90,292], bigsuv:[86,296], van:[86,286], truck:[88,288] }[body];
+  return `<svg viewBox="0 0 380 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".95"/><stop offset=".55" stop-color="${color}" stop-opacity=".55"/><stop offset="1" stop-color="${color}" stop-opacity=".2"/></linearGradient>
+      <radialGradient id="${id}s" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".8"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="190" cy="106" rx="176" ry="10" fill="url(#${id}s)"/>
+    <path d="${P}" fill="url(#${id}b)" stroke="${color}" stroke-opacity=".9" stroke-width="1.2"/>
+    <path d="${P}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".6" transform="translate(0 -1)"/>
+    ${wheels.map(x => `<circle cx="${x}" cy="94" r="21" fill="#0b0c0f" stroke="${color}" stroke-opacity=".6"/><circle cx="${x}" cy="94" r="11" fill="none" stroke="#fff" stroke-opacity=".35"/><circle cx="${x}" cy="94" r="3" fill="${color}"/>`).join('')}
+  </svg>`;
+}
+
+/* ---------- КАРТОЧКИ МОДЕЛЕЙ ---------- */
+let FILTER = 'all';
+const grid = document.getElementById('grid');
+function renderGrid() {
+  grid.innerHTML = MODELS.filter(m => FILTER === 'all' || m.cat === FILTER).map((m, i) => `
+    <article class="card rv in" data-id="${m.id}">
+      <div class="ctop">
+        <div><span class="type">${t('t_' + m.cat)}</span><h3>${m.name}</h3><div class="spec">${m.spec[LANG] || m.spec.ru}</div></div>
+        ${m.tag ? `<span class="tag">${t('tag_' + m.tag)}</span>` : ''}
+      </div>
+      <div class="car-art">${carSVG(m.body, m.cat === 'big' ? '#e9e6df' : '#d6a84e', 'c' + i)}</div>
+      <div class="cbot">
+        <div class="price"><small>${t('from')}</small><b>${short(minPrice(m))}<em>${t('sum')}</em></b></div>
+        <span class="cbot-r"><span class="d3">3D</span><span class="go">→</span></span>
+      </div>
+    </article>`).join('');
+  grid.querySelectorAll('.card').forEach(c => {
+    c.onclick = () => openModel(c.dataset.id);
+    c.onmousemove = e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); };
+  });
+  bindCursor();
+}
+document.querySelectorAll('#filters button').forEach(b => b.onclick = () => {
+  FILTER = b.dataset.f;
+  document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b));
+  renderGrid();
+});
+
+/* ---------- ДРОВЕР МОДЕЛИ ---------- */
+const modal = document.getElementById('modal');
+let CUR = null;
+function openModel(id) {
+  const m = MODELS.find(x => x.id === id); CUR = m;
+  document.getElementById('d-type').textContent = t('t_' + m.cat);
+  document.getElementById('d-name').textContent = 'Chevrolet ' + m.name;
+  document.getElementById('d-desc').textContent = m.desc[LANG] || m.desc.ru;
+  const art = document.getElementById('d-art');
+  const has3D = !!window.SAT3D;
+  if (!art.querySelector('.d-gl')) art.innerHTML = `<div class="d-mode"></div><div class="d-hint"><b>3D</b><span>${t('drag')}</span></div><canvas class="d-gl"></canvas><div class="d-svg"></div><div class="d-colors"></div><div class="d-realbox"></div>`;
+  art.querySelector('.d-hint span').textContent = t('drag');
+  art.querySelector('.d-gl').style.display = has3D ? '' : 'none';
+  art.querySelector('.d-hint').style.display = has3D ? '' : 'none';
+  art.querySelector('.d-svg').innerHTML = has3D ? '' : carSVG(m.body, PAINTS[0].c, 'dd');
+  const cols = art.querySelector('.d-colors');
+  cols.innerHTML = PAINTS.map((p, i) => `<button class="sw ${i ? '' : 'on'}" style="--c:${p.c}" title="${p.name}" data-c="${p.c}"></button>`).join('');
+  cols.querySelectorAll('.sw').forEach(s => s.onclick = () => {
+    cols.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === s));
+    if (has3D) window.SAT3D.paint(s.dataset.c);
+    else art.querySelector('.d-svg').innerHTML = carSVG(m.body, s.dataset.c, 'dd' + Math.random().toString(36).slice(2, 6));
+  });
+  setRealMode(art, m, !!m.sf); // есть реальная модель — показываем её первой
+  document.getElementById('d-trims').innerHTML = m.trims.map(([n, p]) => `<div class="trim"><span>${n}</span><b>${fmt(p)} ${t('sum')}</b></div>`).join('');
+  document.getElementById('d-feats').innerHTML = m.feats.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('');
+  modal.classList.add('open'); document.body.classList.add('locked');
+}
+/* ---------- Реальная 3D-модель (Sketchfab) ⇄ модель из кода с выбором цвета ---------- */
+function sfEmbed(uid) { return `https://sketchfab.com/models/${uid}/embed?autostart=1&preload=1&transparent=1&ui_theme=dark&ui_infos=0&ui_hint=0&dnt=1`; }
+function setRealMode(art, m, real) {
+  const mode = art.querySelector('.d-mode'), box = art.querySelector('.d-realbox'), uz = LANG === 'uz';
+  if (!m.sf) real = false;
+  mode.innerHTML = !m.sf ? '' : `<button data-r="1" class="${real ? 'on' : ''}">${uz ? 'Haqiqiy 3D' : 'Реальная 3D'}</button><button data-r="0" class="${real ? '' : 'on'}">${uz ? 'Rang tanlash' : 'Выбор цвета'}</button>`;
+  mode.querySelectorAll('button').forEach(b => b.onclick = () => setRealMode(art, m, b.dataset.r === '1'));
+  const s = m.sf;
+  box.innerHTML = !real ? '' : `<iframe class="d-real" title="${s.title}" src="${sfEmbed(s.uid)}" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+    <div class="d-credit">${uz ? '3D-model' : '3D-модель'}: <a href="${s.url}" target="_blank" rel="noopener">«${s.title}»</a> — <a href="${s.authorUrl}" target="_blank" rel="noopener">${s.author}</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. ${uz ? 'Rangi va komplektatsiyasi farq qilishi mumkin.' : 'Цвет и комплектация могут отличаться.'}</div>`;
+  const has3D = !!window.SAT3D;
+  ['.d-hint', '.d-gl', '.d-colors'].forEach(q => art.querySelector(q).style.display = real || (!has3D && q !== '.d-colors') ? 'none' : '');
+  art.querySelector('.d-svg').style.display = real ? 'none' : '';
+  if (!has3D) return;
+  if (real) window.SAT3D.pause();
+  else { window.SAT3D.open(m.id, art.querySelector('.d-gl')); const on = art.querySelector('.d-colors .sw.on'); window.SAT3D.paint(on ? on.dataset.c : PAINTS[0].c); }
+}
+/* авторы 3D-моделей (требование лицензии CC BY 4.0) */
+document.getElementById('f-credits').innerHTML = '3D: ' + MODELS.filter(m => m.sf).map(m => `<a href="${m.sf.url}" target="_blank" rel="noopener">${m.sf.title}</a> — ${m.sf.author}`).join(' · ') + ' · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>';
+function closeModel() { document.querySelector('#d-art .d-realbox')?.replaceChildren(); modal.classList.remove('open'); document.body.classList.remove('locked'); window.SAT3D?.close(); }
+modal.querySelectorAll('[data-close]').forEach(el => el.onclick = closeModel);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeModel(); });
+document.getElementById('d-td').onclick = () => { closeModel(); setGoal('testdrive', CUR.id); go('#lead'); };
+document.getElementById('d-credit').onclick = () => { closeModel(); cModel.value = CUR.id; onModel(); go('#credit'); };
+const go = sel => document.querySelector(sel).scrollIntoView({ behavior: 'smooth' });
+
+/* ---------- КРЕДИТНЫЙ КАЛЬКУЛЯТОР ---------- */
+const cModel = document.getElementById('c-model'), cPrice = document.getElementById('c-price'), cDown = document.getElementById('c-down'), cRate = document.getElementById('c-rate');
+let TERM = 36;
+function fillSelects() {
+  const keepC = cModel.value, keepF = document.getElementById('f-model').value;
+  cModel.innerHTML = MODELS.map(m => `<option value="${m.id}">Chevrolet ${m.name} — ${t('from')} ${short(minPrice(m))}</option>`).join('');
+  document.getElementById('f-model').innerHTML = `<option value="">${t('pick_model')}</option>` + MODELS.map(m => `<option value="${m.id}">Chevrolet ${m.name}</option>`).join('');
+  if (keepC) cModel.value = keepC; else { cModel.value = 'tracker'; cPrice.value = fmt(minPrice(MODELS[2])); }
+  document.getElementById('f-model').value = keepF;
+}
+function onModel() { cPrice.value = fmt(minPrice(MODELS.find(m => m.id === cModel.value))); calc(); }
+cModel.onchange = onModel;
+cPrice.oninput = () => { const v = cPrice.value.replace(/\D/g, ''); cPrice.value = v ? fmt(+v) : ''; calc(); };
+cDown.oninput = cRate.oninput = calc;
+document.querySelectorAll('#c-terms button').forEach(b => b.onclick = () => { TERM = +b.dataset.t; document.querySelectorAll('#c-terms button').forEach(x => x.classList.toggle('on', x === b)); calc(); });
+function calc() {
+  const price = +cPrice.value.replace(/\D/g, '') || 0, d = +cDown.value, r = +cRate.value;
+  cDown.style.setProperty('--p', ((d - 25) / 65 * 100) + '%');
+  cRate.style.setProperty('--p', (r / 36 * 100) + '%');
+  document.getElementById('c-down-l').textContent = d + '%';
+  document.getElementById('c-rate-l').textContent = r + '%';
+  document.getElementById('c-price-l').textContent = price ? short(price) : '—';
+  const down = price * d / 100, loan = price - down, i = r / 1200;
+  const pay = i ? loan * i / (1 - Math.pow(1 + i, -TERM)) : loan / TERM;
+  document.getElementById('c-pay').innerHTML = (price ? fmt(pay) : '—') + `<em>${t('sum')}</em>`;
+  document.getElementById('c-downsum').textContent = fmt(down) + ' ' + t('sum');
+  document.getElementById('c-loan').textContent = fmt(loan) + ' ' + t('sum');
+}
+document.getElementById('c-apply').onclick = () => {
+  const m = MODELS.find(x => x.id === cModel.value);
+  setGoal('credit', m.id, `${TERM} мес., взнос ${cDown.value}%, цена ${cPrice.value} сум`);
+};
+
+/* ---------- ЗАЯВКА ---------- */
+function setGoal(goal, modelId, comment) {
+  const r = document.querySelector(`#goal input[value="${goal}"]`); if (r) r.checked = true;
+  if (modelId) document.getElementById('f-model').value = modelId;
+  if (comment) document.getElementById('f-comment').value = comment;
+}
+document.querySelectorAll('[data-goal]').forEach(a => a.addEventListener('click', () => setGoal(a.dataset.goal)));
+
+const phone = document.getElementById('f-phone');
+phone.addEventListener('focus', () => { if (!phone.value) phone.value = '+998 '; });
+phone.addEventListener('input', () => {
+  let d = phone.value.replace(/\D/g, ''); if (!d.startsWith('998')) d = '998' + d; d = d.slice(0, 12);
+  const p = d.slice(3); let s = '+998';
+  if (p.length) s += ' ' + p.slice(0, 2); if (p.length > 2) s += ' ' + p.slice(2, 5);
+  if (p.length > 5) s += '-' + p.slice(5, 7); if (p.length > 7) s += '-' + p.slice(7, 9);
+  phone.value = s;
+});
+
+function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 4200); }
+
+document.getElementById('lead-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, digits = phone.value.replace(/\D/g, '');
+  if (digits.length !== 12) { toast(t('bad_phone')); phone.focus(); return; }
+  const goalEl = f.querySelector('input[name=goal]:checked');
+  const data = {
+    goal: goalEl.nextElementSibling.textContent, name: f.name.value.trim(), phone: phone.value,
+    model: f.model.value ? 'Chevrolet ' + MODELS.find(m => m.id === f.model.value).name : '—', comment: f.comment.value.trim(), lang: LANG
+  };
+  if (DEALER.LEAD_ENDPOINT) {
+    try {
+      const r = await fetch(DEALER.LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      if (!r.ok) throw 0; toast(t('sent_ok')); f.reset(); return;
+    } catch (_) { /* fallback ниже */ }
+  }
+  const text = `Заявка с сайта SERGELI AVTO TEX\nЦель: ${data.goal}\nИмя: ${data.name || '—'}\nТелефон: ${data.phone}\nМодель: ${data.model}\nКомментарий: ${data.comment || '—'}`;
+  try { await navigator.clipboard.writeText(text); } catch (_) {}
+  toast(t('sent_tg'));
+  setTimeout(() => window.open('https://t.me/' + DEALER.telegram, '_blank'), 900);
+});
+
+/* ---------- ЧАСЫ РАБОТЫ (время Ташкента) ---------- */
+function openStatus() {
+  const el = document.getElementById('open-now');
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Tashkent' }));
+  const d = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
+  let s = 'closed';
+  if (d !== 0 && h >= 9 && h < 18) s = (h >= 13 && h < 14) ? 'lunch_now' : 'open';
+  el.textContent = t(s); el.classList.toggle('closed', s !== 'open');
+}
+
+/* ---------- МЕЛОЧИ ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('marquee').innerHTML = [0, 1].map(() => MODELS.map(m => `<span>${m.name}</span>`).join('')).join('');
+document.getElementById('burger').onclick = () => document.body.classList.toggle('menu-open');
+document.querySelectorAll('.mnav a').forEach(a => a.onclick = () => document.body.classList.remove('menu-open'));
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+const hdr = document.getElementById('hdr'); let lastY = 0;
+addEventListener('scroll', () => {
+  const y = scrollY; hdr.classList.toggle('scrolled', y > 40);
+  document.querySelector('.fab').classList.toggle('show', y > innerHeight * 0.8);
+  hdr.classList.toggle('hide', y > lastY && y > 600 && !document.body.classList.contains('menu-open')); lastY = y;
+}, { passive: true });
+
+const cur = document.getElementById('cursor');
+addEventListener('mousemove', e => { cur.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, { passive: true });
+function bindCursor() { document.querySelectorAll('.card, .btn, .svc').forEach(el => { el.onmouseenter = () => cur.classList.add('big'); el.onmouseleave = () => cur.classList.remove('big'); }); }
+
+/* swatches for 3D */
+const swWrap = document.getElementById('swatches');
+swWrap.innerHTML = PAINTS.map((p, i) => `<button class="sw ${i ? '' : 'on'}" style="--c:${p.c}" data-i="${i}" aria-label="${p.name}"></button>`).join('');
+swWrap.querySelectorAll('.sw').forEach(s => s.onclick = () => {
+  swWrap.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === s));
+  document.getElementById('sw-name').textContent = PAINTS[+s.dataset.i].name;
+  window.dispatchEvent(new CustomEvent('paint', { detail: PAINTS[+s.dataset.i].c }));
+});
+
+const mchips = document.getElementById('mchips');
+mchips.innerHTML = MODELS.map(m => `<button data-id="${m.id}" class="${m.id === 'tracker' ? 'on' : ''}">${m.name.replace(' PHEV', '').replace(' Z71', '')}</button>`).join('');
+mchips.querySelectorAll('button').forEach(b => b.onclick = () => {
+  mchips.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  window.dispatchEvent(new CustomEvent('carmodel', { detail: b.dataset.id }));
+});
+
+applyLang();
+
+/* preloader */
+(function () {
+  let n = 0; const lc = document.getElementById('lcount'), lb = document.getElementById('lbar');
+  const tick = setInterval(() => {
+    n = Math.min(100, n + Math.ceil(Math.random() * 9));
+    lc.textContent = n; lb.style.width = n + '%';
+    if (n >= 100 && (window.__3dReady || performance.now() > 4500)) {
+      clearInterval(tick);
+      document.getElementById('loader').classList.add('done');
+      document.body.classList.remove('locked'); document.body.classList.add('ready');
+    } else if (n >= 100) n = 99;
+  }, 45);
+})();
+</script>
+
+<!-- ===================== 3D CAR ===================== -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* =====================================================================
+   3D-МОДЕЛИ CHEVROLET
+   Каждая машина собирается кодом по реальным габаритам (длина, ширина,
+   высота, колёсная база). Если появится настоящий файл .glb —
+   впишите его в MODELS[...].glb (например 'models/tracker.glb'),
+   и сайт покажет его вместо модели из кода.
+   ===================================================================== */
+// h-доли: ws — основание лобового стекла, rf/rb — передний/задний край крыши, rg — низ заднего стекла (доли половины длины)
+const SPECS = {
+  cobalt:   { kind:'sedan', L:4.48, W:1.73, H:1.51, wb:2.62, fo:.86, wr:.31, sill:.31, nose:.74, belt:.95, tail:.97, ws:.42, rf:.08, rb:-.40, rg:-.66 },
+  onix:     { kind:'sedan', L:4.47, W:1.73, H:1.47, wb:2.60, fo:.86, wr:.31, sill:.30, nose:.72, belt:.93, tail:.95, ws:.40, rf:.04, rb:-.36, rg:-.74 },
+  tracker:  { kind:'suv',   L:4.27, W:1.79, H:1.63, wb:2.57, fo:.82, wr:.34, sill:.40, nose:.86, belt:1.00, ws:.45, rf:.12, rb:-.68, rg:-.92, rails:true },
+  captiva:  { kind:'suv',   L:4.66, W:1.84, H:1.76, wb:2.75, fo:.90, wr:.35, sill:.42, nose:.92, belt:1.04, ws:.46, rf:.14, rb:-.74, rg:-.94, rails:true },
+  equinox:  { kind:'suv',   L:4.65, W:1.90, H:1.69, wb:2.73, fo:.90, wr:.36, sill:.42, nose:.90, belt:1.02, ws:.44, rf:.10, rb:-.72, rg:-.93 },
+  traverse: { kind:'big',   L:5.20, W:2.00, H:1.80, wb:3.07, fo:.95, wr:.38, sill:.46, nose:1.00, belt:1.08, ws:.50, rf:.22, rb:-.80, rg:-.95, rails:true },
+  tahoe:    { kind:'big',   L:5.35, W:2.06, H:1.93, wb:3.07, fo:.95, wr:.42, sill:.52, nose:1.12, belt:1.18, ws:.52, rf:.28, rb:-.92, rg:-.97, rails:true, chromeGrille:true },
+  suburban: { kind:'big',   L:5.73, W:2.06, H:1.92, wb:3.40, fo:.95, wr:.42, sill:.52, nose:1.12, belt:1.18, ws:.52, rf:.30, rb:-.93, rg:-.97, rails:true, chromeGrille:true },
+  damas:    { kind:'van',   L:3.49, W:1.40, H:1.93, wb:1.84, fo:.60, wr:.27, sill:.30, nose:.80, belt:.98, ws:.80, rf:.56, rb:-.95, rg:-.98 },
+  labo:     { kind:'truck', L:3.50, W:1.40, H:1.90, wb:1.84, fo:.60, wr:.27, sill:.30, nose:.80, belt:.98, ws:.80, rf:.56, rb:.14, rg:.10 }
+};
+
+/* ---- shared materials ---- */
+const makePaint = c => new THREE.MeshPhysicalMaterial({ color: c, metalness: 0.55, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.25 });
+const M = {
+  glass: new THREE.MeshPhysicalMaterial({ color: '#1d2229', metalness: 0.55, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: 2.4 }),
+  trim: new THREE.MeshStandardMaterial({ color: '#16181b', metalness: 0.2, roughness: 0.7 }),
+  black: new THREE.MeshStandardMaterial({ color: '#0a0b0d', metalness: 0.3, roughness: 0.55 }),
+  chrome: new THREE.MeshStandardMaterial({ color: '#d9d9d9', metalness: 1, roughness: 0.12 }),
+  gold: new THREE.MeshStandardMaterial({ color: '#d6a84e', metalness: 1, roughness: 0.22 }),
+  rubber: new THREE.MeshStandardMaterial({ color: '#111214', metalness: 0, roughness: 0.85 }),
+  rim: new THREE.MeshStandardMaterial({ color: '#2a2c30', metalness: 0.95, roughness: 0.25 }),
+  led: new THREE.MeshBasicMaterial({ color: '#ffffff' }),
+  tail: new THREE.MeshBasicMaterial({ color: '#ff1a1a' })
+};
+
+const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function extrude(shape, depth, bevel) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.75, bevelSegments: 10, curveSegments: 64 });
+  g.translate(0, 0, -depth / 2); return g;
+}
+function shapePlan(g, h, tumble, yFrom, taper) {
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i);
+    let k = 1 - taper * sstep(h * 0.68, h * 1.06, x) - taper * 0.75 * sstep(-h * 0.78, -h * 1.06, x);
+    k *= 1 - Math.max(0, y - yFrom) * tumble;
+    p.setZ(i, p.getZ(i) * k);
+  }
+  return g;
+}
+const box = (w, h, d, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); return m; };
+
+function buildCar(id, paint) {
+  const s = SPECS[id], g = new THREE.Group(), wheels = [];
+  const h = s.L / 2, R = s.wr + 0.06;
+  const xf = h - s.fo, xr = xf - s.wb;
+  const ws = s.ws * h, rf = s.rf * h, rb = s.rb * h, rg = s.rg * h;
+  const sedan = s.kind === 'sedan', boxy = s.kind === 'big' || s.kind === 'van' || s.kind === 'truck';
+  const tumble = { sedan: .62, suv: .45, big: .3, van: .2, truck: .2 }[s.kind];
+  const taper = { sedan: .16, suv: .13, big: .08, van: .06, truck: .06 }[s.kind];
+
+  /* body side profile */
+  const th = Math.asin(Math.max(-1, Math.min(1, (s.sill - s.wr) / R)));
+  const b = new THREE.Shape();
+  b.moveTo(-h + 0.08, s.sill + 0.04);
+  b.lineTo(xr - R * Math.cos(th), s.sill);
+  b.absarc(xr, s.wr, R, Math.PI - th, th, true);
+  b.lineTo(xf - R * Math.cos(th), s.sill);
+  b.absarc(xf, s.wr, R, Math.PI - th, th, true);
+  b.lineTo(h - 0.1, s.sill + 0.03);
+  b.quadraticCurveTo(h + 0.03, s.sill + 0.06, h, s.nose - 0.12);                       // bumper
+  b.quadraticCurveTo(h - 0.01, s.nose, h - 0.22, s.nose + 0.03);                         // nose
+  b.quadraticCurveTo((h - 0.22 + ws) / 2, s.belt - 0.01, ws, s.belt);                    // hood
+  if (sedan) {
+    b.lineTo(rg, s.belt + 0.03);
+    b.quadraticCurveTo(-h + 0.12, s.tail + 0.03, -h + 0.03, s.tail - 0.12);             // trunk lid
+    b.quadraticCurveTo(-h - 0.04, s.sill + 0.25, -h + 0.08, s.sill + 0.04);
+  } else {
+    b.lineTo(-h + 0.12, s.belt + 0.03);
+    b.quadraticCurveTo(-h, s.belt + 0.02, -h, s.belt - 0.18);
+    b.quadraticCurveTo(-h - 0.03, s.sill + 0.2, -h + 0.08, s.sill + 0.04);
+  }
+  const body = new THREE.Mesh(shapePlan(extrude(b, s.W - 0.24, 0.12), h, tumble * 0.5, s.belt - 0.3, taper), paint);
+  g.add(body);
+
+  /* greenhouse */
+  const gh = new THREE.Shape(), roof = s.H - 0.06, rise = roof - s.belt;
+  gh.moveTo(ws, s.belt);
+  gh.bezierCurveTo(ws - (ws - rf) * 0.25, s.belt + rise * 0.45, rf + (ws - rf) * 0.25, roof, rf, roof);
+  gh.lineTo(rb, roof);
+  gh.bezierCurveTo(rb - (rb - rg) * 0.3, roof, rg + (rb - rg) * 0.15, s.belt + rise * 0.5, rg, s.belt);
+  gh.lineTo(ws, s.belt);
+  g.add(new THREE.Mesh(shapePlan(extrude(gh, s.W - 0.5, 0.1), h, tumble, s.belt, taper * 0.6), M.glass));
+  const roofHalf = ((s.W - 0.3) / 2) * (1 - rise * tumble);
+
+  /* trim */
+  g.add(box(Math.abs(ws - rg) * 0.98, 0.016, s.W - 0.34, M.chrome, (ws + rg) / 2, s.belt + 0.01, 0));
+  g.add(box((xf - xr) - R * 2 + 0.1, 0.07, s.W - 0.04, M.black, (xf + xr) / 2, s.sill + 0.03, 0));
+  const fy = (s.sill + s.nose) / 2 + 0.04, gH = (s.nose - s.sill) * (boxy ? 0.5 : 0.38);
+  g.add(box(0.1, gH, s.W * (boxy ? 0.66 : 0.5), M.black, h - 0.02, fy, 0));
+  if (s.chromeGrille) { g.add(box(0.04, 0.04, s.W * 0.68, M.chrome, h + 0.03, fy + gH * 0.25, 0)); g.add(box(0.04, 0.04, s.W * 0.68, M.chrome, h + 0.03, fy - gH * 0.25, 0)); }
+  g.add(box(0.04, 0.05, 0.3, M.gold, h + 0.04, fy + 0.02, 0));
+  [-1, 1].forEach(z => {
+    const hl = box(0.12, boxy ? 0.06 : 0.035, s.W * 0.22, M.led, h - 0.1, s.nose - 0.07, z * (s.W / 2 - s.W * 0.17)); hl.rotation.y = z * 0.12; g.add(hl);
+    g.add(box(0.18, 0.09, 0.16, M.black, ws - 0.12, s.belt + 0.08, z * (s.W / 2 - 0.03)));
+    g.add(box(0.15, 0.022, 0.02, M.chrome, (ws + xr) / 2 + 0.35, s.belt - 0.1, z * (s.W / 2 - 0.06)));
+    if (!sedan && s.kind !== 'truck') g.add(box(0.05, 0.22, 0.12, M.tail, -h - 0.005, s.belt - 0.1, z * (s.W / 2 - 0.16)));
+    if (s.rails) g.add(box(Math.abs(rf - rb) * 0.85, 0.035, 0.04, M.chrome, (rf + rb) / 2, roof + 0.12, z * (roofHalf - 0.08)));
+  });
+  if (sedan) g.add(box(0.05, 0.05, s.W - 0.22, M.tail, -h - 0.01, s.tail - 0.16, 0));
+  else if (s.kind !== 'truck') g.add(box(0.04, 0.03, s.W - 0.5, M.tail, -h - 0.005, s.belt - 0.03, 0));
+
+  /* side character line + wheel-arch cladding */
+  [-1, 1].forEach(z => {
+    const zl = z * ((s.W - 0.24) / 2 + 0.115);
+    const ln = box((xf - xr) + R * 1.2, 0.012, 0.01, M.trim, (xf + xr) / 2 - 0.05, s.belt - 0.2, zl * (1 - 0.1 * tumble)); g.add(ln);
+    if (s.kind === 'suv' || s.kind === 'big') [xf, xr].forEach(x => {
+      const arc = new THREE.Mesh(new THREE.TorusGeometry(R + 0.02, 0.045, 10, 48, Math.PI - th * 2), M.trim);
+      arc.rotation.z = th; arc.position.set(x, s.wr, z * ((s.W - 0.24) / 2 + 0.1)); arc.scale.z = 0.5; g.add(arc);
+    });
+  });
+
+  /* Labo: cargo bed behind the cab */
+  if (s.kind === 'truck') {
+    const bx0 = -h + 0.04, bx1 = rg - 0.08, bl = bx1 - bx0, wallH = 0.28, yb = s.belt + wallH / 2;
+    g.add(box(bl, wallH, 0.04, paint, (bx0 + bx1) / 2, yb, s.W / 2 - 0.02));
+    g.add(box(bl, wallH, 0.04, paint, (bx0 + bx1) / 2, yb, -s.W / 2 + 0.02));
+    g.add(box(0.04, wallH, s.W - 0.02, paint, bx0, yb, 0));
+    g.add(box(0.06, wallH + 0.25, s.W - 0.06, M.black, bx1 + 0.02, yb + 0.12, 0));
+    g.add(box(bl, 0.02, s.W - 0.06, M.black, (bx0 + bx1) / 2, s.belt + 0.03, 0));
+    [-1, 1].forEach(z => g.add(box(0.05, 0.14, 0.14, M.tail, -h - 0.01, s.belt - 0.15, z * (s.W / 2 - 0.12))));
+  }
+
+  /* wheels */
+  const tube = s.wr * 0.3, tr = s.wr - tube;
+  [xf, xr].forEach(x => [-1, 1].forEach(z => {
+    const w = new THREE.Group();
+    w.add(new THREE.Mesh(new THREE.TorusGeometry(tr, tube, 24, 64), M.rubber));
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(tr, tr, 0.06, 48), M.rim); disc.rotation.x = Math.PI / 2; w.add(disc);
+    for (let i = 0; i < 5; i++) {
+      const sp = box(0.055, tr * 0.9, 0.03, M.chrome, 0, tr * 0.45, 0);
+      const piv = new THREE.Group(); piv.add(sp); piv.rotation.z = i / 5 * Math.PI * 2; piv.position.z = 0.04 * z; w.add(piv);
+    }
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.04, 24), M.gold); cap.rotation.x = Math.PI / 2; cap.position.z = 0.06 * z; w.add(cap);
+    w.position.set(x, s.wr, z * (s.W / 2 - tube - 0.06));
+    g.add(w); wheels.push(w);
+  }));
+
+  g.userData = { wheels, L: s.L, H: s.H };
+
+  /* real .glb, if provided */
+  const glb = (typeof MODELS !== 'undefined' && MODELS.find(m => m.id === id) || {}).glb;
+  if (glb) gltfLoader().load(glb, gltf => {
+    const m = gltf.scene, bb = new THREE.Box3().setFromObject(m), size = bb.getSize(new THREE.Vector3());
+    if (size.z > size.x) m.rotation.y = Math.PI / 2;
+    bb.setFromObject(m); const sz = bb.getSize(new THREE.Vector3());
+    m.scale.setScalar(s.L / Math.max(sz.x, sz.z)); bb.setFromObject(m);
+    const c = bb.getCenter(new THREE.Vector3()); m.position.set(-c.x, -bb.min.y, -c.z);
+    m.traverse(o => { if (o.isMesh && /body|paint/i.test(o.material?.name || '')) o.material = paint; });
+    g.clear(); wheels.length = 0; g.add(m);
+  });
+  return g;
+}
+
+/* загрузчик .glb: понимает и сжатые файлы (Draco / Meshopt) */
+let _gl;
+function gltfLoader() {
+  if (_gl) return _gl;
+  const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+  return _gl = new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder);
+}
+
+/* ---- floor helpers ---- */
+function radialTex(stops) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const x = c.getContext('2d'), gr = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+  stops.forEach(([o, col]) => gr.addColorStop(o, col)); x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const shadowTex = radialTex([[0, 'rgba(0,0,0,.85)'], [.5, 'rgba(0,0,0,.45)'], [1, 'rgba(0,0,0,0)']]);
+function setupStage(scene, renderer, ringOpacity = .5) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.002; scene.add(shadow);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(3.1, 3.14, 128), new THREE.MeshBasicMaterial({ color: '#d6a84e', transparent: true, opacity: ringOpacity }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.003; scene.add(ring);
+  const ring2 = new THREE.Mesh(new THREE.RingGeometry(3.6, 3.605, 128), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .12 }));
+  ring2.rotation.x = -Math.PI / 2; scene.add(ring2);
+  scene.add(new THREE.HemisphereLight('#ffffff', '#1a1208', 0.5));
+  const key = new THREE.DirectionalLight('#ffffff', 2.2); key.position.set(4, 6, 3); scene.add(key);
+  const rimL = new THREE.DirectionalLight('#f0cf86', 2.4); rimL.position.set(-5, 2.5, -4); scene.add(rimL);
+  const fill = new THREE.DirectionalLight('#9bb4ff', 0.6); fill.position.set(-3, 1, 5); scene.add(fill);
+  return { shadow, ring };
+}
+const fitShadow = (shadow, car) => shadow.scale.set(car.userData.L * 1.45, (SPECS_W(car)) * 1.8, 1);
+const SPECS_W = car => car.userData.W || 1.8;
+
+/* =================== MAIN SCROLL STAGE =================== */
+const canvas = document.getElementById('gl');
+const stageEl = document.getElementById('stage'), floorEl = document.getElementById('floor');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+const scene = new THREE.Scene();
+const stage = setupStage(scene, renderer);
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+const paint = makePaint('#eef0f1');
+const target = new THREE.Color('#eef0f1');
+addEventListener('paint', e => target.set(e.detail));
+
+let car = null, carId = null, swapT = 1;
+function setCar(id) {
+  if (id === carId) return;
+  if (car) scene.remove(car);
+  car = buildCar(id, paint); car.userData.W = SPECS[id].W; carId = id;
+  scene.add(car); fitShadow(stage.shadow, car); swapT = 0;
+}
+setCar('tracker');
+addEventListener('carmodel', e => setCar(e.detail));
+
+// [azimuth, camera height, distance, lookY, screen shift (− = car to the right)]
+const KF = [
+  [0.78, 1.5, 11.0, 1.15, 0],
+  [0.42, 1.3, 12.5, 0.8, -1.4],
+  [0.0, 1.0, 12.5, 0.75, 1.5],
+  [-0.8, 1.5, 12, 0.8, -1.4],
+  [-1.5, 3.4, 11.5, 0.6, -1.0]
+];
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const storyEl = document.getElementById('story');
+const chapters = [...document.querySelectorAll('.chapter')];
+const spBar = document.getElementById('sp-bar'), spNum = document.getElementById('sp-num');
+
+let prog = 0, smooth = 0, mx = 0, my = 0, visible = true, paused = false;
+function readScroll() {
+  const vh = innerHeight, top = storyEl.offsetTop, len = storyEl.offsetHeight - vh;
+  const anchors = [0, top + len / 6, top + len / 2, top + len * 5 / 6, top + len];
+  let f = 0;
+  for (let j = 0; j < anchors.length - 1; j++) if (scrollY >= anchors[j]) f = j + Math.min(1, (scrollY - anchors[j]) / (anchors[j + 1] - anchors[j]));
+  prog = f / (anchors.length - 1);
+  const sp = Math.min(1, Math.max(0, (scrollY - top) / len));
+  const ch = scrollY < top - vh * 0.3 ? -1 : Math.min(2, Math.floor(sp * 3 * 0.999));
+  chapters.forEach((c, i) => c.classList.toggle('on', i === ch));
+  spBar.style.transform = `scaleX(${sp})`; spNum.textContent = '0' + Math.max(1, ch + 1);
+  const past = scrollY - (top + len);
+  const op = past > 0 ? Math.max(0, 1 - past / (vh * 0.6)) : 1;
+  stageEl.style.opacity = op; floorEl.style.opacity = op * .5;
+  visible = op > 0.01;
+}
+addEventListener('scroll', readScroll, { passive: true });
+addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+function resize() {
+  const w = innerWidth, hh = innerHeight;
+  renderer.setSize(w, hh, false); camera.aspect = w / hh;
+  camera.fov = w / hh < 0.8 ? 46 : 30; camera.updateProjectionMatrix(); readScroll();
+}
+addEventListener('resize', resize); resize();
+
+const clock = new THREE.Clock();
+let wheelRot = 0, lastProg = 0;
+function frame() {
+  requestAnimationFrame(frame);
+  const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
+  if (dView.open) renderDrawer(dt);
+  if (!visible || paused) return;
+  smooth += (prog - smooth) * Math.min(1, dt * 4);
+  const f = smooth * (KF.length - 1), i = Math.min(KF.length - 2, Math.floor(f)), k = ease(f - i);
+  const a = KF[i], b = KF[i + 1];
+  const mobile = innerWidth / innerHeight < 0.8;
+  const sizeK = Math.max(0.85, car.userData.L / 4.5);
+  const az = lerp(a[0], b[0], k) + mx * 0.25 + Math.sin(time * 0.15) * 0.04;
+  const el = lerp(a[1], b[1], k) - my * 0.3 + (car.userData.H - 1.6) * 0.5;
+  const dist = lerp(a[2], b[2], k) * sizeK * (mobile ? 1.15 : 1);
+  const lookY = (mobile ? lerp(a[3], b[3], k) - 1.35 : lerp(a[3], b[3], k)) + (car.userData.H - 1.6) * 0.4;
+  const sh = mobile ? 0 : lerp(a[4], b[4], k) * sizeK;
+  camera.position.set(Math.sin(az) * dist, el, Math.cos(az) * dist);
+  camera.lookAt(Math.cos(az) * sh, lookY, -Math.sin(az) * sh);
+  wheelRot += (smooth - lastProg) * 40; lastProg = smooth;
+  car.userData.wheels.forEach(w => w.rotation.z = -wheelRot);
+  paint.color.lerp(target, Math.min(1, dt * 5));
+  stage.ring.material.opacity = 0.35 + Math.sin(time * 1.4) * 0.15;
+  // swap animation: car drops in
+  swapT = Math.min(1, swapT + dt * 1.8);
+  const e2 = 1 - Math.pow(1 - swapT, 3);
+  car.position.y = (1 - e2) * 0.6 + Math.sin(time * 1.2) * 0.008;
+  car.rotation.y = (1 - e2) * -0.6;
+  renderer.render(scene, camera);
+}
+
+/* =================== DRAWER 3D VIEWER =================== */
+const dView = { open: false };
+function ensureDrawer(cv) {
+  if (dView.canvas === cv) return;
+  dView.canvas = cv;
+  dView.renderer?.dispose();
+  dView.renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  dView.scene = new THREE.Scene();
+  dView.stage = setupStage(dView.scene, dView.renderer, .35);
+  dView.camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  dView.controls = new OrbitControls(dView.camera, cv);
+  Object.assign(dView.controls, { enableZoom: false, enablePan: false, enableDamping: true, autoRotate: true, autoRotateSpeed: 1.4, minPolarAngle: 0.6, maxPolarAngle: 1.45 });
+  dView.paint = makePaint('#eef0f1'); dView.target = new THREE.Color('#eef0f1');
+}
+function renderDrawer(dt) {
+  const r = dView.renderer, cv = dView.canvas, w = cv.clientWidth, hh = cv.clientHeight;
+  if (!w) return;
+  if (cv.width !== Math.floor(w * r.getPixelRatio())) { r.setSize(w, hh, false); dView.camera.aspect = w / hh; dView.camera.updateProjectionMatrix(); }
+  dView.paint.color.lerp(dView.target, Math.min(1, dt * 6));
+  dView.controls.update();
+  r.render(dView.scene, dView.camera);
+}
+window.SAT3D = {
+  open(id, cv) {
+    ensureDrawer(cv);
+    if (dView.car) dView.scene.remove(dView.car);
+    dView.car = buildCar(id, dView.paint); dView.car.userData.W = SPECS[id].W;
+    dView.scene.add(dView.car); fitShadow(dView.stage.shadow, dView.car);
+    const L = SPECS[id].L, H = SPECS[id].H;
+    dView.controls.target.set(0, H * 0.45, 0);
+    dView.camera.position.set(L * 0.82, H * 0.8 + 0.5, L * 0.98);
+    dView.open = true; paused = true;
+  },
+  paint(c) { dView.target.set(c); },
+  pause() { dView.open = false; paused = true; },
+  close() { dView.open = false; paused = false; }
+};
+
+frame();
+window.__3dReady = true;
+</script>
+</body>
+</html>

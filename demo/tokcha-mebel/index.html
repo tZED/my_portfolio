@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ТОКЧА — мебельный дом · Ташкент</title>
+<meta name="description" content="ТОКЧА (TOKCHA) — авторская мебель в Ташкенте: диваны, кровати, столы и стеллажи из массива ореха и дуба. 3D-конфигуратор, рассрочка 0%, доставка и сборка.">
+<meta name="theme-color" content="#EEE8DF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
+<!-- ПЛАГИНЫ (CDN): GSAP + ScrollTrigger + SplitText, Lenis, Motion, Lottie. Three.js подключается ниже через importmap -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@12.43.0/dist/motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie_light.min.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<style>
+:root{
+  --bone:#EEE8DF; --paper:#F7F3ED; --sand:#E2D8CA; --ink:#1C1A17; --ink2:#5E574E; --ink3:#8E867B;
+  --oak:#A8743F; --walnut:#5A3A22; --olive:#4F5A41; --clay:#B4553A;
+  --line:rgba(28,26,23,.13); --line2:rgba(28,26,23,.07);
+  --serif:"Playfair Display", Georgia, serif; --sans:"Onest", system-ui, -apple-system, Segoe UI, sans-serif;
+  --pad:clamp(18px,4vw,64px); --r:22px; --arch:999px 999px 0 0;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bone);color:var(--ink);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{overflow-x:hidden;font-size:16px;line-height:1.55}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--ink);color:var(--bone)}
+.serif{font-family:var(--serif)}
+em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);display:flex;gap:14px;align-items:center}
+.eyebrow b{font-weight:500;color:var(--ink)}
+.idx{font-family:var(--serif);font-style:italic;color:var(--oak);font-size:15px;letter-spacing:0;text-transform:none}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,104px);line-height:.98;letter-spacing:-.025em}
+.h2 em{color:var(--oak)}
+.h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,40px);line-height:1.08;letter-spacing:-.01em}
+.lead{font-size:clamp(16px,1.25vw,19px);color:var(--ink2);max-width:46ch;font-weight:300}
+.sec{position:relative;padding-top:clamp(90px,12vw,180px);padding-bottom:clamp(40px,6vw,90px)}
+.sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;margin-bottom:clamp(36px,5vw,72px)}
+.sec-head .lead{justify-self:end}
+.grain{pointer-events:none;position:fixed;inset:0;z-index:90;opacity:.06;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* buttons */
+.btn{--bg:var(--ink);--fg:var(--bone);position:relative;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;border-radius:999px;background:var(--bg);color:var(--fg);font-size:15px;font-weight:500;letter-spacing:.01em;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--oak);border-radius:inherit;transform:translateY(101%);transition:transform .55s var(--ease)}
+.btn:hover::before{transform:translateY(0)}
+.btn .ar{width:18px;height:18px;transition:transform .5s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn.ghost{--bg:transparent;--fg:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.ghost:hover{color:var(--bone)}
+.btn.ghost::before{background:var(--ink)}
+.btn.light{--bg:var(--bone);--fg:var(--ink)}
+.btn.light:hover{color:var(--bone)}
+.btn.sm{height:44px;padding:0 20px;font-size:14px}
+.btn.full{width:100%;justify-content:center}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.link{position:relative;display:inline-flex;gap:8px;align-items:center;font-weight:500}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform-origin:right;transition:transform .5s var(--ease)}
+.link:hover::after{transform:scaleX(0)}
+.glass{background:rgba(247,243,237,.58);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 10px 40px -18px rgba(40,30,20,.25)}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--bone);display:grid;place-items:center}
+#loader .ld-arch{width:min(42vw,220px);aspect-ratio:3/4.2;border-radius:var(--arch);border:1px solid rgba(238,232,223,.3);position:relative;overflow:hidden}
+#loader .ld-fill{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--oak)}
+#loader .ld-num{position:absolute;left:var(--pad);bottom:var(--pad);font-family:var(--serif);font-size:clamp(64px,12vw,180px);line-height:.8;font-style:italic}
+#loader .ld-word{position:absolute;right:var(--pad);bottom:var(--pad);font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
+
+/* cursor */
+.cursor{position:fixed;left:0;top:0;z-index:150;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);pointer-events:none;display:grid;place-items:center;transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background .4s}
+.cursor span{font-size:12px;color:var(--bone);opacity:0;letter-spacing:.06em;transition:opacity .3s;white-space:nowrap}
+.cursor.big{width:92px;height:92px;margin:-46px 0 0 -46px;background:rgba(28,26,23,.88)}
+.cursor.big span{opacity:1}
+@media (hover:none),(max-width:900px){.cursor{display:none}}
+
+/* header */
+.hdr{position:fixed;z-index:60;top:14px;left:var(--pad);right:var(--pad);height:64px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 26px;transition:transform .6s var(--ease)}
+.hdr.hide{transform:translateY(-120%)}
+.hdr{transition:transform .6s var(--ease),background .5s,color .5s}
+.hdr.dark{background:rgba(28,26,23,.5);color:var(--bone);box-shadow:inset 0 0 0 1px rgba(238,232,223,.12)}
+.hdr.dark .lang{box-shadow:inset 0 0 0 1px rgba(238,232,223,.2)}
+.hdr.dark .lang button.on{background:var(--bone);color:var(--ink)}
+.hdr.dark .cart-btn{background:var(--bone);color:var(--ink)}
+.hdr.dark .cart-btn .cnt{color:var(--bone)}
+.hdr.dark .burger i{background:var(--bone)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.22em;font-size:15px}
+.logo svg{width:22px;height:28px}
+.nav{display:flex;gap:30px;font-size:14px}
+.nav a{position:relative;opacity:.8;transition:opacity .3s}
+.nav a:hover{opacity:1}
+.hdr-r{display:flex;align-items:center;gap:8px}
+.lang{display:flex;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);padding:3px;font-size:12px;font-weight:500}
+.lang button{padding:7px 11px;border-radius:999px;transition:background .3s,color .3s}
+.lang button.on{background:var(--ink);color:var(--bone)}
+.cart-btn{height:46px;padding:0 18px 0 16px;border-radius:999px;background:var(--ink);color:var(--bone);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
+.cart-btn svg{width:18px;height:18px}
+.cart-btn .cnt{min-width:22px;height:22px;border-radius:11px;background:var(--oak);display:grid;place-items:center;font-size:12px;padding:0 6px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line)}
+.burger i{display:block;width:16px;height:1.5px;background:var(--ink);margin:4px auto}
+@media (max-width:1080px){.nav{display:none}.burger{display:block}}
+.mnav{position:fixed;inset:0;z-index:58;background:var(--bone);display:flex;flex-direction:column;justify-content:center;padding:var(--pad);gap:6px;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease)}
+.mnav.open{clip-path:inset(0 0 0 0)}
+.mnav a{font-family:var(--serif);font-size:clamp(38px,9vw,64px);line-height:1.15}
+.mnav a span{font-family:var(--sans);font-size:13px;color:var(--oak);vertical-align:top;margin-right:12px}
+
+/* hero */
+#hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,#F4EEE6 0%,var(--bone) 55%,#E4DACB 100%)}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-copy{position:absolute;left:var(--pad);bottom:clamp(110px,15vh,170px);z-index:2;max-width:min(720px,52vw);pointer-events:none}
+.hero-copy > *{pointer-events:auto}
+.hero-copy h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,104px);line-height:.94;letter-spacing:-.03em;margin:22px 0 26px}
+.hero-copy h1 em{color:var(--oak)}
+.hero-copy .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-side{position:absolute;right:var(--pad);top:120px;z-index:2;width:250px;padding:18px;border-radius:var(--r)}
+.hero-side .t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+.hero-side .nm{font-family:var(--serif);font-size:24px;line-height:1.1}
+.hero-side .pr{font-size:14px;color:var(--ink2);margin:6px 0 14px}
+.sw-row{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);position:relative;transition:transform .3s var(--ease)}
+.sw::after{content:"";position:absolute;inset:-5px;border-radius:50%;box-shadow:0 0 0 1px var(--ink);opacity:0;transform:scale(.8);transition:.35s var(--ease)}
+.sw.on::after{opacity:1;transform:scale(1)}
+.sw:hover{transform:scale(1.08)}
+.hero-bottom{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;z-index:2;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink2);border-top:1px solid var(--line);padding-top:16px}
+.hero-bottom .sc{display:flex;align-items:center;gap:10px}
+.hero-bottom .sc i{width:1px;height:26px;background:var(--ink2);display:block;animation:scl 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes scl{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:900px){
+  .hero-copy{max-width:none;right:var(--pad);bottom:96px}
+  .hero-side{top:auto;bottom:auto;display:none}
+  .hero-bottom .hide-m{display:none}
+}
+
+/* marquee */
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;white-space:nowrap;background:var(--paper)}
+.marq-in{display:inline-flex;gap:56px;font-family:var(--serif);font-size:clamp(28px,3.4vw,52px);font-style:italic;will-change:transform}
+.marq-in span{display:inline-flex;align-items:center;gap:56px}
+.marq-in span::after{content:"";width:12px;height:16px;border-radius:var(--arch);background:var(--oak);display:inline-block}
+
+/* story (exploded armchair) */
+#story{position:relative;height:100svh;background:var(--ink);color:var(--bone);overflow:hidden}
+#storyCanvas{position:absolute;inset:0;width:100%;height:100%}
+.story-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);z-index:2;max-width:430px}
+.story-copy .eyebrow{color:rgba(238,232,223,.6)}
+.story-copy .eyebrow b{color:var(--bone)}
+.story-copy h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,74px);line-height:1;letter-spacing:-.02em;margin:20px 0}
+.story-copy h2 em{color:#D6A26C}
+.story-copy p{color:rgba(238,232,223,.7);font-weight:300}
+.story-labels{position:absolute;inset:0;z-index:3;pointer-events:none}
+.slab{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .4s}
+.slab > div{background:rgba(20,18,15,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:8px 12px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(238,232,223,.12)}
+.slab i{width:9px;height:9px;border-radius:50%;background:#D6A26C;box-shadow:0 0 0 5px rgba(214,162,108,.2);flex:none}
+.slab b{display:block;font-weight:500;font-size:14px}
+.slab small{display:block;color:rgba(238,232,223,.6);font-size:12px}
+.slab .ln{width:40px;height:1px;background:rgba(238,232,223,.4)}
+.story-prog{position:absolute;right:var(--pad);bottom:40px;z-index:2;display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,232,223,.6)}
+.story-prog .bar{width:120px;height:1px;background:rgba(238,232,223,.2);position:relative}
+.story-prog .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#D6A26C}
+@media (max-width:900px){
+  .story-copy{top:110px;transform:none;right:var(--pad)}
+  .slab small{display:none}
+}
+
+/* rooms */
+.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,24px)}
+.room{position:relative;cursor:pointer}
+.room .ar{position:relative;aspect-ratio:3/4.1;border-radius:var(--arch);overflow:hidden;background:var(--sand)}
+.room .ar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:22% 0 4%;transition:transform 1s var(--ease)}
+.room:hover .ar img{transform:scale(1.06)}
+.room .ar .n{position:absolute;left:50%;top:9%;transform:translateX(-50%);font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink2)}
+.room .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.room .meta h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2vw,32px)}
+.room .meta span{font-size:13px;color:var(--ink2)}
+.room:nth-child(1) .ar{background:#E3D5C3}.room:nth-child(2) .ar{background:#DCD9CB}.room:nth-child(3) .ar{background:#E6D2C4}.room:nth-child(4) .ar{background:#D7D3CB}
+@media (max-width:900px){.rooms{grid-template-columns:1fr 1fr}}
+
+/* horizontal collection */
+#collection{background:var(--paper);overflow:hidden}
+.hz{display:flex;gap:clamp(16px,2vw,32px);padding:0 var(--pad);width:max-content;will-change:transform}
+.hcard{position:relative;width:clamp(300px,34vw,520px);flex:none;cursor:pointer}
+.hcard .im{position:relative;aspect-ratio:4/4.6;border-radius:var(--r);background:var(--bone);overflow:hidden}
+.hcard:nth-child(even) .im{border-radius:var(--arch)}
+.hcard .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10%;transition:transform 1.1s var(--ease)}
+.hcard:hover .im img{transform:scale(1.05) rotate(-1deg)}
+.hcard .tag{position:absolute;left:18px;top:18px;padding:6px 12px;border-radius:999px;font-size:12px;background:var(--ink);color:var(--bone)}
+.hcard .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;gap:12px}
+.hcard h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,34px)}
+.hcard .pr{font-size:15px;white-space:nowrap}
+.hcard p{color:var(--ink2);font-size:14px;margin-top:4px}
+.hz-end{width:clamp(280px,26vw,400px);flex:none;display:flex;flex-direction:column;justify-content:center;gap:20px}
+@media (max-width:900px){.hz-scroller{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.hcard{scroll-snap-align:start;width:78vw}}
+
+/* configurator */
+#config{background:var(--bone)}
+.cfg{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(16px,2vw,28px);align-items:stretch}
+.cfg-stage{position:relative;min-height:620px;border-radius:calc(var(--r) + 8px);overflow:hidden;background:radial-gradient(90% 80% at 50% 35%,#F7F2EA 0%,#E6DCCD 100%)}
+#cfgCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#cfgCanvas:active{cursor:grabbing}
+.cfg-hint{position:absolute;left:20px;bottom:18px;font-size:12px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+.cfg-dims{position:absolute;right:20px;top:18px;padding:10px 14px;border-radius:14px;font-size:13px}
+.cfg-panel{border-radius:calc(var(--r) + 8px);background:var(--paper);padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;gap:24px;box-shadow:inset 0 0 0 1px var(--line2)}
+.opt h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ink2);display:flex;justify-content:space-between;margin-bottom:12px}
+.opt h4 span{letter-spacing:0;text-transform:none;color:var(--ink);font-weight:400}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{padding:10px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;transition:.35s var(--ease)}
+.seg button.on{background:var(--ink);color:var(--bone);box-shadow:none}
+.seg button:hover:not(.on){box-shadow:inset 0 0 0 1px var(--ink)}
+.cfg-sum{margin-top:auto;border-top:1px solid var(--line);padding-top:22px;display:flex;flex-direction:column;gap:14px}
+.cfg-price{display:flex;justify-content:space-between;align-items:baseline}
+.cfg-price b{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,44px);letter-spacing:-.01em}
+.cfg-price small{font-size:13px;color:var(--ink2)}
+.cfg-inst{font-size:13px;color:var(--olive);background:rgba(79,90,65,.09);padding:10px 14px;border-radius:12px}
+@media (max-width:980px){.cfg{grid-template-columns:1fr}.cfg-stage{min-height:420px}}
+
+/* catalog */
+.filters{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:30px;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:10px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;transition:.35s var(--ease)}
+.chip.on{background:var(--ink);color:var(--bone);box-shadow:none}
+.chip sup{font-size:10px;margin-left:3px;opacity:.6}
+.f-r{display:flex;gap:8px;align-items:center}
+.search{height:44px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);border:0;background:transparent;padding:0 18px;width:220px;outline:none}
+.search:focus{box-shadow:inset 0 0 0 1px var(--ink)}
+.sel{height:44px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:transparent;padding:0 16px;outline:none;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,24px);row-gap:clamp(30px,3vw,48px)}
+.card{position:relative;cursor:pointer}
+.card .im{position:relative;aspect-ratio:1/1.1;border-radius:var(--r);background:var(--paper);overflow:hidden}
+.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8%;transition:transform .9s var(--ease),opacity .6s}
+.card:hover .im img{transform:scale(1.06)}
+.card .im .ph{position:absolute;inset:30%;border-radius:var(--arch);background:linear-gradient(90deg,var(--sand),var(--bone),var(--sand));background-size:200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.card .tag{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:999px;font-size:11px;background:var(--ink);color:var(--bone);z-index:2}
+.card .tag.sale{background:var(--clay)}
+.card .qa{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bone);display:grid;place-items:center;transform:scale(.6);opacity:0;transition:.45s var(--ease);z-index:2}
+.card:hover .qa{transform:scale(1);opacity:1}
+.card .qa svg{width:18px;height:18px}
+.card .dots{position:absolute;left:12px;bottom:14px;display:flex;gap:5px;z-index:2}
+.card .dots i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:21px;margin-top:14px;line-height:1.15}
+.card .sub{font-size:13px;color:var(--ink2);margin-top:2px}
+.card .pr{margin-top:8px;font-size:15px;font-weight:500;display:flex;gap:10px;align-items:baseline}
+.card .pr s{color:var(--ink3);font-weight:400;font-size:13px}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--ink2)}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.grid{grid-template-columns:1fr 1fr}.search{width:100%}.f-r{width:100%}.card .qa{opacity:1;transform:scale(.85)}}
+
+/* craft */
+#craft{background:var(--ink);color:var(--bone)}
+#craft .eyebrow{color:rgba(238,232,223,.6)}
+#craft .eyebrow b{color:var(--bone)}
+#craft .lead{color:rgba(238,232,223,.65)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(238,232,223,.18)}
+.step{padding:28px 24px 10px 0;border-right:1px solid rgba(238,232,223,.12);margin-right:24px}
+.step:last-child{border-right:0}
+.step .n{font-family:var(--serif);font-style:italic;color:#D6A26C;font-size:18px}
+.step h3{font-family:var(--serif);font-weight:400;font-size:28px;margin:40px 0 12px}
+.step p{color:rgba(238,232,223,.62);font-size:15px;font-weight:300}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:clamp(60px,8vw,120px)}
+.num b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(48px,6vw,96px);line-height:1;letter-spacing:-.03em}
+.num span{font-size:14px;color:rgba(238,232,223,.6)}
+@media (max-width:900px){.steps,.nums{grid-template-columns:1fr 1fr}.step{border-right:0;margin-right:0;padding-right:10px}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,24px)}
+.sv{border-radius:var(--r);background:var(--paper);padding:30px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 0 1px var(--line2);transition:background .5s var(--ease),color .5s}
+.sv:hover{background:var(--ink);color:var(--bone)}
+.sv:hover p{color:rgba(238,232,223,.65)}
+.sv .ic{width:52px;height:52px;border-radius:var(--arch);background:var(--sand);display:grid;place-items:center;transition:background .5s}
+.sv:hover .ic{background:var(--oak)}
+.sv .ic svg{width:24px;height:24px}
+.sv h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:26px 0 8px}
+.sv p{color:var(--ink2);font-size:15px;transition:color .5s}
+.sv.wide{grid-column:span 2;background:var(--olive);color:var(--bone)}
+.sv.wide p{color:rgba(238,232,223,.75)}
+.sv.wide .ic{background:rgba(238,232,223,.15)}
+.calc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.calc input[type=range]{flex:1;min-width:180px;accent-color:var(--bone)}
+.calc output{font-family:var(--serif);font-size:30px}
+@media (max-width:900px){.svc{grid-template-columns:1fr}.sv.wide{grid-column:auto}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,24px)}
+.rv{padding:30px;border-top:1px solid var(--ink)}
+.rv q{display:block;font-family:var(--serif);font-size:clamp(20px,1.6vw,25px);line-height:1.35;quotes:"«" "»"}
+.rv .who{margin-top:24px;display:flex;align-items:center;gap:12px;font-size:14px}
+.rv .who i{width:40px;height:40px;border-radius:var(--arch);background:var(--sand);display:grid;place-items:center;font-style:normal;font-family:var(--serif)}
+.rv .who small{display:block;color:var(--ink2)}
+@media (max-width:900px){.revs{grid-template-columns:1fr}}
+
+/* showroom */
+.show{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
+.show-card{border-radius:calc(var(--r) + 8px);background:var(--clay);color:var(--bone);padding:clamp(26px,3.4vw,54px);display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
+.show-card::after{content:"";position:absolute;right:-60px;bottom:-60px;width:260px;height:340px;border-radius:var(--arch);border:1px solid rgba(238,232,223,.25)}
+.show-card .h3{font-size:clamp(32px,3.6vw,56px)}
+.show-card dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:15px}
+.show-card dt{color:rgba(238,232,223,.7)}
+.form{border-radius:calc(var(--r) + 8px);background:var(--paper);padding:clamp(26px,3.4vw,54px);display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 0 0 1px var(--line2)}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.fld input,.fld select,.fld textarea{height:52px;border:0;border-bottom:1px solid var(--line);background:transparent;outline:none;font-size:16px;padding:0 2px;border-radius:0;transition:border-color .3s}
+.fld textarea{height:80px;padding-top:10px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--ink)}
+.fld.err input{border-color:var(--clay)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{font-size:12px;color:var(--ink3)}
+@media (max-width:900px){.show{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+
+/* faq */
+.faq{border-top:1px solid var(--line)}
+.qa-i{border-bottom:1px solid var(--line)}
+.qa-i button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:20px;padding:26px 0;font-family:var(--serif);font-size:clamp(20px,1.8vw,28px)}
+.qa-i button i{width:34px;height:34px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);position:relative;transition:transform .5s var(--ease)}
+.qa-i button i::before,.qa-i button i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1px;background:var(--ink);transform:translate(-50%,-50%)}
+.qa-i button i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.qa-i.open button i{transform:rotate(45deg)}
+.qa-i .a{height:0;overflow:hidden}
+.qa-i .a p{padding:0 0 26px;color:var(--ink2);max-width:70ch}
+
+/* footer */
+footer{background:var(--ink);color:var(--bone);padding-top:clamp(70px,9vw,130px);overflow:hidden}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+.ft h5{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,232,223,.5);font-weight:500;margin-bottom:16px}
+.ft a,.ft p{display:block;font-size:15px;color:rgba(238,232,223,.85);margin-bottom:8px}
+.ft a:hover{color:#D6A26C}
+.ft .h3 em{color:#D6A26C}
+.bigword{font-family:var(--serif);font-size:22vw;line-height:.78;letter-spacing:-.04em;margin-top:60px;white-space:nowrap;text-align:center;color:var(--bone)}
+.bigword span{display:inline-block}
+.fbot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:rgba(238,232,223,.45);padding:22px 0 28px;border-top:1px solid rgba(238,232,223,.12)}
+@media (max-width:900px){.ft{grid-template-columns:1fr 1fr}.ft > div:first-child{grid-column:1/-1}}
+
+/* drawer + modal */
+.veil{position:fixed;inset:0;z-index:80;background:rgba(20,18,15,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:85;top:12px;right:12px;bottom:12px;width:min(480px,calc(100vw - 24px));border-radius:calc(var(--r) + 6px);display:flex;flex-direction:column;transform:translateX(calc(100% + 30px));transition:transform .7s var(--ease);background:rgba(247,243,237,.86)}
+.drawer.on{transform:none}
+.dr-h{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dr-h h3{font-family:var(--serif);font-weight:400;font-size:28px}
+.x{width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.x:hover{transform:rotate(90deg)}
+.x svg{width:14px;height:14px}
+.dr-b{flex:1;overflow:auto;padding:8px 24px}
+.ci{display:grid;grid-template-columns:84px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line2);align-items:center}
+.ci .im{width:84px;height:84px;border-radius:16px;background:var(--bone);overflow:hidden}
+.ci .im img{width:100%;height:100%;object-fit:contain;padding:6px}
+.ci h4{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.15}
+.ci small{display:block;color:var(--ink2);font-size:12px;margin-top:2px}
+.qty{display:inline-flex;align-items:center;gap:4px;margin-top:8px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);padding:2px}
+.qty button{width:26px;height:26px;border-radius:50%}
+.qty button:hover{background:var(--sand)}
+.qty span{min-width:18px;text-align:center;font-size:13px}
+.ci .p{text-align:right;font-size:14px;font-weight:500;white-space:nowrap}
+.ci .rm{display:block;margin-top:8px;margin-left:auto;font-size:12px;color:var(--ink3)}
+.dr-f{padding:18px 24px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.ln{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2)}
+.ln.tot{color:var(--ink);font-size:18px;font-weight:500}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--ink)}
+.dr-empty{text-align:center;padding:60px 10px;color:var(--ink2)}
+.dr-empty .arch{width:90px;height:120px;border-radius:var(--arch);border:1px solid var(--line);margin:0 auto 18px}
+.co{display:none;flex-direction:column;gap:12px}
+.drawer.checkout .co{display:flex}
+.drawer.checkout .dr-list{display:none}
+.pay{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.pay label{cursor:pointer}
+.pay input{display:none}
+.pay span{display:block;text-align:center;padding:10px 4px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;transition:.3s}
+.pay input:checked + span{background:var(--ink);color:var(--bone);box-shadow:none}
+.done{display:none;text-align:center;padding:30px 10px;flex-direction:column;align-items:center;gap:12px}
+.drawer.ok .done{display:flex}
+.drawer.ok .dr-list,.drawer.ok .co,.drawer.ok .dr-f{display:none}
+#okAnim{width:120px;height:120px}
+
+.modal{position:fixed;z-index:86;left:50%;top:50%;width:min(1180px,calc(100vw - 24px));max-height:calc(100svh - 24px);border-radius:calc(var(--r) + 8px);background:var(--paper);display:grid;grid-template-columns:1.25fr 1fr;overflow:hidden;opacity:0;pointer-events:none;transform:translate(-50%,-46%) scale(.98);transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.m-stage{position:relative;min-height:560px;background:radial-gradient(90% 80% at 50% 35%,#F7F2EA 0%,#E4D9CA 100%)}
+#qvCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.m-stage .hint{position:absolute;left:18px;bottom:16px;font-size:12px;color:var(--ink2)}
+.m-info{padding:clamp(22px,3vw,40px);overflow:auto;display:flex;flex-direction:column;gap:18px}
+.m-info .x{position:absolute;right:16px;top:16px;background:var(--paper);z-index:3}
+.m-info h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.4vw,52px);line-height:1}
+.m-info .sub{color:var(--ink2);font-size:14px}
+.m-info .pr{font-size:24px;font-weight:500;display:flex;gap:12px;align-items:baseline}
+.m-info .pr s{font-size:15px;color:var(--ink3);font-weight:400}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.specs dt{color:var(--ink2)}
+@media (max-width:900px){.modal{grid-template-columns:1fr;overflow:auto}.m-stage{min-height:330px}}
+
+.toast{position:fixed;z-index:120;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 60px));padding:14px 22px;border-radius:999px;background:var(--ink);color:var(--bone);font-size:14px;transition:transform .6s var(--ease);max-width:calc(100vw - 30px);text-align:center}
+.toast.on{transform:translate(-50%,0)}
+
+
+@media (max-width:900px){.sec-head{grid-template-columns:1fr;gap:18px}.sec-head .lead{justify-self:start}}
+@media (max-width:560px){
+  .hdr{padding:0 6px 0 16px;height:58px;top:10px}
+  .logo{gap:8px;letter-spacing:.14em;font-size:14px}
+  .hdr-r{gap:5px}
+  .lang button{padding:6px 8px}
+  .cart-btn{height:42px;padding:0 12px;gap:6px}
+  .burger{width:42px;height:42px}
+  .hero-copy h1{font-size:40px;margin:14px 0 16px}
+  .hero-copy .lead{font-size:15px}
+  .hero-copy .cta .btn{height:50px;padding:0 22px}
+  .story-copy p{display:none}
+  .room .meta{flex-direction:column;gap:2px}
+  .mnav a{font-size:34px}
+  .slab b{font-size:12px}
+}
+@media (max-width:900px){
+  #hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(238,232,223,0),rgba(238,232,223,.86) 38%,rgba(238,232,223,.96))}
+}
+.slab.flip{flex-direction:row-reverse}
+.slab.m i,.slab.m .ln{display:none}
+/* reveal helpers */
+.split-line{overflow:hidden}
+.rv-up{opacity:0;transform:translateY(40px)}
+.no-js .rv-up{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="ld-arch"><div class="ld-fill"></div></div>
+  <div class="ld-num">0</div>
+  <div class="ld-word">TOKCHA · ТОКЧА</div>
+</div>
+<div class="grain"></div>
+<div class="cursor"><span data-i18n="cur_view">Смотреть</span></div>
+
+<header class="hdr glass" id="hdr">
+  <a href="#hero" class="logo" aria-label="TOKCHA">
+    <svg viewBox="0 0 22 28" fill="none"><path d="M1 27V11a10 10 0 0 1 20 0v16" stroke="currentColor" stroke-width="1.6"/><path d="M6 27V12.5a5 5 0 0 1 10 0V27" stroke="#A8743F" stroke-width="1.6"/></svg>
+    <span data-i18n="brand">ТОКЧА</span>
+  </a>
+  <nav class="nav">
+    <a href="#catalog" data-i18n="nav_cat">Каталог</a>
+    <a href="#config" data-i18n="nav_cfg">Конфигуратор</a>
+    <a href="#rooms" data-i18n="nav_rooms">Комнаты</a>
+    <a href="#services" data-i18n="nav_svc">Доставка и рассрочка</a>
+    <a href="#showroom" data-i18n="nav_show">Шоурум</a>
+  </nav>
+  <div class="hdr-r">
+    <div class="lang"><button data-lang="ru" class="on">RU</button><button data-lang="uz">UZ</button></div>
+    <button class="cart-btn" id="cartBtn" aria-label="Корзина">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="cnt" id="cartCnt">0</span>
+    </button>
+    <button class="burger" id="burger" aria-label="Меню"><i></i><i></i></button>
+  </div>
+</header>
+<nav class="mnav" id="mnav">
+  <a href="#catalog"><span>01</span><b data-i18n="nav_cat">Каталог</b></a>
+  <a href="#config"><span>02</span><b data-i18n="nav_cfg">Конфигуратор</b></a>
+  <a href="#rooms"><span>03</span><b data-i18n="nav_rooms">Комнаты</b></a>
+  <a href="#services"><span>04</span><b data-i18n="nav_svc">Доставка и рассрочка</b></a>
+  <a href="#showroom"><span>05</span><b data-i18n="nav_show">Шоурум</b></a>
+</nav>
+
+<main>
+<!-- HERO -->
+<section id="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-copy">
+    <p class="eyebrow"><b data-i18n="brand">ТОКЧА</b><span data-i18n="hero_eb">Мебельный дом · Ташкент</span></p>
+    <h1 id="heroTitle" data-i18n-html="hero_h">Мебель, <em>в&nbsp;которой</em> живут поколения</h1>
+    <p class="lead" data-i18n="hero_lead">Диваны, кровати и столы из массива ореха и дуба. Делаем в собственном цехе под ваш интерьер — и привозим собранными.</p>
+    <div class="cta">
+      <a href="#catalog" class="btn"><span data-i18n="hero_cta1">Смотреть каталог</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#config" class="btn ghost"><span data-i18n="hero_cta2">Собрать свой диван</span></a>
+    </div>
+  </div>
+  <aside class="hero-side glass">
+    <div class="t" data-i18n="hero_side_t">Примерьте ткань</div>
+    <div class="nm">SAMARQAND 3</div>
+    <div class="pr" id="heroPrice">18 900 000 сум</div>
+    <div class="sw-row" id="heroSw"></div>
+  </aside>
+  <div class="hero-bottom">
+    <div class="sc"><i></i><span data-i18n="scroll">Листайте</span></div>
+    <div class="hide-m" data-i18n="hero_b2">Рассрочка 0% · 12 месяцев</div>
+    <div class="hide-m" data-i18n="hero_b3">Гарантия на каркас 10 лет</div>
+    <div data-i18n="hero_b4">Доставка по Ташкенту бесплатно</div>
+  </div>
+</section>
+
+<div class="marq"><div class="marq-in" id="marq"></div></div>
+
+<!-- STORY: exploded armchair -->
+<section id="story">
+  <canvas id="storyCanvas"></canvas>
+  <div class="story-copy">
+    <p class="eyebrow"><span class="idx">(01)</span><b data-i18n="st_eb">Внутри кресла</b></p>
+    <h2 data-i18n-html="st_h">Красота, которую <em>не&nbsp;видно</em></h2>
+    <p data-i18n="st_p">Листайте — и кресло OQ TOSH разберётся на части. Каждый слой мы делаем сами, поэтому даём 10 лет гарантии на каркас.</p>
+  </div>
+  <div class="story-labels" id="storyLabels"></div>
+  <div class="story-prog"><span data-i18n="st_layers">Слои</span><div class="bar"><i id="storyBar"></i></div><span id="storyN">0/6</span></div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms" class="sec wrap">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow"><span class="idx">(02)</span><b data-i18n="rooms_eb">Комнаты</b></p>
+      <h2 class="h2 sp" data-i18n-html="rooms_h">Для каждой <em>комнаты</em></h2>
+    </div>
+    <p class="lead" data-i18n="rooms_lead">Выберите комнату — покажем всё, что для неё есть в каталоге.</p>
+  </div>
+  <div class="rooms" id="roomsGrid"></div>
+</section>
+
+<!-- HORIZONTAL COLLECTION -->
+<section id="collection">
+  <div class="sec wrap" style="padding-bottom:40px">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><span class="idx">(03)</span><b data-i18n="col_eb">Коллекция 2027</b></p>
+        <h2 class="h2 sp" data-i18n-html="col_h">Новые <em>вещи</em> сезона</h2>
+      </div>
+      <p class="lead" data-i18n="col_lead">Вдохновлены резьбой по ганчу, ферганским орехом и уютом махалли.</p>
+    </div>
+  </div>
+  <div class="hz-scroller"><div class="hz" id="hz"></div></div>
+  <div style="height:clamp(60px,8vw,120px)"></div>
+</section>
+
+<!-- CONFIGURATOR -->
+<section id="config" class="sec wrap">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow"><span class="idx">(04)</span><b data-i18n="cfg_eb">3D-конфигуратор</b></p>
+      <h2 class="h2 sp" data-i18n-html="cfg_h">Соберите <em>свой</em> диван</h2>
+    </div>
+    <p class="lead" data-i18n="cfg_lead">Модель, ткань, ножки и глубина — цена считается сразу. Крутите диван мышкой или пальцем.</p>
+  </div>
+  <div class="cfg">
+    <div class="cfg-stage">
+      <canvas id="cfgCanvas"></canvas>
+      <div class="cfg-dims glass" id="cfgDims">230 × 95 × 82 см</div>
+      <div class="cfg-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span data-i18n="cfg_hint">Потяните, чтобы повернуть</span></div>
+    </div>
+    <div class="cfg-panel">
+      <div class="opt"><h4><b data-i18n="cfg_model">Модель</b><span id="oModel"></span></h4><div class="seg" id="segModel"></div></div>
+      <div class="opt"><h4><b data-i18n="cfg_fabric">Обивка</b><span id="oFabric"></span></h4><div class="sw-row" id="segFabric"></div></div>
+      <div class="opt"><h4><b data-i18n="cfg_legs">Ножки</b><span id="oLegs"></span></h4><div class="seg" id="segLegs"></div></div>
+      <div class="opt"><h4><b data-i18n="cfg_depth">Глубина посадки</b><span id="oDepth"></span></h4><div class="seg" id="segDepth"></div></div>
+      <div class="cfg-sum">
+        <div class="cfg-price"><small data-i18n="cfg_total">Итого</small><b id="cfgPrice">0</b></div>
+        <div class="cfg-inst" id="cfgInst"></div>
+        <button class="btn full" id="cfgAdd"><span data-i18n="add_cart">В корзину</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="note" data-i18n="cfg_note">Срок изготовления 21–30 дней. Перед запуском дизайнер пришлёт образцы ткани.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog" class="sec wrap">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow"><span class="idx">(05)</span><b data-i18n="cat_eb">Каталог</b></p>
+      <h2 class="h2 sp" data-i18n-html="cat_h">Вся <em>мебель</em></h2>
+    </div>
+    <p class="lead" data-i18n="cat_lead">Нажмите на вещь — откроется 3D-просмотр, размеры и варианты цвета.</p>
+  </div>
+  <div class="filters">
+    <div class="chips" id="chips"></div>
+    <div class="f-r">
+      <input class="search" id="search" type="search" data-i18n-ph="search" placeholder="Поиск">
+      <select class="sel" id="sort">
+        <option value="pop" data-i18n="s_pop">Популярные</option>
+        <option value="asc" data-i18n="s_asc">Сначала дешевле</option>
+        <option value="desc" data-i18n="s_desc">Сначала дороже</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- CRAFT -->
+<section id="craft" class="sec wrap">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow"><span class="idx">(06)</span><b data-i18n="cr_eb">Как мы работаем</b></p>
+      <h2 class="h2 sp" data-i18n-html="cr_h">От эскиза до <em>новоселья</em></h2>
+    </div>
+    <p class="lead" data-i18n="cr_lead">Собственный цех в Ташкенте: сушим древесину, шьём чехлы и проверяем каждую вещь перед отправкой.</p>
+  </div>
+  <div class="steps" id="steps"></div>
+  <div class="nums">
+    <div class="num"><b data-count="12">0</b><span data-i18n="n1">лет делаем мебель</span></div>
+    <div class="num"><b data-count="4800">0</b><span data-i18n="n2">квартир и домов обставлено</span></div>
+    <div class="num"><b data-count="140">0</b><span data-i18n="n3">тканей и кож в шоуруме</span></div>
+    <div class="num"><b data-count="10">0</b><span data-i18n="n4">лет гарантии на каркас</span></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="sec wrap">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow"><span class="idx">(07)</span><b data-i18n="sv_eb">Сервис</b></p>
+      <h2 class="h2 sp" data-i18n-html="sv_h">Всё <em>под ключ</em></h2>
+    </div>
+    <p class="lead" data-i18n="sv_lead">Вы выбираете — остальное делаем мы: замер, доставка, сборка и вынос упаковки.</p>
+  </div>
+  <div class="svc" id="svc"></div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="sec wrap">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow"><span class="idx">(08)</span><b data-i18n="rv_eb">Отзывы</b></p>
+      <h2 class="h2 sp" data-i18n-html="rv_h">Дома у <em>клиентов</em></h2>
+    </div>
+  </div>
+  <div class="revs" id="revs"></div>
+</section>
+
+<!-- SHOWROOM -->
+<section id="showroom" class="sec wrap">
+  <div class="show">
+    <div class="show-card">
+      <p class="eyebrow" style="color:rgba(238,232,223,.7)"><span class="idx" style="color:#F0D3B0">(09)</span><b style="color:var(--bone)" data-i18n="sh_eb">Шоурум</b></p>
+      <h2 class="h3" data-i18n-html="sh_h">Посидите на диване <em>до&nbsp;покупки</em></h2>
+      <dl>
+        <dt data-i18n="sh_addr_t">Адрес</dt><dd id="shAddr"></dd>
+        <dt data-i18n="sh_hours_t">Часы</dt><dd id="shHours"></dd>
+        <dt data-i18n="sh_phone_t">Телефон</dt><dd><a id="shPhone" href="#"></a></dd>
+        <dt>Telegram</dt><dd><a id="shTg" href="#" target="_blank" rel="noopener"></a></dd>
+      </dl>
+      <div><a class="btn light" id="shMap" href="#" target="_blank" rel="noopener"><span data-i18n="sh_map">Открыть на карте</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+    <form class="form" id="visitForm" novalidate>
+      <h3 class="h3" data-i18n-html="vf_h">Дизайнер приедет <em>бесплатно</em></h3>
+      <p class="note" style="font-size:14px" data-i18n="vf_p">Сделает замеры, привезёт образцы тканей и подберёт мебель под ваш интерьер.</p>
+      <div class="row2">
+        <div class="fld"><label data-i18n="f_name">Имя</label><input name="name" autocomplete="name" required></div>
+        <div class="fld"><label data-i18n="f_phone">Телефон</label><input name="phone" type="tel" autocomplete="tel" placeholder="+998" required></div>
+      </div>
+      <div class="fld"><label data-i18n="f_what">Что интересует</label>
+        <select name="what">
+          <option data-i18n="vf_o1">Визит дизайнера на дом</option>
+          <option data-i18n="vf_o2">Визит в шоурум</option>
+          <option data-i18n="vf_o3">Мебель на заказ по размерам</option>
+          <option data-i18n="vf_o4">Обставить квартиру целиком</option>
+        </select>
+      </div>
+      <div class="fld"><label data-i18n="f_comment">Комментарий</label><textarea name="comment"></textarea></div>
+      <button class="btn full" type="submit"><span data-i18n="vf_btn">Оставить заявку</span></button>
+      <p class="note" data-i18n="vf_note">Перезвоним в течение 15 минут в рабочее время.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec wrap">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow"><span class="idx">(10)</span><b data-i18n="fq_eb">Вопросы</b></p>
+      <h2 class="h2 sp" data-i18n-html="fq_h">Частые <em>вопросы</em></h2>
+    </div>
+  </div>
+  <div class="faq" id="faqList"></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <h3 class="h3" data-i18n-html="ft_h">Дом начинается <em>с&nbsp;мебели</em></h3>
+        <p style="margin-top:18px;max-width:40ch;color:rgba(238,232,223,.6)" data-i18n="ft_p">TOKCHA — авторская мебель, сделанная в Ташкенте.</p>
+      </div>
+      <div><h5 data-i18n="nav_cat">Каталог</h5><a href="#catalog" data-room="living" data-i18n="r_living">Гостиная</a><a href="#catalog" data-room="bedroom" data-i18n="r_bedroom">Спальня</a><a href="#catalog" data-room="dining" data-i18n="r_dining">Столовая</a><a href="#catalog" data-room="office" data-i18n="r_office">Кабинет</a></div>
+      <div><h5 data-i18n="ft_buy">Покупателям</h5><a href="#config" data-i18n="nav_cfg">Конфигуратор</a><a href="#services" data-i18n="nav_svc">Доставка и рассрочка</a><a href="#faq" data-i18n="fq_eb">Вопросы</a></div>
+      <div><h5 data-i18n="ft_contacts">Контакты</h5><a id="ftPhone" href="#"></a><a id="ftTg" href="#" target="_blank" rel="noopener">Telegram</a><a id="ftIg" href="#" target="_blank" rel="noopener">Instagram</a><p id="ftAddr"></p></div>
+    </div>
+    <div class="bigword" id="bigword" data-i18n="brand">ТОКЧА</div>
+    <div class="fbot"><span>© <span id="yr"></span> <span data-i18n="brand">ТОКЧА</span>. <span data-i18n="ft_rights">Все права защищены.</span></span><span data-i18n="ft_demo">Цены указаны в сумах, включая НДС.</span></div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="veil" id="veil"></div>
+<aside class="drawer glass" id="drawer" aria-label="Корзина" data-lenis-prevent>
+  <div class="dr-h"><h3 id="drTitle" data-i18n="cart">Корзина</h3><button class="x" data-close aria-label="Закрыть"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.4"><path d="M1 1l12 12M13 1L1 13"/></svg></button></div>
+  <div class="dr-b">
+    <div class="dr-list" id="drList"></div>
+    <form class="co" id="coForm" novalidate>
+      <button type="button" class="link" id="coBack" style="align-self:flex-start;margin:10px 0">← <span data-i18n="back">Назад к корзине</span></button>
+      <div class="fld"><label data-i18n="f_name">Имя</label><input name="name" autocomplete="name" required></div>
+      <div class="fld"><label data-i18n="f_phone">Телефон</label><input name="phone" type="tel" autocomplete="tel" placeholder="+998" required></div>
+      <div class="fld"><label data-i18n="f_addr">Адрес доставки</label><input name="addr" autocomplete="street-address"></div>
+      <div class="fld"><label data-i18n="f_pay">Оплата</label>
+        <div class="pay">
+          <label><input type="radio" name="pay" value="inst" checked><span data-i18n="p_inst">Рассрочка 0%</span></label>
+          <label><input type="radio" name="pay" value="card"><span>Uzcard / Humo</span></label>
+          <label><input type="radio" name="pay" value="cash"><span data-i18n="p_cash">Наличные</span></label>
+        </div>
+      </div>
+      <div class="fld"><label data-i18n="f_comment">Комментарий</label><textarea name="comment"></textarea></div>
+    </form>
+    <div class="done">
+      <div id="okAnim"></div>
+      <h3 class="h3" data-i18n="ok_h">Заказ принят</h3>
+      <p class="note" style="font-size:14px;max-width:34ch" id="okText"></p>
+      <a class="btn sm" id="okTg" href="#" target="_blank" rel="noopener"><span data-i18n="ok_tg">Открыть Telegram</span></a>
+    </div>
+  </div>
+  <div class="dr-f" id="drFoot">
+    <div class="ln"><span data-i18n="subtotal">Товары</span><span id="sSub">0</span></div>
+    <label class="chk"><input type="checkbox" id="asm" checked><span data-i18n="asm">Сборка мастером (+3%)</span><span style="margin-left:auto" id="sAsm"></span></label>
+    <div class="ln"><span data-i18n="delivery">Доставка по Ташкенту</span><span id="sDel"></span></div>
+    <div class="ln tot"><span data-i18n="total">Итого</span><span id="sTot">0</span></div>
+    <div class="ln" style="color:var(--olive)"><span data-i18n="inst12">В рассрочку на 12 мес</span><span id="sInst"></span></div>
+    <button class="btn full" id="coBtn"><span data-i18n="checkout">Оформить заказ</span></button>
+  </div>
+</aside>
+
+<!-- QUICK VIEW -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" data-lenis-prevent>
+  <div class="m-stage"><canvas id="qvCanvas"></canvas><div class="hint" data-i18n="cfg_hint">Потяните, чтобы повернуть</div></div>
+  <div class="m-info" id="mInfo"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+/* =========================================================
+   3D: материалы, процедурная мебель (всё строится кодом),
+   сцены: герой, разборка кресла, конфигуратор, 3D-просмотр, превью
+   ========================================================= */
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const isMobile = matchMedia('(max-width:900px)').matches;
+const DPR = Math.min(devicePixelRatio || 1, isMobile ? 1.6 : 2);
+
+/* ---------- seeded random ---------- */
+function rng(seed){ return ()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+/* ---------- textures ---------- */
+function canvasTex(w,h,draw,{srgb=true,rep=[1,1]}={}){
+  const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=8;
+  t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.repeat.set(rep[0],rep[1]); return t;
+}
+function woodTex(base,dark,seed=3){
+  return canvasTex(512,512,(g,w,h)=>{
+    g.fillStyle=base; g.fillRect(0,0,w,h); const r=rng(seed);
+    for(let i=0;i<170;i++){ const x0=r()*w; g.strokeStyle=dark; g.globalAlpha=.04+r()*.16; g.lineWidth=.4+r()*2.4;
+      g.beginPath(); for(let y=0;y<=h;y+=8){ const x=x0+Math.sin(y*.011+i)*9+Math.sin(y*.047+i*3)*2.5; y?g.lineTo(x,y):g.moveTo(x,y); } g.stroke(); }
+    g.globalAlpha=.08; for(let i=0;i<5;i++){ const x=r()*w,y=r()*h; g.beginPath(); g.ellipse(x,y,6+r()*8,18+r()*20,0,0,7); g.fillStyle=dark; g.fill(); }
+    g.globalAlpha=1;
+  });
+}
+function noiseTex(kind){
+  return canvasTex(256,256,(g,w,h)=>{
+    const r=rng(kind.length*17); g.fillStyle='#808080'; g.fillRect(0,0,w,h);
+    if(kind==='boucle'){ for(let i=0;i<2600;i++){ const v=r()>.5?255:0; g.fillStyle=`rgba(${v},${v},${v},${.12+r()*.25})`; g.beginPath(); g.arc(r()*w,r()*h,1+r()*3.2,0,7); g.fill(); } }
+    else if(kind==='linen'){ for(let y=0;y<h;y+=2){ g.fillStyle=`rgba(0,0,0,${r()*.18})`; g.fillRect(0,y,w,1); } for(let x=0;x<w;x+=2){ g.fillStyle=`rgba(255,255,255,${r()*.16})`; g.fillRect(x,0,1,h); } }
+    else if(kind==='velvet'){ for(let i=0;i<900;i++){ g.fillStyle=`rgba(0,0,0,${r()*.06})`; g.fillRect(r()*w,r()*h,2+r()*20,1); } }
+    else if(kind==='leather'){ for(let i=0;i<1800;i++){ g.strokeStyle=`rgba(0,0,0,${.05+r()*.12})`; g.lineWidth=.6; g.beginPath(); const x=r()*w,y=r()*h; g.moveTo(x,y); g.lineTo(x+(r()-.5)*7,y+(r()-.5)*7); g.stroke(); } }
+    else if(kind==='foam'){ for(let i=0;i<3000;i++){ g.fillStyle=`rgba(0,0,0,${.1+r()*.3})`; g.beginPath(); g.arc(r()*w,r()*h,.6+r()*1.8,0,7); g.fill(); } }
+  },{srgb:false,rep:[3,3]});
+}
+function travTex(){
+  return canvasTex(512,512,(g,w,h)=>{
+    g.fillStyle='#E4D8C4'; g.fillRect(0,0,w,h); const r=rng(11);
+    for(let i=0;i<60;i++){ const y=r()*h; g.fillStyle=`rgba(${150+r()*40|0},${125+r()*30|0},${95+r()*20|0},${.05+r()*.12})`; g.fillRect(0,y,w,1+r()*7); }
+    for(let i=0;i<220;i++){ g.fillStyle=`rgba(120,96,70,${.08+r()*.18})`; g.beginPath(); g.ellipse(r()*w,r()*h,1+r()*5,.6+r()*1.4,0,0,7); g.fill(); }
+  });
+}
+
+/* ---------- palettes ---------- */
+export const FABRICS = {
+  milk:     { ru:'Букле молочный',   uz:'Buklé sutrang',    color:'#E8E1D5', kind:'boucle', k:1 },
+  sand:     { ru:'Лён песочный',     uz:"Zig'ir qumrang",   color:'#CBB596', kind:'linen',  k:1 },
+  olive:    { ru:'Бархат олива',     uz:'Baxmal zaytun',    color:'#6A7350', kind:'velvet', k:1.08 },
+  clay:     { ru:'Велюр терракота',  uz:'Velyur terrakota', color:'#B0603F', kind:'velvet', k:1.08 },
+  indigo:   { ru:'Бархат индиго',    uz:'Baxmal indigo',    color:'#323D58', kind:'velvet', k:1.08 },
+  graphite: { ru:'Букле графит',     uz:'Buklé grafit',     color:'#5A5652', kind:'boucle', k:1 },
+  cognac:   { ru:'Кожа коньяк',      uz:'Charm konyak',     color:'#8A4F2A', kind:'leather',k:1.35 },
+};
+export const WOODS = {
+  walnut: { ru:'Американский орех', uz:"Amerika yong'og'i", color:'#6E472B', dark:'#2C1A0E' },
+  oak:    { ru:'Дуб натуральный',   uz:'Tabiiy eman',       color:'#C59D6C', dark:'#7B5532' },
+  black:  { ru:'Ясень чёрный',      uz:'Qora shumtol',      color:'#2B2724', dark:'#0E0C0B' },
+  beech:  { ru:'Бук',               uz:'Qora qayin',        color:'#D9BA8E', dark:'#9C7A50' },
+};
+export const LEGS = {
+  walnut:{ ru:'Орех', uz:"Yong'oq", add:0 },
+  oak:   { ru:'Дуб',  uz:'Eman',   add:0 },
+  black: { ru:'Чёрный металл', uz:'Qora metall', add:300000 },
+  brass: { ru:'Латунь', uz:'Latun', add:600000 },
+};
+
+/* ---------- materials (cached) ---------- */
+const TEX = {};
+const MC = new Map();
+function tex(name){ if(!TEX[name]) TEX[name] = name==='trav'?travTex():noiseTex(name); return TEX[name]; }
+export function fabricMat(key, own=false){
+  const id='f:'+key; if(!own && MC.has(id)) return MC.get(id);
+  const f=FABRICS[key]||FABRICS.milk; const c=new THREE.Color(f.color); let m;
+  if(f.kind==='leather') m=new THREE.MeshPhysicalMaterial({color:c,roughness:.42,clearcoat:.35,clearcoatRoughness:.45,bumpMap:tex('leather'),bumpScale:.5});
+  else m=new THREE.MeshPhysicalMaterial({color:c,roughness:f.kind==='velvet'?.72:.95,sheen:1,sheenRoughness:f.kind==='velvet'?.32:.8,
+    sheenColor:c.clone().lerp(new THREE.Color('#ffffff'),f.kind==='velvet'?.45:.25),bumpMap:tex(f.kind),bumpScale:f.kind==='boucle'?2.2:.7});
+  if(!own) MC.set(id,m); return m;
+}
+export function setFabric(m,key){ // для «живой» смены ткани (герой, конфигуратор)
+  const f=FABRICS[key]; const c=new THREE.Color(f.color);
+  const leather=f.kind==='leather';
+  m.roughness = leather?.42:(f.kind==='velvet'?.72:.95);
+  m.sheen = leather?0:1; m.sheenRoughness=f.kind==='velvet'?.32:.8;
+  m.sheenColor = c.clone().lerp(new THREE.Color('#ffffff'),f.kind==='velvet'?.45:.25);
+  m.clearcoat = leather?.35:0; m.clearcoatRoughness=.45;
+  m.bumpMap = tex(f.kind); m.bumpScale = f.kind==='boucle'?2.2:(leather?.5:.7);
+  m.needsUpdate=true; return c;
+}
+export function woodMat(key){
+  const id='w:'+key; if(MC.has(id)) return MC.get(id);
+  const w=WOODS[key]||WOODS.oak;
+  const m=new THREE.MeshPhysicalMaterial({map:woodTex(w.color,w.dark,key.length*5),roughness:.55,clearcoat:.22,clearcoatRoughness:.55});
+  MC.set(id,m); return m;
+}
+function M(id,make){ if(!MC.has(id)) MC.set(id,make()); return MC.get(id); }
+const metalBlack=()=>M('blk',()=>new THREE.MeshStandardMaterial({color:'#1d1b1a',metalness:.75,roughness:.36}));
+const brass=()=>M('brass',()=>new THREE.MeshStandardMaterial({color:'#C09A5E',metalness:1,roughness:.26}));
+const steel=()=>M('steel',()=>new THREE.MeshStandardMaterial({color:'#9a9a98',metalness:1,roughness:.3}));
+const trav=()=>M('trav',()=>new THREE.MeshPhysicalMaterial({map:tex('trav'),roughness:.6,clearcoat:.1}));
+const ceramic=(c)=>M('cer'+c,()=>new THREE.MeshPhysicalMaterial({color:c,roughness:.45,clearcoat:.4}));
+const paper=(c)=>M('pap'+c,()=>new THREE.MeshStandardMaterial({color:c,roughness:.85}));
+const foamMat=()=>M('foam',()=>new THREE.MeshStandardMaterial({color:'#E7CF79',roughness:1,bumpMap:tex('foam'),bumpScale:2}));
+const shadeMat=()=>M('shade',()=>new THREE.MeshStandardMaterial({color:'#EFE6D6',roughness:.9,side:THREE.DoubleSide,emissive:'#FFD9A0',emissiveIntensity:.35}));
+function legMat(k){ return k==='black'?metalBlack():k==='brass'?brass():woodMat(k); }
+function topMat(k){ return k==='trav'?trav():woodMat(k); }
+
+/* ---------- geometry helpers ---------- */
+const RB=(w,h,d,r=.03,s=4)=>new RoundedBoxGeometry(w,h,d,s,Math.max(.001,Math.min(r,w/2-.001,h/2-.001,d/2-.001)));
+function mesh(geo,mat,x=0,y=0,z=0,parent){ const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; if(parent) parent.add(m); return m; }
+function leg(style,h,x,z,parent,splay=0){
+  const m=style==='black'||style==='brass'
+    ? mesh(new THREE.CylinderGeometry(.013,.013,h,16),legMat(style),x,h/2,z,parent)
+    : mesh(new THREE.CylinderGeometry(.024,.016,h,20),legMat(style),x,h/2,z,parent);
+  if(splay){ m.rotation.z = -Math.sign(x)*splay; m.rotation.x = Math.sign(z)*splay; }
+  return m;
+}
+function fluted(rt,rb,h,n=24,depth=.04,seg=144){
+  const g=new THREE.CylinderGeometry(rt,rb,h,seg,1,false); const p=g.attributes.position;
+  for(let i=0;i<p.count;i++){ const x=p.getX(i),z=p.getZ(i); const r=Math.hypot(x,z); if(r<1e-4) continue;
+    const a=Math.atan2(x,z); const f=1-depth*(.5+.5*Math.cos(a*n)); p.setX(i,x*f); p.setZ(i,z*f); }
+  g.computeVertexNormals(); return g;
+}
+function lathe(pts,seg=64){ return new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg); }
+function vase(h,color,parent,x,y,z){ const s=h; return mesh(lathe([[0,0],[.05*s,0],[.09*s,.15*s],[.1*s,.45*s],[.06*s,.8*s],[.045*s,.95*s],[.055*s,1*s],[0,1*s]]),ceramic(color),x,y,z,parent); }
+function books(n,parent,x,y,z,seed=1){ const r=rng(seed); const cols=['#B0603F','#E8E1D5','#4F5A41','#2E3A55','#C9A77C','#1d1b1a']; let ox=0;
+  for(let i=0;i<n;i++){ const t=.025+r()*.03, h=.18+r()*.07; mesh(RB(t,h,.16,.004,1),paper(cols[(i+seed)%cols.length]),x+ox,y+h/2,z,parent); ox+=t+.003; } }
+
+/* =================== FURNITURE BUILDERS =================== */
+/* единицы — метры; начало координат — центр на полу */
+export function sofa(o={}){
+  const g=new THREE.Group(); const P={legs:new THREE.Group(),base:new THREE.Group(),arms:new THREE.Group(),back:new THREE.Group(),seat:new THREE.Group(),backc:new THREE.Group(),pillows:new THREE.Group()};
+  Object.values(P).forEach(p=>g.add(p)); g.userData.parts=P;
+  const F=o.mat||fabricMat(o.fabric||'milk'); const seats=o.seats||3, w=o.w||2.3, d=o.d||.95, legsK=o.legs||'walnut';
+  const legH=(legsK==='black'||legsK==='brass')?.16:.12, armW=o.armW||.2, baseH=.2, seatH=.17, ch=o.corner?.75:0;
+  const iw=w-2*armW, cw=iw/seats;
+  mesh(RB(w,baseH,d,.04),F,0,legH+baseH/2,0,P.base);
+  if(o.corner){ mesh(RB(cw+armW,baseH,ch+.1,.04),F,w/2-(cw+armW)/2,legH+baseH/2,d/2+ch/2-.05,P.base); }
+  const armH=.62-legH;
+  for(const s of[-1,1]){ const ad=(o.corner&&s>0)?d+ch:d, az=(o.corner&&s>0)?ch/2:0;
+    mesh(RB(armW,armH,ad,o.armR??.09),F,s*(w/2-armW/2),legH+armH/2,az,P.arms); }
+  mesh(RB(iw+.02,.52,.2,.07),F,0,legH+baseH+.26,-d/2+.1,P.back);
+  const sy=legH+baseH+seatH/2, sd=d-.22, sz=-d/2+.2+sd/2;
+  for(let i=0;i<seats;i++){ const x=-iw/2+cw*(i+.5); const last=o.corner&&i===seats-1;
+    mesh(RB(cw-.012,seatH,last?sd+ch:sd,.065),F,x,sy,last?sz+ch/2:sz,P.seat);
+    const b=mesh(RB(cw-.02,.42,.17,.08),F,x,legH+baseH+seatH+.2,-d/2+.29,P.backc); b.rotation.x=-.17; }
+  const lp=[[-w/2+.07,-d/2+.07],[w/2-.07,-d/2+.07],[-w/2+.07,d/2-.07],[w/2-.07,d/2-.07]];
+  if(o.corner) lp.push([w/2-.07,d/2+ch-.07],[w/2-cw-armW+.07,d/2+ch-.07]);
+  lp.forEach(([x,z])=>leg(legsK,legH,x,z,P.legs));
+  if(o.pillows!==false && seats>1){ const A=fabricMat(o.accent||'clay');
+    for(const s of[-1,1]){ const p=mesh(RB(.44,.44,.13,.08),A,s*(iw/2-.26),sy+seatH/2+.21,-d/2+.42,P.pillows); p.rotation.set(-.28,0,s*.14); } }
+  return g;
+}
+export function armchair(o={}){ return sofa({seats:1,w:.92,d:.9,armW:.19,pillows:false,...o}); }
+
+export function chair(o={}){
+  const g=new THREE.Group(); const W=woodMat(o.wood||'oak');
+  [[-.19,-.19],[.19,-.19],[-.19,.19],[.19,.19]].forEach(([x,z])=>{ const l=mesh(new THREE.CylinderGeometry(.017,.023,.45,16),W,x,.225,z,g); l.rotation.z=-Math.sign(x)*.04; l.rotation.x=Math.sign(z)*.04; });
+  mesh(RB(.46,.035,.46,.01),W,0,.465,0,g);
+  if(o.fabric) mesh(RB(.43,.05,.41,.022),fabricMat(o.fabric),0,.505,.01,g);
+  const sh=new THREE.Shape(); sh.absarc(0,-.1,.33,Math.PI/2-.72,Math.PI/2+.72,false); sh.absarc(0,-.1,.305,Math.PI/2+.72,Math.PI/2-.72,true);
+  const bg=new THREE.ExtrudeGeometry(sh,{depth:.15,bevelEnabled:true,bevelSize:.006,bevelThickness:.006,bevelSegments:2,curveSegments:32}); bg.rotateX(-Math.PI/2);
+  mesh(bg,o.fabric&&o.backFabric?fabricMat(o.fabric):W,0,.67,0,g);
+  [-.2,.2].forEach(x=>mesh(new THREE.CylinderGeometry(.014,.014,.22,12),W,x,.59,-.13,g));
+  return g;
+}
+export function table(o={}){
+  const g=new THREE.Group(); const w=o.w||2, d=o.d||.95; const T=topMat(o.top||'walnut'), L=legMat(o.legsK||o.top||'walnut');
+  mesh(RB(w,.045,d,.014),T,0,.7525,0,g);
+  if(o.legs==='slab'){ [-1,1].forEach(s=>mesh(RB(.07,.73,d-.24,.012),L,s*(w/2-.3),.365,0,g)); mesh(RB(w-.6,.05,.06,.01),L,0,.16,0,g); }
+  else [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>{ const l=mesh(new THREE.CylinderGeometry(.03,.022,.73,18),L,sx*(w/2-.12),.365,sz*(d/2-.1),g); l.rotation.z=-sx*.05; l.rotation.x=sz*.05; });
+  if(o.decor!==false){ vase(.32,'#E8E1D5',g,-.15,.775,0); vase(.2,'#B0603F',g,.08,.775,.05); }
+  return g;
+}
+export function roundTable(o={}){
+  const g=new THREE.Group(); const r=o.r||.6; const T=topMat(o.top||'trav');
+  mesh(new THREE.CylinderGeometry(r,r,.04,96),T,0,.73,0,g);
+  mesh(fluted(.15,.24,.69,20,.06),T,0,.365,0,g);
+  mesh(new THREE.CylinderGeometry(.3,.31,.025,64),T,0,.0125,0,g);
+  if(o.decor!==false) vase(.3,'#4F5A41',g,.1,.75,-.05);
+  return g;
+}
+export function coffeeTable(o={}){
+  const g=new THREE.Group(); const T=topMat(o.top||'trav'), B=topMat(o.base||o.top||'trav');
+  mesh(new THREE.CylinderGeometry(.48,.48,.045,96),T,0,.3775,0,g);
+  mesh(fluted(.3,.3,.355,28,.05),B,0,.1775,0,g);
+  if(o.decor!==false){ books(3,g,-.2,.4,.05,4); vase(.22,'#E8E1D5',g,.14,.4,-.08); }
+  return g;
+}
+export function bed(o={}){
+  const g=new THREE.Group(); const w=o.w||1.8; const F=fabricMat(o.fabric||'sand'); const white=fabricMat('milk');
+  mesh(RB(w-.1,.06,1.95,.01),woodMat('black'),0,.03,0,g);
+  mesh(RB(w+.1,.3,2.1,.05),F,0,.21,0,g);
+  mesh(RB(w+.16,1.12,.12,.05),F,0,.56,-1.08,g);
+  const n=Math.round((w+.16)/.24), sw=(w+.16)/n; for(let i=0;i<n;i++) mesh(RB(sw-.012,1.0,.07,.033),F,-(w+.16)/2+sw*(i+.5),.58,-1.0,g);
+  mesh(RB(w-.04,.22,2.0,.07),white,0,.47,.03,g);
+  const duv=fabricMat(o.duvet||'sand'); mesh(RB(w+.06,.06,1.38,.03),duv,0,.6,.37,g); mesh(RB(w+.07,.08,.3,.035),duv,0,.62,-.25,g);
+  for(const s of[-1,1]){ const p=mesh(RB(w/2-.12,.16,.44,.08),white,s*(w/4),.66,-.78,g); p.rotation.x=-.4; }
+  const acc=mesh(RB(.5,.15,.32,.07),fabricMat(o.accent||'clay'),0,.66,-.6,g); acc.rotation.x=-.3;
+  mesh(RB(w+.1,.03,.45,.014),fabricMat(o.throw||'olive'),0,.645,.78,g);
+  return g;
+}
+export function nightstand(o={}){
+  const g=new THREE.Group(); const W=woodMat(o.wood||'oak');
+  [[-.2,-.15],[.2,-.15],[-.2,.15],[.2,.15]].forEach(([x,z])=>leg(o.wood||'oak',.16,x,z,g));
+  mesh(RB(.52,.44,.42,.015),W,0,.16+.22,0,g);
+  mesh(RB(.48,.004,.005,.001,1),metalBlack(),0,.38,.212,g);
+  [.48,.27].forEach(y=>{ const h=mesh(new THREE.CylinderGeometry(.01,.01,.12,12),brass(),0,y,.225,g); h.rotation.z=Math.PI/2; });
+  if(o.decor!==false){ vase(.2,'#B0603F',g,-.1,.6,0); books(2,g,.05,.6,-.02,2); }
+  return g;
+}
+function flutes(parent,mat,x0,x1,y,h,z,pitch=.04){
+  const n=Math.floor((x1-x0)/pitch); const geo=new THREE.CylinderGeometry(pitch*.48,pitch*.48,h,10,1,false,-Math.PI/2,Math.PI);
+  for(let i=0;i<n;i++){ const m=new THREE.Mesh(geo,mat); m.position.set(x0+pitch*(i+.5),y,z); m.castShadow=false; m.receiveShadow=true; parent.add(m); }
+}
+export function wardrobe(o={}){
+  const g=new THREE.Group(); const W=woodMat(o.wood||'oak');
+  mesh(RB(1.56,.06,.56,.01),woodMat('black'),0,.03,0,g);
+  mesh(RB(1.62,2.16,.6,.015),W,0,.06+1.08,0,g);
+  flutes(g,W,-.79,-.005,1.14,2.04,.3); flutes(g,W,.005,.79,1.14,2.04,.3);
+  [-.04,.04].forEach(x=>mesh(RB(.016,.5,.03,.006),brass(),x,1.2,.33,g));
+  return g;
+}
+export function sideboard(o={}){
+  const g=new THREE.Group(); const W=woodMat(o.wood||'walnut'); const lk=o.legsK||'brass';
+  [[-.86,-.17],[.86,-.17],[-.86,.17],[.86,.17]].forEach(([x,z])=>leg(lk,.2,x,z,g));
+  mesh(RB(1.92,.7,.46,.015),W,0,.2+.35,0,g);
+  flutes(g,W,-.94,.94,.55,.62,.23);
+  mesh(RB(1.96,.03,.48,.008),trav(),0,.915,0,g);
+  [-.48,0,.48].forEach(x=>mesh(RB(.012,.62,.006,.003,1),metalBlack(),x,.55,.245,g));
+  if(o.decor!==false){ vase(.42,'#E8E1D5',g,-.55,.93,0); vase(.26,'#4F5A41',g,-.38,.93,.04); books(4,g,.35,.93,0,7); }
+  return g;
+}
+export function shelf(o={}){
+  const g=new THREE.Group(); const w=o.w||1.1, h=o.h||2.05, cols=o.cols||2, rows=o.rows||3, dp=.36; const W=woodMat(o.wood||'walnut');
+  const sh=new THREE.Shape(); sh.moveTo(-w/2,0); sh.lineTo(w/2,0); sh.lineTo(w/2,h); sh.lineTo(-w/2,h); sh.lineTo(-w/2,0);
+  const m=.05, gap=.04, nw=(w-2*m-(cols-1)*gap)/cols, nh=(h-.12-m-(rows-1)*gap)/rows;
+  const niches=[];
+  for(let c=0;c<cols;c++) for(let r=0;r<rows;r++){
+    const x0=-w/2+m+c*(nw+gap), y0=.12+r*(nh+gap); const hp=new THREE.Path();
+    hp.moveTo(x0,y0); hp.lineTo(x0,y0+nh-nw/2); hp.absarc(x0+nw/2,y0+nh-nw/2,nw/2,Math.PI,0,true); hp.lineTo(x0+nw,y0); hp.lineTo(x0,y0);
+    sh.holes.push(hp); niches.push([x0+nw/2,y0,nw,nh]); }
+  const geo=new THREE.ExtrudeGeometry(sh,{depth:dp,bevelEnabled:false,curveSegments:40}); geo.translate(0,0,-dp/2);
+  mesh(geo,W,0,0,0,g);
+  mesh(RB(w-.02,h-.02,.02,.005,1),woodMat('black'),0,h/2,-dp/2+.01,g);
+  const dec=rng(o.seed||5);
+  niches.forEach(([x,y,nw2,nh2],i)=>{ const t=i%4;
+    if(t===0) books(3+(dec()*3|0),g,x-nw2/2+.05,y,0,i+2);
+    else if(t===1) vase(Math.min(.34,nh2*.55),['#E8E1D5','#B0603F','#4F5A41'][i%3],g,x,y,0);
+    else if(t===2){ vase(.16,'#C9A77C',g,x-.08,y,0); vase(.24,'#E8E1D5',g,x+.07,y,.02); }
+    else mesh(new THREE.SphereGeometry(.07,32,16),ceramic('#1d1b1a'),x,y+.07,0,g);
+  });
+  return g;
+}
+export function lamp(o={}){
+  const g=new THREE.Group(); const k=o.frame||'brass'; const L=legMat(k);
+  if(k==='oak'||k==='walnut'){ for(let i=0;i<3;i++){ const a=i/3*Math.PI*2; const l=mesh(new THREE.CylinderGeometry(.012,.016,1.4,12),L,Math.sin(a)*.12,.69,Math.cos(a)*.12,g); l.rotation.set(Math.cos(a)*-.17,0,Math.sin(a)*.17); } }
+  else { mesh(new THREE.CylinderGeometry(.15,.16,.025,48),L,0,.0125,0,g); mesh(new THREE.CylinderGeometry(.011,.011,1.42,16),L,0,.72,0,g); }
+  mesh(new THREE.CylinderGeometry(.19,.24,.32,64,1,true),shadeMat(),0,1.5,0,g);
+  return g;
+}
+export function pouf(o={}){
+  const g=new THREE.Group();
+  mesh(lathe([[0,0],[.27,0],[.305,.02],[.32,.08],[.325,.2],[.32,.33],[.3,.385],[.26,.41],[0,.415]],72),fabricMat(o.fabric||'milk'),0,0,0,g);
+  return g;
+}
+export function desk(o={}){
+  const g=new THREE.Group(); const W=woodMat(o.wood||'walnut');
+  mesh(RB(1.45,.035,.7,.01),W,0,.7525,0,g);
+  [-1,1].forEach(s=>mesh(RB(.04,.735,.64,.01),W,s*.68,.3675,0,g));
+  mesh(RB(.5,.13,.6,.01),W,.38,.67,0,g); mesh(RB(.46,.003,.003,.001,1),metalBlack(),.38,.67,.302,g);
+  mesh(RB(1.3,.25,.02,.005),W,0,.6,-.3,g);
+  if(o.decor!==false){ books(4,g,-.55,.77,-.15,3); vase(.18,'#B0603F',g,-.25,.77,-.18); const t=mesh(RB(.32,.01,.22,.004,1),paper('#F3EFE7'),.15,.775,.08,g); t.rotation.y=.2; }
+  return g;
+}
+
+/* ---- кресло для «разборки»: слои с внутренностями ---- */
+export function explodedChair(){
+  const g=new THREE.Group(); const F=fabricMat('milk',true);
+  const shell=fabricMat('milk',true); shell.transparent=true; shell.depthWrite=true;
+  const legH=.12, w=.92, d=.9, armW=.19, iw=w-2*armW, baseH=.2;
+  const L={legs:new THREE.Group(),frame:new THREE.Group(),springs:new THREE.Group(),foam:new THREE.Group(),shell:new THREE.Group(),seat:new THREE.Group(),backc:new THREE.Group(),armL:new THREE.Group(),armR:new THREE.Group(),back:new THREE.Group()};
+  Object.values(L).forEach(p=>g.add(p));
+  [[-w/2+.07,-d/2+.07],[w/2-.07,-d/2+.07],[-w/2+.07,d/2-.07],[w/2-.07,d/2-.07]].forEach(([x,z])=>leg('walnut',legH,x,z,L.legs));
+  const B=woodMat('beech'), by=legH+baseH/2;
+  mesh(RB(iw+.3,.1,.05,.008),B,0,by,d/2-.06,L.frame); mesh(RB(iw+.3,.1,.05,.008),B,0,by,-d/2+.06,L.frame);
+  mesh(RB(.05,.1,d-.08,.008),B,-w/2+.12,by,0,L.frame); mesh(RB(.05,.1,d-.08,.008),B,w/2-.12,by,0,L.frame);
+  [-.18,.18].forEach(x=>mesh(RB(.05,.48,.05,.008),B,x,legH+baseH+.24,-d/2+.08,L.frame));
+  mesh(RB(iw+.1,.05,.05,.008),B,0,legH+baseH+.46,-d/2+.08,L.frame);
+  const S=steel(); for(let i=0;i<5;i++){ const x=-iw/2+.06+i*((iw-.12)/4); const pts=[]; for(let j=0;j<=16;j++){ const z=-d/2+.12+j*((d-.24)/16); pts.push(new THREE.Vector3(x+(j%2?.03:-.03),legH+baseH-.01,z)); }
+    mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,false,'catmullrom',.1),160,.0055,6,false),S,0,0,0,L.springs); }
+  const sd=d-.22, sz=-d/2+.2+sd/2;
+  mesh(RB(iw-.03,.12,sd-.03,.02),foamMat(),0,legH+baseH+.07,sz,L.foam);
+  mesh(RB(w,baseH,d,.04),shell,0,by,0,L.shell);
+  mesh(RB(iw-.012,.17,sd,.065),F,0,legH+baseH+.085,sz,L.seat);
+  const bc=mesh(RB(iw-.02,.42,.17,.08),F,0,legH+baseH+.17+.2,-d/2+.29,L.backc); bc.rotation.x=-.17;
+  const armH=.62-legH; mesh(RB(armW,armH,d,.09),F,-(w/2-armW/2),legH+armH/2,0,L.armL); mesh(RB(armW,armH,d,.09),F,(w/2-armW/2),legH+armH/2,0,L.armR);
+  mesh(RB(iw+.02,.52,.2,.07),F,0,legH+baseH+.26,-d/2+.1,L.back);
+  g.userData.L=L; g.userData.shell=shell; return g;
+}
+
+/* ---- комнаты-композиции для карточек «Комнаты» ---- */
+export function roomSet(kind){
+  const g=new THREE.Group();
+  if(kind==='living'){ g.add(sofa({fabric:'sand',seats:3,w:2.3,accent:'olive'})); const c=coffeeTable(); c.position.set(.1,0,1.05); g.add(c); const l=lamp({frame:'brass'}); l.position.set(1.55,0,-.2); g.add(l); }
+  if(kind==='bedroom'){ g.add(bed({fabric:'clay',duvet:'milk',accent:'olive',throw:'sand'})); [-1,1].forEach(s=>{ const n=nightstand({wood:'walnut'}); n.position.set(s*1.25,0,-.85); g.add(n); }); }
+  if(kind==='dining'){ g.add(roundTable({top:'trav'})); for(let i=0;i<4;i++){ const a=i/4*Math.PI*2+Math.PI/4; const c=chair({wood:'oak',fabric:'sand'}); c.position.set(Math.sin(a)*.72,0,Math.cos(a)*.72); c.rotation.y=a+Math.PI; g.add(c); } }
+  if(kind==='office'){ g.add(desk({wood:'walnut'})); const c=chair({wood:'walnut',fabric:'cognac'}); c.position.set(.1,0,.55); c.rotation.y=Math.PI+.25; g.add(c); const s=shelf({wood:'walnut',w:.8,h:1.7,cols:1,rows:3}); s.position.set(-1.25,0,-.15); g.add(s); }
+  return g;
+}
+
+export const BUILD = { sofa, armchair, chair, table, roundTable, coffeeTable, bed, nightstand, wardrobe, sideboard, shelf, lamp, pouf, desk };
+
+/* =================== STAGE HELPERS =================== */
+function lights(scene,{shadowSize=1024,area=3,intensity=2.4,dir=[3,6,4]}={}){
+  scene.add(new THREE.HemisphereLight('#fff6ea','#b9a58c',.55));
+  const d=new THREE.DirectionalLight('#fff1de',intensity); d.position.set(...dir); d.castShadow=true;
+  d.shadow.mapSize.set(shadowSize,shadowSize); const c=d.shadow.camera; c.left=c.bottom=-area; c.right=c.top=area; c.near=.5; c.far=30; d.shadow.bias=-.0004; d.shadow.normalBias=.02; d.shadow.radius=6;
+  scene.add(d); const f=new THREE.DirectionalLight('#dfe8ff',.45); f.position.set(-4,3,-2); scene.add(f); return d;
+}
+function makeRenderer(canvas,{alpha=true,preserve=false}={}){
+  const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha,preserveDrawingBuffer:preserve,powerPreference:'high-performance'});
+  r.setPixelRatio(DPR); r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.NeutralToneMapping; r.toneMappingExposure=1.02;
+  r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; return r;
+}
+function envFor(r){ const p=new THREE.PMREMGenerator(r); const t=p.fromScene(new RoomEnvironment(),.04).texture; p.dispose(); return t; }
+function shadowFloor(op=.2,size=30){ const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShadowMaterial({opacity:op})); m.rotation.x=-Math.PI/2; m.receiveShadow=true; return m; }
+export function frameObject(cam,obj,{dir=[1,.62,1.7],pad=1.08,lift=0}={}){
+  const box=new THREE.Box3().setFromObject(obj); const s=box.getBoundingSphere(new THREE.Sphere());
+  const vf=cam.fov*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*cam.aspect); const dist=s.radius*pad/Math.sin(Math.min(vf,hf)/2);
+  const c=s.center.clone(); c.y+=lift; cam.position.copy(c).add(new THREE.Vector3(...dir).normalize().multiplyScalar(dist)); cam.lookAt(c); return {center:c,dist,radius:s.radius};
+}
+function disposeTree(o){ o.traverse(n=>{ if(n.geometry) n.geometry.dispose(); }); }
+function sizeTo(r,cam,el){ const w=el.clientWidth||1,h=el.clientHeight||1; if(r.domElement.width!==Math.round(w*r.getPixelRatio())||r.domElement.height!==Math.round(h*r.getPixelRatio())){ r.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); return true; } return false; }
+
+/* единый цикл рендера: каждая сцена рисуется только если видна */
+const STAGES=[];
+function addStage(s){ STAGES.push(s); const io=new IntersectionObserver(e=>{ s.visible=e[0].isIntersecting; },{rootMargin:'100px'}); io.observe(s.el); return s; }
+export function tick(t){ for(const s of STAGES){ if(s.visible && !s.paused) s.render(t); } }
+
+/* =================== THUMBNAILS =================== */
+let TH=null;
+function thumbStage(){
+  if(TH) return TH;
+  const canvas=document.createElement('canvas'); const r=makeRenderer(canvas,{alpha:true,preserve:true}); r.setPixelRatio(1); r.setSize(720,720,false);
+  const scene=new THREE.Scene(); scene.environment=envFor(r); scene.environmentIntensity=.75; lights(scene,{shadowSize:2048,area:3.2}); scene.add(shadowFloor(.22));
+  const cam=new THREE.PerspectiveCamera(26,1,.05,60); TH={r,scene,cam}; return TH;
+}
+export function renderThumb(obj,{dir,pad=1.02,w=720,h=720}={}){
+  const {r,scene,cam}=thumbStage(); if(r.domElement.width!==w||r.domElement.height!==h){ r.setSize(w,h,false); }
+  cam.aspect=w/h; cam.updateProjectionMatrix(); scene.add(obj); frameObject(cam,obj,{dir:dir||[1,.62,1.7],pad});
+  r.render(scene,cam); const url=r.domElement.toDataURL('image/webp',.9); scene.remove(obj); disposeTree(obj); return url;
+}
+
+/* =================== HERO =================== */
+export function heroScene(canvas){
+  const r=makeRenderer(canvas,{alpha:false}); const scene=new THREE.Scene(); scene.background=new THREE.Color('#E4DCD0');
+  scene.environment=envFor(r); scene.environmentIntensity=.55; scene.fog=new THREE.Fog('#E4DCD0',11,26);
+  const sun=lights(scene,{shadowSize:isMobile?1024:2048,area:4,intensity:2.1,dir:[-3.5,5.5,4]});
+  // пол-паркет
+  const ft=woodTex('#C2B29C','#8A7259',9); ft.repeat.set(6,6); ft.rotation=Math.PI/2;
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({map:ft,roughness:.75})); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
+  // стена с аркой-нишей «токча»
+  const aw=3.1, ah=3.0, wallZ=-.8, depth=.34;
+  const arch=(s)=>{ s.moveTo(-aw/2,0); s.lineTo(aw/2,0); s.lineTo(aw/2,ah-aw/2); s.absarc(0,ah-aw/2,aw/2,0,Math.PI,false); s.lineTo(-aw/2,0); return s; };
+  const sideN=[[-2.7,1.2],[2.75,1.2]], sw=.6, shh=1.0;
+  const smallArch=(s,x,y)=>{ s.moveTo(x-sw/2,y); s.lineTo(x+sw/2,y); s.lineTo(x+sw/2,y+shh-sw/2); s.absarc(x,y+shh-sw/2,sw/2,0,Math.PI,false); s.lineTo(x-sw/2,y); return s; };
+  const wall=new THREE.Shape(); wall.moveTo(-16,0); wall.lineTo(16,0); wall.lineTo(16,12); wall.lineTo(-16,12); wall.lineTo(-16,0); wall.holes.push(arch(new THREE.Path()));
+  sideN.forEach(([x,y])=>wall.holes.push(smallArch(new THREE.Path(),x,y)));
+  const wm=new THREE.MeshStandardMaterial({color:'#E4DCD0',roughness:1});
+  const wallM=new THREE.Mesh(new THREE.ShapeGeometry(wall,48),wm); wallM.position.z=wallZ; wallM.receiveShadow=true; wallM.castShadow=true; scene.add(wallM);
+  const ng=new THREE.ExtrudeGeometry(arch(new THREE.Shape()),{depth,bevelEnabled:false,curveSegments:48});
+  const niche=new THREE.Mesh(ng,new THREE.MeshStandardMaterial({color:'#DCCFBD',roughness:1,side:THREE.BackSide})); niche.position.z=wallZ-depth; niche.receiveShadow=true; scene.add(niche);
+  sideN.forEach(([x,y])=>{ const m=new THREE.Mesh(new THREE.ExtrudeGeometry(smallArch(new THREE.Shape(),0,0),{depth:.22,bevelEnabled:false,curveSegments:32}),new THREE.MeshStandardMaterial({color:'#D9CBB7',roughness:1,side:THREE.BackSide})); m.position.set(x,y,wallZ-.22); m.receiveShadow=true; scene.add(m); });
+  // мебель
+  const heroMat=fabricMat('milk',true);
+  const so=sofa({mat:heroMat,seats:3,w:2.3,accent:'clay',legs:'walnut'}); scene.add(so);
+  const ct=coffeeTable(); ct.position.set(.15,0,1.2); scene.add(ct);
+  const lp=lamp({frame:'brass'}); lp.position.set(1.75,0,-.35); scene.add(lp);
+  const pl=new THREE.PointLight('#ffcf8a',1.4,4,1.6); pl.position.set(1.75,1.45,-.35); scene.add(pl);
+  const pf=pouf({fabric:'olive'}); pf.position.set(1.35,0,1.35); scene.add(pf);
+  const vs=new THREE.Group(); vase(.5,'#B0603F',vs,0,0,0); vase(.3,'#E8E1D5',vs,.22,0,.08); vs.position.set(-1.45,0,-.45); scene.add(vs);
+  // ниши: вазы
+  const n1=new THREE.Group(); vase(.36,'#4F5A41',n1,0,0,0); n1.position.set(-2.7,1.2,wallZ-.11); scene.add(n1);
+  const n2=new THREE.Group(); books(4,n2,-.12,0,0,6); n2.position.set(2.75,1.2,wallZ-.11); scene.add(n2);
+
+  const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+  const st={ el:canvas, visible:true, mx:0, my:0, sx:0, sy:0, p:0, intro:1, heroMat, sun };
+  const base={pos:new THREE.Vector3(1.3,1.7,8.4), tgt:new THREE.Vector3(.1,.95,0)};
+  st.render=()=>{
+    const resized=sizeTo(r,cam,canvas); const w=canvas.clientWidth,h=canvas.clientHeight; const portrait=h>w;
+    if(resized){ if(portrait) cam.setViewOffset(w,h,-w*.02,h*.27,w,h); else cam.setViewOffset(w,h,-w*.2,h*.03,w,h); }
+    st.sx+=(st.mx-st.sx)*.05; st.sy+=(st.my-st.sy)*.05;
+    const k=portrait?1.62:1; const dolly=1-st.p*.22;
+    cam.position.set(base.pos.x*k+st.sx*.5+st.intro*2.2, base.pos.y+st.sy*.25+st.intro*1.6+st.p*.4, base.pos.z*k*dolly+st.intro*3);
+    cam.lookAt(base.tgt.x+st.sx*.1, base.tgt.y, base.tgt.z); r.render(scene,cam);
+  };
+  addEventListener('pointermove',e=>{ st.mx=e.clientX/innerWidth-.5; st.my=e.clientY/innerHeight-.5; },{passive:true});
+  st.setFabric=(key)=>{ const tgt=setFabric(heroMat,key); return tgt; };
+  st.mat=heroMat; return addStage(st);
+}
+
+/* =================== STORY (exploded) =================== */
+export function storyScene(canvas,labelHost){
+  const r=makeRenderer(canvas,{alpha:true}); const scene=new THREE.Scene(); scene.environment=envFor(r); scene.environmentIntensity=.45;
+  scene.add(new THREE.HemisphereLight('#fff3e2','#2a2520',.5));
+  const key=new THREE.SpotLight('#ffe7c7',38,20,.6,.6,1.6); key.position.set(2.5,4.5,3.5); key.castShadow=true; key.shadow.mapSize.set(1024,1024); key.shadow.bias=-.0004; scene.add(key);
+  const rim=new THREE.DirectionalLight('#d6a26c',1.6); rim.position.set(-3,2,-3); scene.add(rim);
+  const ch=explodedChair(); scene.add(ch); const L=ch.userData.L;
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(1.4,64),new THREE.ShadowMaterial({opacity:.5})); floor.rotation.x=-Math.PI/2; floor.position.y=-.42; floor.receiveShadow=true; scene.add(floor);
+  const cam=new THREE.PerspectiveCamera(30,1,.1,40);
+  const off={legs:[0,-.38,0],springs:[0,.3,0],foam:[0,.58,0],seat:[0,.9,.05],backc:[0,.78,-.08],back:[0,.25,-.42],armL:[-.42,.05,0],armR:[.42,.05,0]};
+  const anchors=[ ['legs',[ .39,.06,.38]], ['frame',[.4,.32,.42]], ['springs',[.3,.3,.2]], ['foam',[.3,.39,.25]], ['seat',[.28,.42,.3]], ['backc',[.2,.6,-.2]] ];
+  const labels=anchors.map(([k])=>{ const d=document.createElement('div'); d.className='slab'; d.dataset.k=k; d.innerHTML='<i></i><span class="ln"></span><div><b></b><small></small></div>'; labelHost.appendChild(d); return d; });
+  const st={el:canvas,visible:false,e:0,rot:0,labels};
+  const v=new THREE.Vector3(), Y=new THREE.Vector3(0,1,0);
+  st.render=()=>{
+    sizeTo(r,cam,canvas); const w=canvas.clientWidth,h=canvas.clientHeight; const portrait=h>w;
+    const e=st.e;
+    for(const k in off){ const o=off[k]; L[k].position.set(o[0]*e,o[1]*e,o[2]*e); }
+    ch.userData.shell.opacity=1-e*.86; ch.userData.shell.depthWrite=e<.3;
+    ch.rotation.y=-.75+st.rot*1.1;
+    cam.position.set(portrait?3.4:3.1,portrait?2.1:1.8,portrait?6.6:4.4); cam.lookAt(portrait?0:-.55,portrait?.2:.55,0);
+    if(portrait) cam.setViewOffset(w,h,0,-h*.17,w,h); else cam.clearViewOffset();
+    r.render(scene,cam);
+    // подписи
+    anchors.forEach(([k,p],i)=>{ const grp=L[k]; v.set(p[0],p[1],p[2]).add(grp.position).applyAxisAngle(Y,ch.rotation.y); v.project(cam);
+      const x=(v.x*.5+.5)*w, y=(-v.y*.5+.5)*h; const on=e>(i+.5)/7; const el=labels[i]; const flip=portrait?x>w*.45:x>w-260;
+      el.classList.toggle('m',portrait); if(portrait){ const lw=el.offsetWidth||140; const lx=Math.min(Math.max(x-lw/2,8),w-lw-8); el.classList.remove('flip'); el.style.transform=`translate(${lx}px,${y}px) translate(0,-50%)`; } else { el.classList.toggle('flip',flip); el.style.transform=`translate(${x}px,${y}px) translate(${flip?'-100%':'0'},-50%)`; } el.style.opacity=on?1:0; });
+  };
+  return addStage(st);
+}
+
+/* =================== VIEWER (конфигуратор и 3D-просмотр) =================== */
+export function viewer(canvas,{dir=[1,.55,1.8],pad=1.12,auto=true}={}){
+  const r=makeRenderer(canvas,{alpha:true}); const scene=new THREE.Scene(); scene.environment=envFor(r); scene.environmentIntensity=.75;
+  lights(scene,{shadowSize:2048,area:3.2}); scene.add(shadowFloor(.24));
+  const cam=new THREE.PerspectiveCamera(28,1,.05,60);
+  const ctl=new OrbitControls(cam,canvas); ctl.enableDamping=true; ctl.enablePan=false; ctl.minPolarAngle=.25; ctl.maxPolarAngle=Math.PI/2-.03; ctl.autoRotate=auto; ctl.autoRotateSpeed=.6; ctl.enableZoom=true;
+  ctl.addEventListener('start',()=>{ ctl.autoRotate=false; });
+  const st={el:canvas,visible:false,obj:null,needFrame:true,ctl};
+  st.set=(obj,keepView=false)=>{ if(st.obj){ scene.remove(st.obj); disposeTree(st.obj); } st.obj=obj; scene.add(obj); if(!keepView) st.needFrame=true; return obj; };
+  st.render=()=>{ const rs=sizeTo(r,cam,canvas); if(st.obj && (st.needFrame||rs)){ const f=frameObject(cam,st.obj,{dir,pad}); ctl.target.copy(f.center); ctl.minDistance=f.dist*.55; ctl.maxDistance=f.dist*1.6; st.needFrame=false; st.framed=true; }
+    ctl.update(); r.render(scene,cam); };
+  return addStage(st);
+}
+export { THREE };
+
+
+/* =========================================================
+   НАСТРОЙКИ МАГАЗИНА — поменяйте под реального клиента
+   ========================================================= */
+const CONFIG = {
+  phone: '+998 00 000-00-00',          // телефон (заглушка)
+  phoneHref: '+998000000000',
+  tg: 'tokcha_mebel',                  // username менеджера в Telegram (без @) — заглушка
+  ig: 'tokcha.uz',                     // Instagram — заглушка
+  addr: { ru:'Ташкент, адрес шоурума', uz:'Toshkent, shourum manzili' },
+  hours:{ ru:'Ежедневно 10:00–20:00', uz:'Har kuni 10:00–20:00' },
+  map: 'https://yandex.uz/maps/10335/tashkent/',
+  ORDER_ENDPOINT: '',                  // сюда URL будущего Telegram-бота / CRM (POST JSON). Пусто = заказ копируется и открывается Telegram
+  FREE_DELIVERY: 5000000,              // бесплатная доставка от этой суммы
+  DELIVERY: 250000,                    // доставка по Ташкенту, если меньше
+  ASM: 0.03                            // сборка мастером, доля от суммы
+};
+
+/* ---------- тексты RU / UZ ---------- */
+const T = {
+ru:{ cur_view:'Смотреть', nav_cat:'Каталог', nav_cfg:'Конфигуратор', nav_rooms:'Комнаты', nav_svc:'Доставка и рассрочка', nav_show:'Шоурум',
+ hero_eb:'Мебельный дом · Ташкент', hero_h:'Мебель, <em>в&nbsp;которой</em> живут поколения',
+ hero_lead:'Диваны, кровати и столы из массива ореха и дуба. Делаем в собственном цехе под ваш интерьер — и привозим собранными.',
+ hero_cta1:'Смотреть каталог', hero_cta2:'Собрать свой диван', hero_side_t:'Примерьте ткань', scroll:'Листайте',
+ hero_b2:'Рассрочка 0% · 12 месяцев', hero_b3:'Гарантия на каркас 10 лет', hero_b4:'Доставка по Ташкенту бесплатно',
+ st_eb:'Внутри кресла', st_h:'Красота, которую <em>не&nbsp;видно</em>', st_p:'Листайте — и кресло OQ TOSH разберётся на части. Каждый слой мы делаем сами, поэтому даём 10 лет гарантии на каркас.', st_layers:'Слои',
+ L_legs:['Ножки из массива ореха','Ручная токарная работа'], L_frame:['Каркас из сушёного бука','Шип-паз, клей и шканты'], L_springs:['Пружины «змейка»','Сталь 3,5 мм, не проседают'],
+ L_foam:['ППУ высокой плотности','35 кг/м³ + слой холлофайбера'], L_seat:['Ткань букле','60 000 циклов Мартиндейла'], L_backc:['Съёмные чехлы','Можно стирать и менять'],
+ rooms_eb:'Комнаты', rooms_h:'Для каждой <em>комнаты</em>', rooms_lead:'Выберите комнату — покажем всё, что для неё есть в каталоге.',
+ r_living:'Гостиная', r_bedroom:'Спальня', r_dining:'Столовая', r_office:'Кабинет', items:'предметов',
+ col_eb:'Коллекция 2027', col_h:'Новые <em>вещи</em> сезона', col_lead:'Вдохновлены резьбой по ганчу, ферганским орехом и уютом махалли.', col_end:'Весь каталог — 22 предмета для дома',
+ cfg_eb:'3D-конфигуратор', cfg_h:'Соберите <em>свой</em> диван', cfg_lead:'Модель, ткань, ножки и глубина — цена считается сразу. Крутите диван мышкой или пальцем.',
+ cfg_hint:'Потяните, чтобы повернуть', cfg_model:'Модель', cfg_fabric:'Обивка', cfg_legs:'Ножки', cfg_depth:'Глубина посадки', cfg_total:'Итого',
+ d_classic:'Классика 95 см', d_deep:'Глубокая 110 см', add_cart:'В корзину', cfg_note:'Срок изготовления 21–30 дней. Перед запуском дизайнер пришлёт образцы ткани.',
+ corner:'угловой', inst_line:'Рассрочка 0%: {m} сум × 12 мес',
+ cat_eb:'Каталог', cat_h:'Вся <em>мебель</em>', cat_lead:'Нажмите на вещь — откроется 3D-просмотр, размеры и варианты цвета.',
+ c_all:'Все', c_sofa:'Диваны', c_armchair:'Кресла и пуфы', c_table:'Столы', c_chair:'Стулья', c_bed:'Кровати', c_storage:'Хранение', c_light:'Свет',
+ search:'Поиск', s_pop:'Популярные', s_asc:'Сначала дешевле', s_desc:'Сначала дороже', empty:'Ничего не нашли. Попробуйте другой запрос.',
+ t_hit:'Хит', t_new:'Новинка', t_sale:'Скидка',
+ cr_eb:'Как мы работаем', cr_h:'От эскиза до <em>новоселья</em>', cr_lead:'Собственный цех в Ташкенте: сушим древесину, шьём чехлы и проверяем каждую вещь перед отправкой.',
+ steps:[['Замер и эскиз','Дизайнер приезжает, снимает размеры и показывает, как мебель встанет в комнату.'],['Ткани и дерево','Выбираете из 140 тканей и 4 пород дерева — образцы привезём домой.'],['Производство','21–30 дней в нашем цехе. Присылаем фото на каждом этапе.'],['Доставка и сборка','Привозим, собираем, выносим упаковку. Гарантия — 10 лет на каркас.']],
+ n1:'лет делаем мебель', n2:'квартир и домов обставлено', n3:'тканей и кож в шоуруме', n4:'лет гарантии на каркас',
+ sv_eb:'Сервис', sv_h:'Всё <em>под ключ</em>', sv_lead:'Вы выбираете — остальное делаем мы: замер, доставка, сборка и вынос упаковки.',
+ svc:[['Бесплатная доставка','По Ташкенту при заказе от 5 млн сум. В области — по договорённости.'],['Рассрочка 0% на 12 месяцев','Без переплат и первого взноса — оформление за 10 минут по паспорту.'],['Сборка мастером','Соберём и выставим по уровню. Упаковку увезём с собой.'],['Гарантия 10 лет','На каркас и механизмы. На ткани — 2 года.'],['Дизайнер на дом','Бесплатно: замер, образцы тканей и 3D-план комнаты.']],
+ calc_l:'Сумма покупки', calc_m:'в месяц',
+ rv_eb:'Отзывы', rv_h:'Дома у <em>клиентов</em>',
+ revs:[['Диван SAMARQAND стоит у нас уже третий год — букле как новое, хотя у нас двое детей и кот.','Дильноза','Юнусабад'],['Заказали всю спальню по размерам ниши. Дизайнер приехал на следующий день, через месяц всё стояло.','Тимур','Мирабад'],['Стол DASTURXON — центр нашего дома. На Навруз за ним сидят 12 человек, и всем удобно.','Мадина','Чиланзар']],
+ sh_eb:'Шоурум', sh_h:'Посидите на диване <em>до&nbsp;покупки</em>', sh_addr_t:'Адрес', sh_hours_t:'Часы', sh_phone_t:'Телефон', sh_map:'Открыть на карте',
+ vf_h:'Дизайнер приедет <em>бесплатно</em>', vf_p:'Сделает замеры, привезёт образцы тканей и подберёт мебель под ваш интерьер.',
+ f_name:'Имя', f_phone:'Телефон', f_what:'Что интересует', f_comment:'Комментарий', f_addr:'Адрес доставки', f_pay:'Оплата',
+ vf_o1:'Визит дизайнера на дом', vf_o2:'Визит в шоурум', vf_o3:'Мебель на заказ по размерам', vf_o4:'Обставить квартиру целиком', vf_btn:'Оставить заявку', vf_note:'Перезвоним в течение 15 минут в рабочее время.',
+ fq_eb:'Вопросы', fq_h:'Частые <em>вопросы</em>',
+ faq:[['Сколько ждать мебель?','Вещи из наличия привозим за 1–3 дня. Под заказ — 21–30 дней, точный срок скажем при оформлении.'],['Можно изменить размер?','Да. Любой диван, кровать или стеллаж делаем по вашим размерам — цену посчитает дизайнер.'],['Как работает рассрочка?','0% на 12 месяцев без первого взноса. Нужен только паспорт, решение за 10 минут.'],['Что если ткань испачкается?','Чехлы на диванах и креслах съёмные. Ткани с защитой от пятен — большинство пятен убирается водой.'],['Можно вернуть товар?','Вещи из наличия — в течение 14 дней, если сохранён вид. Мебель по индивидуальным размерам возврату не подлежит.']],
+ ft_h:'Дом начинается <em>с&nbsp;мебели</em>', ft_p:'ТОКЧА — авторская мебель, сделанная в Ташкенте.', brand:'ТОКЧА', ft_buy:'Покупателям', ft_contacts:'Контакты', ft_rights:'Все права защищены.', ft_demo:'Цены указаны в сумах.',
+ cart:'Корзина', back:'Назад к корзине', subtotal:'Товары', asm:'Сборка мастером (+3%)', delivery:'Доставка по Ташкенту', total:'Итого', inst12:'В рассрочку на 12 мес', checkout:'Оформить заказ', confirm:'Подтвердить заказ',
+ free:'бесплатно', cart_empty:'Корзина пока пустая', cart_empty2:'Загляните в каталог или соберите диван в конфигураторе.', remove:'Удалить',
+ p_inst:'Рассрочка 0%', p_cash:'Наличные', p_card:'Карта',
+ ok_h:'Заказ принят', ok_text:'Мы скопировали заказ. Откройте Telegram и отправьте его менеджеру — он перезвонит в течение 15 минут.', ok_text_api:'Менеджер перезвонит в течение 15 минут, чтобы подтвердить заказ.', ok_tg:'Открыть Telegram',
+ added:'Добавлено в корзину', err_form:'Укажите имя и телефон', visit_ok:'Заявка скопирована — отправьте её нам в Telegram', visit_ok_api:'Заявка отправлена — скоро перезвоним',
+ sum:'сум', per_m:'сум/мес', color:'Цвет', dims:'Размеры, см', material:'Материалы', term:'Срок', in_stock:'В наличии · 1–3 дня', to_order:'Под заказ · 21–30 дней',
+ mats:{ soft:'Каркас — бук, ППУ 35 кг/м³, пружины «змейка», съёмные чехлы', wood:'Массив и шпон, масло-воск Osmo, фурнитура Blum', table:'Массив, масло-воск, столешница с защитой от влаги', light:'Абажур — лён, патрон E27, тёплый свет 2700K' },
+ order_title:'Новый заказ с сайта ТОКЧА (TOKCHA)', visit_title:'Заявка с сайта ТОКЧА (TOKCHA)', yes:'да', no:'нет'
+},
+uz:{ cur_view:"Ko'rish", nav_cat:'Katalog', nav_cfg:'Konfigurator', nav_rooms:'Xonalar', nav_svc:"Yetkazish va muddatli to'lov", nav_show:'Shourum',
+ hero_eb:'Mebel uyi · Toshkent', hero_h:'Avlodlar <em>yashaydigan</em> mebel',
+ hero_lead:"Yong'oq va eman massividan divanlar, karavotlar va stollar. O'z sexmizda interyeringizga moslab yasaymiz va yig'ilgan holda olib kelamiz.",
+ hero_cta1:"Katalogni ko'rish", hero_cta2:"O'z divaningizni yig'ing", hero_side_t:"Matoni tanlang", scroll:'Pastga',
+ hero_b2:"0% muddatli to'lov · 12 oy", hero_b3:'Karkasga 10 yil kafolat', hero_b4:"Toshkent bo'ylab bepul yetkazish",
+ st_eb:'Kreslo ichida', st_h:"Ko'rinmaydigan <em>go'zallik</em>", st_p:"Pastga suring — OQ TOSH kreslosi qismlarga ajraladi. Har bir qatlamni o'zimiz yasaymiz, shuning uchun karkasga 10 yil kafolat beramiz.", st_layers:'Qatlamlar',
+ L_legs:["Yong'oq massividan oyoqlar",'Qo‘lda tokarlik ishi'], L_frame:['Quritilgan qora qayin karkas','Ship-paz, yelim va shkantlar'], L_springs:['«Ilon» prujinalar','3,5 mm po‘lat, cho‘kmaydi'],
+ L_foam:['Yuqori zichlikdagi PPU','35 kg/m³ + xollofayber qatlami'], L_seat:['Buklé mato','60 000 Martindeyl sikli'], L_backc:["Olinadigan g'iloflar",'Yuvish va almashtirish mumkin'],
+ rooms_eb:'Xonalar', rooms_h:'Har bir <em>xona</em> uchun', rooms_lead:"Xonani tanlang — katalogda u uchun nima borligini ko'rsatamiz.",
+ r_living:'Mehmonxona', r_bedroom:'Yotoqxona', r_dining:'Oshxona-zal', r_office:'Kabinet', items:'buyum',
+ col_eb:'2027 kolleksiyasi', col_h:'Mavsumning yangi <em>buyumlari</em>', col_lead:"Ganch o'ymakorligi, Farg'ona yong'og'i va mahalla iliqligidan ilhomlangan.", col_end:'Butun katalog — uy uchun 22 buyum',
+ cfg_eb:'3D-konfigurator', cfg_h:"O'z divaningizni <em>yig'ing</em>", cfg_lead:"Model, mato, oyoqlar va chuqurlik — narx darhol hisoblanadi. Divanni sichqoncha yoki barmoq bilan aylantiring.",
+ cfg_hint:'Aylantirish uchun torting', cfg_model:'Model', cfg_fabric:'Qoplama', cfg_legs:'Oyoqlar', cfg_depth:"O'tirish chuqurligi", cfg_total:'Jami',
+ d_classic:'Klassik 95 sm', d_deep:'Chuqur 110 sm', add_cart:'Savatga', cfg_note:"Tayyorlash muddati 21–30 kun. Boshlashdan oldin dizayner mato namunalarini yuboradi.",
+ corner:'burchakli', inst_line:"0% muddatli to'lov: {m} so'm × 12 oy",
+ cat_eb:'Katalog', cat_h:'Barcha <em>mebel</em>', cat_lead:"Buyumni bosing — 3D-ko'rinish, o'lchamlar va rang variantlari ochiladi.",
+ c_all:'Barchasi', c_sofa:'Divanlar', c_armchair:'Kreslo va puflar', c_table:'Stollar', c_chair:'Stullar', c_bed:'Karavotlar', c_storage:'Saqlash', c_light:'Yoritish',
+ search:'Qidirish', s_pop:'Ommabop', s_asc:'Avval arzonroq', s_desc:'Avval qimmatroq', empty:"Hech narsa topilmadi. Boshqa so'rovni sinab ko'ring.",
+ t_hit:'Xit', t_new:'Yangi', t_sale:'Chegirma',
+ cr_eb:'Qanday ishlaymiz', cr_h:'Eskizdan <em>yangi uygacha</em>', cr_lead:"Toshkentdagi o'z sexmiz: yog'ochni quritamiz, g'iloflarni tikamiz va har bir buyumni jo'natishdan oldin tekshiramiz.",
+ steps:[["O'lchov va eskiz","Dizayner keladi, o'lchaydi va mebel xonada qanday turishini ko'rsatadi."],["Mato va yog'och","140 ta mato va 4 xil yog'ochdan tanlaysiz — namunalarni uyga olib kelamiz."],['Ishlab chiqarish',"Sexmizda 21–30 kun. Har bir bosqichda rasm yuboramiz."],["Yetkazish va yig'ish","Olib kelamiz, yig'amiz, qadoqni olib ketamiz. Karkasga 10 yil kafolat."]],
+ n1:'yildan beri mebel yasaymiz', n2:'xonadon jihozlandi', n3:'mato va charm shourumda', n4:'yil karkasga kafolat',
+ sv_eb:'Servis', sv_h:'Hammasi <em>tayyor holda</em>', sv_lead:"Siz tanlaysiz — qolganini biz qilamiz: o'lchov, yetkazish, yig'ish va qadoqni olib ketish.",
+ svc:[['Bepul yetkazish',"Toshkent bo'ylab 5 mln so'mdan ortiq buyurtmada. Viloyatlarga — kelishuv asosida."],["0% muddatli to'lov 12 oyga","Ortiqcha to'lovsiz va boshlang'ich badalsiz — pasport bilan 10 daqiqada."],["Usta tomonidan yig'ish","Yig'amiz va tekislab qo'yamiz. Qadoqni o'zimiz olib ketamiz."],['10 yil kafolat','Karkas va mexanizmlarga. Matoga — 2 yil.'],['Dizayner uyingizga',"Bepul: o'lchov, mato namunalari va xonaning 3D-rejasi."]],
+ calc_l:'Xarid summasi', calc_m:'oyiga',
+ rv_eb:'Sharhlar', rv_h:'Mijozlar <em>uyida</em>',
+ revs:[["SAMARQAND divani bizda uchinchi yildirki turibdi — ikki farzand va mushuk bo'lsa ham buklé yangidek.",'Dilnoza','Yunusobod'],["Butun yotoqxonani tokcha o'lchamiga buyurtma qildik. Dizayner ertasi kuni keldi, bir oyda hammasi tayyor.",'Temur','Mirobod'],["DASTURXON stoli uyimiz markazi. Navro'zda atrofida 12 kishi o'tiradi, hammaga qulay.",'Madina','Chilonzor']],
+ sh_eb:'Shourum', sh_h:"Sotib olishdan <em>oldin</em> o'tirib ko'ring", sh_addr_t:'Manzil', sh_hours_t:'Ish vaqti', sh_phone_t:'Telefon', sh_map:'Xaritada ochish',
+ vf_h:'Dizayner <em>bepul</em> keladi', vf_p:"O'lchov oladi, mato namunalarini olib keladi va interyeringizga mos mebel tanlaydi.",
+ f_name:'Ism', f_phone:'Telefon', f_what:'Nima qiziqtiradi', f_comment:'Izoh', f_addr:'Yetkazish manzili', f_pay:"To'lov",
+ vf_o1:'Dizaynerning uyga tashrifi', vf_o2:'Shourumga tashrif', vf_o3:"O'lchamga ko'ra buyurtma mebel", vf_o4:'Butun xonadonni jihozlash', vf_btn:'Ariza qoldirish', vf_note:"Ish vaqtida 15 daqiqa ichida qo'ng'iroq qilamiz.",
+ fq_eb:'Savollar', fq_h:"Ko'p beriladigan <em>savollar</em>",
+ faq:[['Mebelni qancha kutish kerak?',"Mavjud buyumlar 1–3 kunda. Buyurtma bo'yicha — 21–30 kun, aniq muddatni rasmiylashtirishda aytamiz."],["O'lchamni o'zgartirsa bo'ladimi?","Ha. Har qanday divan, karavot yoki javonni o'lchamingizga yasaymiz — narxni dizayner hisoblaydi."],["Muddatli to'lov qanday ishlaydi?","12 oyga 0%, boshlang'ich badalsiz. Faqat pasport kerak, qaror 10 daqiqada."],["Mato kirlansa-chi?","Divan va kreslolardagi g'iloflar olinadigan. Dog'dan himoyalangan matolar — ko'p dog'lar suv bilan ketadi."],['Tovarni qaytarish mumkinmi?',"Mavjud buyumlar — 14 kun ichida, ko'rinishi saqlangan bo'lsa. Individual o'lchamdagi mebel qaytarilmaydi."]],
+ ft_h:'Uy <em>mebeldan</em> boshlanadi', ft_p:'TOKCHA — Toshkentda yasalgan mualliflik mebeli.', brand:'TOKCHA', ft_buy:'Xaridorlarga', ft_contacts:'Kontaktlar', ft_rights:'Barcha huquqlar himoyalangan.', ft_demo:"Narxlar so'mda ko'rsatilgan.",
+ cart:'Savat', back:'Savatga qaytish', subtotal:'Tovarlar', asm:"Usta yig'ishi (+3%)", delivery:"Toshkent bo'ylab yetkazish", total:'Jami', inst12:"12 oyga muddatli to'lov", checkout:'Buyurtma berish', confirm:'Buyurtmani tasdiqlash',
+ free:'bepul', cart_empty:"Savat hozircha bo'sh", cart_empty2:"Katalogga qarang yoki konfiguratorda divan yig'ing.", remove:"O'chirish",
+ p_inst:"0% bo'lib to'lash", p_cash:'Naqd', p_card:'Karta',
+ ok_h:'Buyurtma qabul qilindi', ok_text:"Buyurtmani nusxaladik. Telegramni oching va menejerga yuboring — u 15 daqiqada qo'ng'iroq qiladi.", ok_text_api:"Menejer buyurtmani tasdiqlash uchun 15 daqiqada qo'ng'iroq qiladi.", ok_tg:'Telegramni ochish',
+ added:"Savatga qo'shildi", err_form:'Ism va telefonni kiriting', visit_ok:'Ariza nusxalandi — uni bizga Telegramda yuboring', visit_ok_api:"Ariza yuborildi — tez orada qo'ng'iroq qilamiz",
+ sum:"so'm", per_m:"so'm/oy", color:'Rang', dims:"O'lchamlar, sm", material:'Materiallar', term:'Muddat', in_stock:'Mavjud · 1–3 kun', to_order:"Buyurtma bo'yicha · 21–30 kun",
+ mats:{ soft:"Karkas — qora qayin, PPU 35 kg/m³, «ilon» prujinalar, olinadigan g'iloflar", wood:"Massiv va shpon, Osmo moy-mum, Blum furniturasi", table:"Massiv, moy-mum, namlikdan himoyalangan stol usti", light:"Abajur — zig'ir, E27 patron, iliq yorug'lik 2700K" },
+ order_title:'TOKCHA saytidan yangi buyurtma', visit_title:'TOKCHA saytidan ariza', yes:'ha', no:"yo'q"
+}};
+let LANG = localStorage.getItem('tokcha_lang') || 'ru';
+const t = (k)=> (T[LANG][k] ?? T.ru[k] ?? k);
+const fmt = (n)=> Math.round(n).toLocaleString('ru-RU').replace(/ | /g,' ');
+const money = (n)=> fmt(n)+' '+t('sum');
+const $ = (s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+
+/* ---------- каталог ---------- */
+const TOPS = { trav:{ru:'Травертин',uz:'Travertin',color:'#E4D8C4'}, walnut:WOODS.walnut, oak:WOODS.oak, black:WOODS.black };
+const FRAMES = { brass:{ru:'Латунь',uz:'Latun',color:'#C09A5E'}, black:{ru:'Чёрный металл',uz:'Qora metall',color:'#1d1b1a'}, oak:WOODS.oak, walnut:WOODS.walnut };
+const VAR = { fabric:FABRICS, wood:WOODS, top:TOPS, frame:FRAMES };
+const PRODUCTS = [
+ {id:'samarqand',type:'sofa',room:'living',cat:'sofa',name:'SAMARQAND 3',price:18900000,tag:'hit',v:'fabric',colors:['milk','sand','olive','graphite'],p:{seats:3,w:2.3,accent:'clay'},dims:'230 × 95 × 82',m:'soft',stock:1,
+  d:{ru:'Трёхместный диван с глубокой посадкой и съёмными чехлами. Наш бестселлер.',uz:"Chuqur o'tirishli va olinadigan g'iloflı uch o'rinli divan. Eng ko'p sotiladigan modelimiz."}},
+ {id:'bukhara',type:'sofa',room:'living',cat:'sofa',name:'BUKHARA',price:27500000,tag:'new',v:'fabric',colors:['sand','milk','graphite','indigo'],p:{seats:3,w:2.6,corner:true,accent:'olive'},dims:'260 × 170 × 82',m:'soft',
+  d:{ru:'Угловой диван с шезлонгом. Помещается вся семья — и ещё гости.',uz:"Shezlongli burchakli divan. Butun oila va mehmonlar sig'adi."}},
+ {id:'xiva',type:'sofa',room:'living',cat:'sofa',name:'XIVA 2',price:14200000,v:'fabric',colors:['olive','clay','milk','indigo'],p:{seats:2,w:1.85,accent:'sand'},dims:'185 × 95 × 82',m:'soft',stock:1,
+  d:{ru:'Компактный двухместный диван в бархате — для небольших гостиных и кабинетов.',uz:'Kichik mehmonxona va kabinetlar uchun baxmal ikki o‘rinli divan.'}},
+ {id:'oqtosh',type:'armchair',room:'living',cat:'armchair',name:'OQ TOSH',price:7400000,tag:'hit',v:'fabric',colors:['milk','graphite','clay','olive'],p:{},dims:'92 × 90 × 82',m:'soft',stock:1,
+  d:{ru:'Кресло-облако с мягкими подлокотниками. То самое, что разбирается на части выше.',uz:"Yumshoq tirsakli «bulut» kreslo. Yuqorida qismlarga ajralgan o'sha kreslo."}},
+ {id:'charm',type:'armchair',room:'living',cat:'armchair',name:'CHARM',price:8900000,old:10400000,tag:'sale',v:'fabric',colors:['cognac','olive','indigo'],p:{legs:'black'},dims:'92 × 90 × 82',m:'soft',
+  d:{ru:'Кресло в мягкой коже коньячного цвета на тонких металлических ножках.',uz:'Ingichka metall oyoqlardagi konyak rangli yumshoq charm kreslo.'}},
+ {id:'ganch',type:'coffeeTable',room:'living',cat:'table',name:'GANCH',price:4600000,tag:'new',v:'top',colors:['trav','walnut','oak'],p:{},dims:'Ø 96 × 40',m:'table',stock:1,
+  d:{ru:'Журнальный стол с рифлёным основанием — как колонны с резьбой по ганчу.',uz:"Qovurg'ali asosli jurnal stoli — ganch o'ymakorligidagi ustunlar kabi."}},
+ {id:'tokcha',type:'shelf',room:'living',cat:'storage',name:'TOKCHA',nameRu:'ТОКЧА',price:9800000,tag:'hit',v:'wood',colors:['walnut','oak','black'],p:{},dims:'110 × 36 × 205',m:'wood',
+  d:{ru:'Стеллаж с арочными нишами — наша визитная карточка, в честь узбекской токчи.',uz:"Arkali tokchali javon — o'zbek tokchasi sharafiga bizning vizit kartochkamiz."}},
+ {id:'sham',type:'lamp',room:'living',cat:'light',name:'SHAM',price:2300000,v:'frame',colors:['brass','black'],p:{},dims:'Ø 48 × 166',m:'light',stock:1,
+  d:{ru:'Торшер с льняным абажуром и тёплым мягким светом.',uz:"Zig'ir abajurli va iliq yumshoq nurli torsher."}},
+ {id:'paxta',type:'pouf',room:'living',cat:'armchair',name:'PAXTA',price:1900000,v:'fabric',colors:['milk','olive','clay','sand'],p:{},dims:'Ø 64 × 42',m:'soft',stock:1,
+  d:{ru:'Круглый пуф — пушистый, как хлопок. Можно сидеть, можно класть ноги.',uz:"Paxtadek yumshoq dumaloq puf. O'tirish ham, oyoq qo'yish ham mumkin."}},
+ {id:'suzani',type:'bed',room:'bedroom',cat:'bed',name:'SUZANI 180',price:16400000,tag:'new',v:'fabric',colors:['clay','olive','sand','indigo'],p:{w:1.8,duvet:'milk',accent:'olive',throw:'sand'},dims:'190 × 216 × 112',m:'soft',
+  d:{ru:'Кровать с высоким стёганым изголовьем и ящиком для белья.',uz:"Baland tikilgan bosh tomoni va choyshab qutisi bor karavot."}},
+ {id:'yulduz',type:'bed',room:'bedroom',cat:'bed',name:'YULDUZ 160',price:12900000,old:14300000,tag:'sale',v:'fabric',colors:['sand','milk','graphite'],p:{w:1.6,duvet:'milk',accent:'clay',throw:'olive'},dims:'170 × 216 × 112',m:'soft',stock:1,
+  d:{ru:'Спокойная кровать в льне — для светлых спален.',uz:"Yorug' yotoqxonalar uchun zig'irdagi sokin karavot."}},
+ {id:'tun',type:'nightstand',room:'bedroom',cat:'storage',name:'TUN',price:2700000,v:'wood',colors:['oak','walnut','black'],p:{},dims:'52 × 42 × 60',m:'wood',stock:1,
+  d:{ru:'Прикроватная тумба с двумя ящиками на доводчиках.',uz:'Ikki tortmali tumba, yumshoq yopiladi.'}},
+ {id:'naqsh',type:'wardrobe',room:'bedroom',cat:'storage',name:'NAQSH',price:21000000,v:'wood',colors:['oak','walnut','black'],p:{},dims:'162 × 60 × 222',m:'wood',
+  d:{ru:'Шкаф с рифлёными фасадами и латунными ручками.',uz:"Qovurg'ali fasadli va latun tutqichli shkaf."}},
+ {id:'dasturxon',type:'table',room:'dining',cat:'table',name:'DASTURXON 200',price:13600000,tag:'hit',v:'top',colors:['walnut','oak','black'],p:{w:2,d:.95,legs:'slab'},dims:'200 × 95 × 75',m:'table',
+  d:{ru:'Обеденный стол на 8–10 человек из массива. Для больших семейных застолий.',uz:"Massivdan 8–10 kishilik ovqat stoli. Katta oilaviy dasturxonlar uchun."}},
+ {id:'oy',type:'roundTable',room:'dining',cat:'table',name:'OY Ø120',price:11200000,tag:'new',v:'top',colors:['trav','walnut'],p:{},dims:'Ø 120 × 75',m:'table',
+  d:{ru:'Круглый стол на рифлёной ножке — за ним всем одинаково удобно.',uz:"Qovurg'ali oyoqdagi dumaloq stol — hammaga birdek qulay."}},
+ {id:'chinor',type:'chair',room:'dining',cat:'chair',name:'CHINOR',price:2100000,v:'fabric',colors:['sand','milk','olive','cognac'],p:{wood:'oak'},dims:'50 × 52 × 81',m:'wood',stock:1,
+  d:{ru:'Стул с гнутой спинкой из дуба и мягким сиденьем.',uz:"Egilgan eman suyanchiqli va yumshoq o'rindiqli stul."}},
+ {id:'qora',type:'chair',room:'dining',cat:'chair',name:'QORA',price:2400000,v:'wood',colors:['black','walnut','oak'],p:{fabric:'graphite'},dims:'50 × 52 × 81',m:'wood',
+  d:{ru:'Графичный стул из ясеня — строгий и лёгкий.',uz:'Shumtoldan grafik stul — qat’iy va yengil.'}},
+ {id:'mehrob',type:'sideboard',room:'dining',cat:'storage',name:'MEHROB',price:15800000,tag:'new',v:'wood',colors:['walnut','oak','black'],p:{},dims:'196 × 48 × 92',m:'wood',
+  d:{ru:'Буфет с рифлёными дверцами и столешницей из травертина.',uz:"Qovurg'ali eshikchali va travertin ustli bufet."}},
+ {id:'ilm',type:'desk',room:'office',cat:'table',name:'ILM',price:8300000,v:'wood',colors:['walnut','oak','black'],p:{},dims:'145 × 70 × 75',m:'table',stock:1,
+  d:{ru:'Рабочий стол с ящиком и кабель-каналом. Для дома и кабинета.',uz:'Tortmali va kabel kanalli ish stoli. Uy va kabinet uchun.'}},
+ {id:'rais',type:'chair',room:'office',cat:'chair',name:'RAIS',price:3200000,v:'fabric',colors:['cognac','graphite','olive'],p:{wood:'walnut'},dims:'50 × 52 × 81',m:'wood',
+  d:{ru:'Стул из ореха с кожаным сиденьем — к рабочему столу ILM.',uz:"Charm o'rindiqli yong'oq stul — ILM ish stoliga."}},
+ {id:'tokchamini',type:'shelf',room:'office',cat:'storage',name:'TOKCHA MINI',nameRu:'ТОКЧА MINI',price:6200000,v:'wood',colors:['oak','walnut','black'],p:{w:.8,h:1.7,cols:1,rows:3},dims:'80 × 36 × 170',m:'wood',stock:1,
+  d:{ru:'Узкий стеллаж с тремя арками — для книг и коллекций.',uz:"Uch arkali tor javon — kitoblar va kolleksiyalar uchun."}},
+ {id:'nur',type:'lamp',room:'office',cat:'light',name:'NUR',price:1700000,v:'frame',colors:['oak','walnut','black'],p:{},dims:'Ø 48 × 166',m:'light',stock:1,
+  d:{ru:'Торшер на деревянной треноге.',uz:"Yog'och uch oyoqdagi torsher."}},
+];
+const BY = Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
+const CATS = ['all','sofa','armchair','table','chair','bed','storage','light'];
+const ROOMS = ['living','bedroom','dining','office'];
+const nm = (p)=> (LANG==='ru'&&p.nameRu)||p.name;
+const vName = (p,c)=> (VAR[p.v][c]||{})[LANG] || c;
+const vColor = (p,c)=> (VAR[p.v][c]||{}).color || '#ccc';
+function buildProduct(p,c){
+  const o={...p.p};
+  if(p.v==='fabric') o.fabric=c; if(p.v==='wood') o.wood=c; if(p.v==='frame') o.frame=c;
+  if(p.v==='top'){ o.top=c; o.legsK=c==='trav'?'walnut':c; o.base=c; }
+  return BUILD[p.type](o);
+}
+const THUMB_DIR = { sofa:[.85,.5,1.7], armchair:[1,.55,1.6], bed:[1.25,.95,1.5], wardrobe:[.7,.3,1.8], shelf:[.7,.3,1.8], lamp:[1,.35,1.8], table:[1,.75,1.5], roundTable:[1,.75,1.5], coffeeTable:[1,.8,1.5], sideboard:[.8,.45,1.8], desk:[1,.7,1.6] };
+
+/* ---------- очередь превью (рендер 3D → картинка) ---------- */
+const THC=new Map(), TQ=[]; let tBusy=false;
+function thumb(key,make,opts){ if(THC.has(key)) return THC.get(key); const pr=new Promise(res=>TQ.push({make,opts,res})); THC.set(key,pr); pump(); return pr; }
+function pump(){ if(tBusy||!TQ.length) return; tBusy=true; setTimeout(()=>{ const j=TQ.shift(); let u=''; try{ u=renderThumb(j.make(),j.opts); }catch(e){ console.error(e); } j.res(u); tBusy=false; pump(); },8); }
+const pThumb=(p,c=p.colors[0])=>thumb(p.id+':'+c,()=>buildProduct(p,c),{dir:THUMB_DIR[p.type]});
+function fillImg(img,pr){ pr.then(u=>{ if(!u) return; img.style.opacity=0; img.onload=()=>{ img.style.transition='opacity .7s'; img.style.opacity=1; img.parentElement.querySelector('.ph')?.remove(); }; img.src=u; }); }
+
+/* =================== РЕНДЕР СЕКЦИЙ =================== */
+const state = { cat:'all', room:null, q:'', sort:'pop' };
+function tagHtml(p){ return p.tag?`<span class="tag ${p.tag==='sale'?'sale':''}">${t('t_'+p.tag)}${p.old?' −'+Math.round((1-p.price/p.old)*100)+'%':''}</span>`:''; }
+
+function renderRooms(){
+  $('#roomsGrid').innerHTML = ROOMS.map((r,i)=>`<div class="room rv-up" data-room="${r}" data-cursor><div class="ar"><span class="n">0${i+1}</span><div class="ph"></div><img alt=""></div><div class="meta"><h3>${t('r_'+r)}</h3><span>${PRODUCTS.filter(p=>p.room===r).length} ${t('items')}</span></div></div>`).join('');
+  $$('#roomsGrid .room').forEach(el=>{ const r=el.dataset.room; fillImg($('img',el),thumb('room:'+r,()=>roomSet(r),{dir:r==='bedroom'?[1.1,1.1,1.4]:r==='dining'?[1,.9,1.5]:[.8,.55,1.7],w:700,h:700,pad:.9})); el.onclick=()=>{ state.room=r; state.cat='all'; renderChips(); renderGrid(true); go('#catalog'); }; });
+}
+const FEATURED=['bukhara','tokcha','suzani','ganch','mehrob','oy','charm'];
+function renderHz(){
+  $('#hz').innerHTML = FEATURED.map(id=>{ const p=BY[id]; return `<article class="hcard" data-id="${id}" data-cursor><div class="im">${tagHtml(p)}<img alt="${nm(p)}"></div><div class="row"><h3>${nm(p)}</h3><span class="pr">${money(p.price)}</span></div><p>${p.d[LANG]}</p></article>`; }).join('')
+   + `<div class="hz-end"><h3 class="h3">${t('col_end')}</h3><a href="#catalog" class="btn" data-go><span>${t('hero_cta1')}</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>`;
+  $$('#hz .hcard').forEach(el=>{ const p=BY[el.dataset.id]; fillImg($('img',el),pThumb(p)); el.onclick=()=>openQV(p); });
+}
+function renderChips(){
+  const room = state.room?`<button class="chip on" data-room-x>${t('r_'+state.room)} ✕</button>`:'';
+  $('#chips').innerHTML = room + CATS.map(c=>{ const n=c==='all'?PRODUCTS.length:PRODUCTS.filter(p=>p.cat===c).length; return `<button class="chip ${state.cat===c?'on':''}" data-cat="${c}">${t('c_'+c)}<sup>${n}</sup></button>`; }).join('');
+  $$('#chips [data-cat]').forEach(b=>b.onclick=()=>{ state.cat=b.dataset.cat; renderChips(); renderGrid(true); });
+  const rx=$('#chips [data-room-x]'); if(rx) rx.onclick=()=>{ state.room=null; renderChips(); renderGrid(true); };
+}
+function renderGrid(anim){
+  let list=PRODUCTS.filter(p=>(state.cat==='all'||p.cat===state.cat)&&(!state.room||p.room===state.room));
+  const q=state.q.trim().toLowerCase(); if(q) list=list.filter(p=>(p.name+' '+(p.nameRu||'')+' '+p.d.ru+' '+p.d.uz+' '+t('c_'+p.cat)).toLowerCase().includes(q));
+  if(state.sort==='asc') list.sort((a,b)=>a.price-b.price); if(state.sort==='desc') list.sort((a,b)=>b.price-a.price);
+  const g=$('#grid');
+  g.innerHTML = list.length? list.map(p=>`<article class="card" data-id="${p.id}" data-cursor>
+    <div class="im">${tagHtml(p)}<div class="ph"></div><img alt="${nm(p)}">
+      <div class="dots">${p.colors.map(c=>`<i style="background:${vColor(p,c)}"></i>`).join('')}</div>
+      <button class="qa" data-add aria-label="${t('add_cart')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <h3>${nm(p)}</h3><div class="sub">${t('c_'+p.cat)} · ${t('r_'+p.room)}</div>
+    <div class="pr">${money(p.price)}${p.old?`<s>${fmt(p.old)}</s>`:''}</div></article>`).join('') : `<div class="empty">${t('empty')}</div>`;
+  $$('.card',g).forEach(el=>{ const p=BY[el.dataset.id]; fillImg($('img',el),pThumb(p));
+    el.onclick=(e)=>{ if(e.target.closest('[data-add]')){ addToCart({kind:'p',id:p.id,color:p.colors[0]},$('img',el)); return; } openQV(p); }; });
+  if(anim && window.gsap) gsap.from($$('.card',g),{opacity:0,y:30,duration:.8,stagger:.035,ease:'expo.out',clearProps:'all'});
+  bindCursor(g); window.ScrollTrigger && ScrollTrigger.refresh();
+}
+function renderStatic(){
+  $('#steps').innerHTML = t('steps').map((s,i)=>`<div class="step rv-up"><div class="n">0${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+  const ic=['<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>','<path d="M4 6h16v12H4z"/><path d="M4 10h16"/>','<path d="M14 4l6 6-9 9H5v-6z"/>','<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>','<path d="M4 20V10l8-6 8 6v10z"/><path d="M10 20v-6h4v6"/>'];
+  const S=t('svc'); const ord=[0,1,2,3,4];
+  $('#svc').innerHTML = ord.map(i=>{ const wide=i===1; return `<div class="sv rv-up ${wide?'wide':''}"><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">${ic[i]}</svg></div><h3>${S[i][0]}</h3><p>${S[i][1]}</p></div>${wide?`<div class="calc"><span style="font-size:13px;opacity:.75;width:100%">${t('calc_l')}: <b id="calcSum"></b></span><input type="range" id="calcR" min="2000000" max="60000000" step="500000" value="18900000"><output id="calcOut"></output><span style="opacity:.75;font-size:14px">${t('per_m')}</span></div>`:''}</div>`; }).join('');
+  const upd=()=>{ const v=+$('#calcR').value; $('#calcSum').textContent=money(v); $('#calcOut').textContent=fmt(Math.ceil(v/12/1000)*1000); }; $('#calcR').oninput=upd; upd();
+  $('#revs').innerHTML = t('revs').map(r=>`<div class="rv rv-up"><q>${r[0]}</q><div class="who"><i>${r[1][0]}</i><div>${r[1]}<small>${r[2]}</small></div></div></div>`).join('');
+  $('#faqList').innerHTML = t('faq').map(f=>`<div class="qa-i"><button>${f[0]}<i></i></button><div class="a"><p>${f[1]}</p></div></div>`).join('');
+  $$('#faqList .qa-i').forEach(q=>$('button',q).onclick=()=>{ const open=!q.classList.contains('open'); $$('#faqList .qa-i.open').forEach(o=>{ o.classList.remove('open'); gsap.to($('.a',o),{height:0,duration:.6,ease:'expo.out'}); }); if(open){ q.classList.add('open'); gsap.to($('.a',q),{height:'auto',duration:.7,ease:'expo.out',onComplete:()=>ScrollTrigger.refresh()}); } });
+  // контакты
+  $('#shAddr').textContent=$('#ftAddr').textContent=CONFIG.addr[LANG]; $('#shHours').textContent=CONFIG.hours[LANG];
+  [$('#shPhone'),$('#ftPhone')].forEach(a=>{ a.textContent=CONFIG.phone; a.href='tel:'+CONFIG.phoneHref; });
+  $('#shTg').textContent='@'+CONFIG.tg; $('#shTg').href=$('#ftTg').href='https://t.me/'+CONFIG.tg; $('#ftIg').href='https://instagram.com/'+CONFIG.ig; $('#shMap').href=CONFIG.map;
+  $('#marq').innerHTML = [0,1].map(()=>`<span>${(LANG==='ru'?['Американский орех','Букле','Травертин','Бельгийский лён','Дуб','Итальянская кожа','Бархат','Латунь']:["Amerika yong'og'i",'Buklé','Travertin',"Belgiya zig'iri",'Eman','Italiya charmi','Baxmal','Latun']).map(x=>`<span>${x}</span>`).join('')}</span>`).join('');
+  $('#yr').textContent=new Date().getFullYear();
+}
+function applyLang(){
+  document.documentElement.lang = LANG==='uz'?'uz':'ru'; document.title = LANG==='uz'?'TOKCHA — mebel uyi · Toshkent':'ТОКЧА — мебельный дом · Ташкент';
+  SPLITS.forEach(s=>s.revert()); SPLITS.length=0;
+  $$('[data-i18n]').forEach(el=>{ const v=t(el.dataset.i18n); if(typeof v==='string') el.textContent=v; });
+  $$('[data-i18n-html]').forEach(el=>{ el.innerHTML=t(el.dataset.i18nHtml); });
+  $$('[data-i18n-ph]').forEach(el=>{ el.placeholder=t(el.dataset.i18nPh); });
+  $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
+  renderRooms(); renderHz(); renderChips(); renderGrid(); renderStatic(); renderCfg(); renderCart(); renderHeroSw(); storyLabels();
+  $$('.rv-up').forEach(el=>{ el.style.opacity=1; el.style.transform='none'; });
+  bindCursor(document); window.ScrollTrigger && ScrollTrigger.refresh();
+}
+
+/* =================== 3D-СЦЕНЫ =================== */
+let HERO, STORY, CFGV, QV;
+function renderHeroSw(){
+  const keys=['milk','sand','olive','clay','indigo','graphite'];
+  $('#heroSw').innerHTML = keys.map(k=>`<button class="sw ${k===heroFab?'on':''}" data-k="${k}" title="${FABRICS[k][LANG]}" style="background:${FABRICS[k].color}"></button>`).join('');
+  $$('#heroSw .sw').forEach(b=>b.onclick=()=>{ heroFab=b.dataset.k; $$('#heroSw .sw').forEach(x=>x.classList.toggle('on',x===b)); if(!HERO) return; const c=HERO.setFabric(heroFab); gsap.to(HERO.mat.color,{r:c.r,g:c.g,b:c.b,duration:.9,ease:'power2.out'}); });
+}
+let heroFab='milk';
+function storyLabels(){ if(!STORY) return; STORY.labels.forEach(el=>{ const L=t('L_'+el.dataset.k); $('b',el).textContent=L[0]; $('small',el).textContent=L[1]; }); }
+
+/* ---------- конфигуратор ---------- */
+const CFG = { model:'samarqand', fabric:'milk', legs:'walnut', depth:'classic' };
+const CFG_MODELS = { xiva:{seats:2,w:1.85}, samarqand:{seats:3,w:2.3}, bukhara:{seats:3,w:2.6,corner:true} };
+function cfgPrice(c=CFG){ const base=BY[c.model].price; return Math.round((base*FABRICS[c.fabric].k + LEGS[c.legs].add + (c.depth==='deep'?900000:0))/1000)*1000; }
+function cfgName(c=CFG){ return BY[c.model].name.replace(' 3','').replace(' 2','')+(c.model==='bukhara'?' ('+t('corner')+')':''); }
+function cfgDesc(c=CFG){ return `${FABRICS[c.fabric][LANG]} · ${t('cfg_legs')}: ${LEGS[c.legs][LANG].toLowerCase()} · ${t(c.depth==='deep'?'d_deep':'d_classic')}`; }
+function cfgBuild(c=CFG){ return sofa({...CFG_MODELS[c.model],fabric:c.fabric,legs:c.legs,d:c.depth==='deep'?1.1:.95,accent:c.fabric==='clay'?'sand':'clay'}); }
+function cfgDims(c=CFG){ const m=CFG_MODELS[c.model]; const d=c.depth==='deep'?110:95; return `${Math.round(m.w*100)} × ${m.corner?d+75:d} × 82 ${LANG==='uz'?'sm':'см'}`; }
+function renderCfg(){
+  $('#segModel').innerHTML=Object.keys(CFG_MODELS).map(k=>`<button data-v="${k}" class="${CFG.model===k?'on':''}">${BY[k].name}${k==='bukhara'?' · '+t('corner'):''}</button>`).join('');
+  $('#segFabric').innerHTML=Object.keys(FABRICS).map(k=>`<button class="sw ${CFG.fabric===k?'on':''}" data-v="${k}" title="${FABRICS[k][LANG]}" style="background:${FABRICS[k].color}"></button>`).join('');
+  $('#segLegs').innerHTML=Object.keys(LEGS).map(k=>`<button data-v="${k}" class="${CFG.legs===k?'on':''}">${LEGS[k][LANG]}${LEGS[k].add?' +'+fmt(LEGS[k].add/1000)+'k':''}</button>`).join('');
+  $('#segDepth').innerHTML=['classic','deep'].map(k=>`<button data-v="${k}" class="${CFG.depth===k?'on':''}">${t(k==='deep'?'d_deep':'d_classic')}${k==='deep'?' +900k':''}</button>`).join('');
+  [['segModel','model'],['segFabric','fabric'],['segLegs','legs'],['segDepth','depth']].forEach(([id,key])=>$$('#'+id+' [data-v]').forEach(b=>b.onclick=()=>{ const ch=CFG[key]!==b.dataset.v; CFG[key]=b.dataset.v; renderCfg(); if(ch) cfgUpdate(key); }));
+  $('#oModel').textContent=BY[CFG.model].name; $('#oFabric').textContent=FABRICS[CFG.fabric][LANG]; $('#oLegs').textContent=LEGS[CFG.legs][LANG]; $('#oDepth').textContent=t(CFG.depth==='deep'?'d_deep':'d_classic');
+  const pr=cfgPrice(); animNum($('#cfgPrice'),pr); $('#cfgInst').textContent=t('inst_line').replace('{m}',fmt(Math.ceil(pr/12/1000)*1000)); $('#cfgDims').textContent=cfgDims();
+}
+function animNum(el,to){ const from=+(el.dataset.v||to); el.dataset.v=to; const o={v:from}; if(!window.gsap||from===to){ el.textContent=money(to); return; } gsap.to(o,{v:to,duration:.7,ease:'power3.out',onUpdate:()=>el.textContent=money(o.v)}); }
+function cfgUpdate(key){ if(!CFGV) return; const obj=CFGV.set(cfgBuild(),key!=='model'); if(key==='model') CFGV.ctl.autoRotate=true;
+  gsap.from(obj.scale,{x:.97,y:.94,z:.97,duration:.8,ease:'elastic.out(1,.5)'}); }
+
+/* ---------- 3D-просмотр товара ---------- */
+let QVP=null, QVC=null;
+function openQV(p,color){
+  QVP=p; QVC=color||p.colors[0]; renderQVInfo();
+  $('#modal').classList.add('on'); veil(true);
+  if(!QV) QV=viewer($('#qvCanvas'),{dir:THUMB_DIR[p.type]||[1,.55,1.8]});
+  QV.ctl.autoRotate=true; QV.set(buildProduct(p,QVC));
+}
+function renderQVInfo(){ const p=QVP; if(!p) return; const inst=Math.ceil(p.price/12/1000)*1000;
+  $('#mInfo').innerHTML=`<button class="x" data-close aria-label="close"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.4"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+   <p class="eyebrow"><span class="idx">${t('c_'+p.cat)}</span><b>${t('r_'+p.room)}</b></p><h3>${nm(p)}</h3><p class="sub">${p.d[LANG]}</p>
+   <div class="pr">${money(p.price)}${p.old?`<s>${money(p.old)}</s>`:''}</div><div class="cfg-inst">${t('inst_line').replace('{m}',fmt(inst))}</div>
+   <div class="opt"><h4><b>${t('color')}</b><span id="qvCol">${vName(p,QVC)}</span></h4><div class="sw-row">${p.colors.map(c=>`<button class="sw ${c===QVC?'on':''}" data-c="${c}" title="${vName(p,c)}" style="background:${vColor(p,c)}"></button>`).join('')}</div></div>
+   <dl class="specs"><dt>${t('dims')}</dt><dd>${p.dims}</dd><dt>${t('material')}</dt><dd>${t('mats')[p.m]}</dd><dt>${t('term')}</dt><dd>${p.stock?t('in_stock'):t('to_order')}</dd></dl>
+   <button class="btn full" id="qvAdd"><span>${t('add_cart')} · ${money(p.price)}</span></button>`;
+  $$('#mInfo [data-c]').forEach(b=>b.onclick=()=>{ QVC=b.dataset.c; $$('#mInfo [data-c]').forEach(x=>x.classList.toggle('on',x===b)); $('#qvCol').textContent=vName(p,QVC); QV.set(buildProduct(p,QVC),true); });
+  $('#qvAdd').onclick=()=>{ addToCart({kind:'p',id:p.id,color:QVC},$('#qvCanvas')); closeAll(); openCart(); };
+  $('#mInfo [data-close]').onclick=closeAll;
+}
+
+/* =================== КОРЗИНА =================== */
+let CART = JSON.parse(localStorage.getItem('tokcha_cart')||'[]'); let ASM = true;
+const save=()=>localStorage.setItem('tokcha_cart',JSON.stringify(CART));
+function itemInfo(it){
+  if(it.kind==='cfg'){ return {name:cfgName(it.cfg), desc:cfgDesc(it.cfg), price:cfgPrice(it.cfg), img:thumb('cfg:'+JSON.stringify(it.cfg),()=>cfgBuild(it.cfg),{dir:THUMB_DIR.sofa,w:300,h:300})}; }
+  const p=BY[it.id]; return {name:nm(p), desc:vName(p,it.color), price:p.price, img:pThumb(p,it.color)};
+}
+const keyOf=(it)=>it.kind==='cfg'?'cfg:'+JSON.stringify(it.cfg):it.id+':'+it.color;
+function addToCart(spec,fromEl){
+  const k=keyOf(spec); const ex=CART.find(i=>keyOf(i)===k); if(ex) ex.qty++; else CART.push({...spec,qty:1}); save(); renderCart();
+  toast(t('added')); flyToCart(fromEl);
+}
+function flyToCart(fromEl){
+  const btn=$('#cartBtn'); if(!window.Motion){ return; }
+  if(fromEl){ const a=fromEl.getBoundingClientRect(), b=btn.getBoundingClientRect(); const d=document.createElement('div');
+    d.style.cssText=`position:fixed;z-index:140;left:${a.left+a.width/2-24}px;top:${a.top+a.height/2-24}px;width:48px;height:48px;border-radius:999px 999px 0 0;background:#A8743F;pointer-events:none`; document.body.appendChild(d);
+    Motion.animate(d,{x:[0,(b.left+b.width/2)-(a.left+a.width/2)],y:[0,(b.top+b.height/2)-(a.top+a.height/2)],scale:[1,.35],opacity:[1,.9]},{duration:.75,ease:[.6,0,.2,1]}).then(()=>{ d.remove(); Motion.animate(btn,{scale:[1,1.15,1]},{duration:.45}); Motion.animate('#cartCnt',{scale:[1,1.6,1]},{duration:.5,ease:'easeOut'}); });
+  } else Motion.animate('#cartCnt',{scale:[1,1.6,1]},{duration:.5});
+}
+function totals(){ const sub=CART.reduce((s,i)=>s+itemInfo(i).price*i.qty,0); const asm=ASM?Math.round(sub*CONFIG.ASM/1000)*1000:0; const del=sub===0||sub>=CONFIG.FREE_DELIVERY?0:CONFIG.DELIVERY; const tot=sub+asm+del; return {sub,asm,del,tot,inst:Math.ceil(tot/12/1000)*1000}; }
+function renderCart(){
+  const n=CART.reduce((s,i)=>s+i.qty,0); $('#cartCnt').textContent=n;
+  const L=$('#drList');
+  if(!CART.length){ L.innerHTML=`<div class="dr-empty"><div class="arch"></div><p style="font-family:var(--serif);font-size:24px;color:var(--ink)">${t('cart_empty')}</p><p>${t('cart_empty2')}</p></div>`; $('#drFoot').style.display='none'; }
+  else { $('#drFoot').style.display=''; L.innerHTML=CART.map((it,i)=>{ const f=itemInfo(it); return `<div class="ci" data-i="${i}"><div class="im"><img alt=""></div><div><h4>${f.name}</h4><small>${f.desc}</small><div class="qty"><button data-q="-1">−</button><span>${it.qty}</span><button data-q="1">+</button></div></div><div class="p">${money(f.price*it.qty)}<button class="rm" data-rm>${t('remove')}</button></div></div>`; }).join('');
+    $$('.ci',L).forEach(el=>{ const it=CART[+el.dataset.i]; itemInfo(it).img.then(u=>{ if(u) $('img',el).src=u; });
+      $$('[data-q]',el).forEach(b=>b.onclick=()=>{ it.qty+=+b.dataset.q; if(it.qty<1) CART.splice(+el.dataset.i,1); save(); renderCart(); });
+      $('[data-rm]',el).onclick=()=>{ CART.splice(+el.dataset.i,1); save(); renderCart(); }; }); }
+  const tt=totals(); $('#sSub').textContent=money(tt.sub); $('#sAsm').textContent=tt.asm?'+'+fmt(tt.asm):''; $('#sDel').textContent=tt.del?money(tt.del):t('free'); $('#sTot').textContent=money(tt.tot); $('#sInst').textContent=fmt(tt.inst)+' '+t('per_m');
+  $('#coBtn span').textContent = $('#drawer').classList.contains('checkout')?t('confirm'):t('checkout');
+}
+function openCart(){ const d=$('#drawer'); d.classList.remove('ok','checkout'); renderCart(); d.classList.add('on'); veil(true); }
+function veil(on){ $('#veil').classList.toggle('on',on); document.body.classList.toggle('lock',on); if(lenis) on?lenis.stop():lenis.start(); }
+function closeAll(){ $('#drawer').classList.remove('on'); $('#modal').classList.remove('on'); veil(false); }
+function validPhone(v){ return (v||'').replace(/\D/g,'').length>=9; }
+function checkForm(f){ let ok=true; ['name','phone'].forEach(n=>{ const el=f.elements[n]; const bad=n==='phone'?!validPhone(el.value):!el.value.trim(); el.closest('.fld').classList.toggle('err',bad); if(bad) ok=false; }); if(!ok) toast(t('err_form')); return ok; }
+async function send(kind,data,text){
+  if(CONFIG.ORDER_ENDPOINT){ try{ const r=await fetch(CONFIG.ORDER_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,lang:LANG,...data,text})}); if(r.ok) return 'api'; }catch(e){} }
+  try{ await navigator.clipboard.writeText(text); }catch(e){}
+  return 'tg';
+}
+async function submitOrder(){
+  const f=$('#coForm'); if(!checkForm(f)) return; const tt=totals(); const pay={inst:t('p_inst'),card:'Uzcard / Humo',cash:t('p_cash')}[f.elements.pay.value];
+  const lines=CART.map((it,i)=>{ const x=itemInfo(it); return `${i+1}) ${x.name} — ${x.desc} × ${it.qty} — ${money(x.price*it.qty)}`; });
+  const text=[t('order_title'),'',...lines,'',`${t('asm')}: ${ASM?t('yes')+' (+'+fmt(tt.asm)+')':t('no')}`,`${t('delivery')}: ${tt.del?money(tt.del):t('free')}`,`${t('total')}: ${money(tt.tot)}`,`${t('f_pay')}: ${pay}`,'',`${t('f_name')}: ${f.elements.name.value}`,`${t('f_phone')}: ${f.elements.phone.value}`,`${t('f_addr')}: ${f.elements.addr.value||'—'}`,`${t('f_comment')}: ${f.elements.comment.value||'—'}`].join('\n');
+  const how=await send('order',{items:CART,totals:tt,name:f.elements.name.value,phone:f.elements.phone.value,addr:f.elements.addr.value,pay:f.elements.pay.value,comment:f.elements.comment.value},text);
+  $('#okText').textContent= how==='api'?t('ok_text_api'):t('ok_text'); $('#okTg').href='https://t.me/'+CONFIG.tg; $('#okTg').style.display=how==='api'?'none':'';
+  const d=$('#drawer'); d.classList.remove('checkout'); d.classList.add('ok'); CART=[]; save(); renderCart(); playOk();
+}
+function playOk(){ const host=$('#okAnim'); host.innerHTML=''; if(window.lottie) lottie.loadAnimation({container:host,renderer:'svg',loop:false,autoplay:true,animationData:OK_LOTTIE}); }
+const OK_LOTTIE={"v":"5.7.4","fr":60,"ip":0,"op":70,"w":120,"h":120,"nm":"ok","ddd":0,"assets":[],"layers":[
+ {"ddd":0,"ind":1,"ty":4,"nm":"check","sr":1,"ks":{"o":{"a":0,"k":100},"r":{"a":0,"k":0},"p":{"a":0,"k":[60,62,0]},"a":{"a":0,"k":[0,0,0]},"s":{"a":0,"k":[100,100,100]}},"ao":0,
+  "shapes":[{"ty":"gr","nm":"g","it":[{"ty":"sh","nm":"p","ks":{"a":0,"k":{"i":[[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0]],"v":[[-20,0],[-6,14],[22,-16]],"c":false}}},
+   {"ty":"st","nm":"s","c":{"a":0,"k":[0.11,0.1,0.09,1]},"o":{"a":0,"k":100},"w":{"a":0,"k":5},"lc":2,"lj":2},
+   {"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100},"sk":{"a":0,"k":0},"sa":{"a":0,"k":0}}]},
+   {"ty":"tm","nm":"t","s":{"a":0,"k":0},"e":{"a":1,"k":[{"t":24,"s":[0],"i":{"x":[0.2],"y":[1]},"o":{"x":[0.6],"y":[0]}},{"t":52,"s":[100]}]},"o":{"a":0,"k":0},"m":1}],"ip":0,"op":70,"st":0,"bm":0},
+ {"ddd":0,"ind":2,"ty":4,"nm":"arch","sr":1,"ks":{"o":{"a":0,"k":100},"r":{"a":0,"k":0},"p":{"a":0,"k":[60,66,0]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":0,"s":[80,80,100],"i":{"x":[0.2,0.2,0.2],"y":[1,1,1]},"o":{"x":[0.6,0.6,0.6],"y":[0,0,0]}},{"t":30,"s":[100,100,100]}]}},"ao":0,
+  "shapes":[{"ty":"gr","nm":"g","it":[{"ty":"sh","nm":"p","ks":{"a":0,"k":{"i":[[0,0],[0,0],[-24.85,0],[0,-24.85],[0,0]],"o":[[0,0],[0,-24.85],[24.85,0],[0,0],[0,0]],"v":[[-45,52],[-45,0],[0,-45],[45,0],[45,52]],"c":true}}},
+   {"ty":"st","nm":"s","c":{"a":0,"k":[0.66,0.45,0.25,1]},"o":{"a":0,"k":100},"w":{"a":0,"k":3},"lc":2,"lj":2},
+   {"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100},"sk":{"a":0,"k":0},"sa":{"a":0,"k":0}}]},
+   {"ty":"tm","nm":"t","s":{"a":0,"k":0},"e":{"a":1,"k":[{"t":0,"s":[0],"i":{"x":[0.2],"y":[1]},"o":{"x":[0.6],"y":[0]}},{"t":34,"s":[100]}]},"o":{"a":0,"k":0},"m":1}],"ip":0,"op":70,"st":0,"bm":0}]};
+
+function toast(msg){ const el=$('#toast'); el.textContent=msg; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),2600); }
+
+/* =================== КУРСОР, СКРОЛЛ, АНИМАЦИИ =================== */
+let lenis=null; const SPLITS=[];
+function go(sel){ const el=$(sel); if(!el) return; $('#mnav').classList.remove('open'); if(lenis) lenis.scrollTo(el,{offset:0,duration:1.4}); else el.scrollIntoView({behavior:'smooth'}); }
+function bindCursor(root){ const c=$('.cursor'); $$('[data-cursor]',root).forEach(el=>{ if(el._cur) return; el._cur=1; el.addEventListener('mouseenter',()=>c.classList.add('big')); el.addEventListener('mouseleave',()=>c.classList.remove('big')); }); }
+
+function initMotion(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  gsap.registerPlugin(ScrollTrigger,SplitText);
+  if(!reduce && window.Lenis){ lenis=new Lenis({lerp:.085,wheelMultiplier:1,smoothWheel:true}); lenis.on('scroll',ScrollTrigger.update); gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0); }
+  // шапка прячется при скролле вниз
+  let last=0; const hdr=$('#hdr'); const onS=()=>{ const y=scrollY; hdr.classList.toggle('hide',y>last&&y>400); last=y; };
+  lenis?lenis.on('scroll',onS):addEventListener('scroll',onS,{passive:true});
+  // курсор
+  const cur=$('.cursor'); const qx=gsap.quickTo(cur,'x',{duration:.35,ease:'power3'}), qy=gsap.quickTo(cur,'y',{duration:.35,ease:'power3'});
+  addEventListener('pointermove',e=>{ qx(e.clientX); qy(e.clientY); },{passive:true}); bindCursor(document);
+  // заголовки по строкам (SplitText)
+  $$('.sp').forEach(el=>{ const s=SplitText.create(el,{type:'lines',mask:'lines'}); SPLITS.push(s); gsap.from(s.lines,{yPercent:110,duration:1.25,ease:'expo.out',stagger:.09,scrollTrigger:{trigger:el,start:'top 88%'}}); });
+  ScrollTrigger.batch('.rv-up',{start:'top 90%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:1.1,stagger:.08,ease:'expo.out',overwrite:true})});
+  ['#story','#craft','footer'].forEach(s=>ScrollTrigger.create({trigger:s,start:'top 60px',end:'bottom 60px',toggleClass:{targets:'#hdr',className:'dark'}}));
+  // бегущая строка + ускорение от скорости скролла
+  const mq=gsap.to('#marq',{xPercent:-50,repeat:-1,duration:38,ease:'none'});
+  if(lenis) lenis.on('scroll',e=>{ gsap.to(mq,{timeScale:1+Math.min(Math.abs(e.velocity)/6,5),duration:.2,overwrite:true}); gsap.to(mq,{timeScale:1,duration:1.2,delay:.2}); });
+  // герой: камера при скролле
+  ScrollTrigger.create({trigger:'#hero',start:'top top',end:'bottom top',scrub:true,onUpdate:s=>{ if(HERO) HERO.p=s.progress; }});
+  gsap.to('.hero-copy',{yPercent:-25,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'40% top',end:'bottom top',scrub:true}});
+  // разборка кресла
+  ScrollTrigger.create({trigger:'#story',start:'top top',end:'+=260%',pin:true,scrub:.6,onUpdate:s=>{ if(!STORY) return; const p=s.progress; STORY.e=gsap.parseEase('power2.inOut')(Math.min(1,Math.max(0,(p-.06)/.72))); STORY.rot=p; $('#storyBar').style.width=(p*100)+'%'; $('#storyN').textContent=Math.max(0,Math.min(6,Math.ceil(STORY.e*7-.5)))+'/6'; }});
+  gsap.from('.story-copy > *',{opacity:0,y:40,stagger:.1,duration:1,ease:'expo.out',scrollTrigger:{trigger:'#story',start:'top 60%'}});
+  // горизонтальная коллекция (десктоп)
+  const mm=gsap.matchMedia();
+  mm.add('(min-width:901px)',()=>{ const hz=$('#hz'); const dist=()=>hz.scrollWidth-innerWidth;
+    gsap.to(hz,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#collection .hz-scroller',start:'center center',end:()=>'+='+dist(),pin:'#collection',scrub:.8,invalidateOnRefresh:true,anticipatePin:1}}); });
+  // комнаты — лёгкий параллакс
+  $$('.room').forEach((el,i)=>gsap.fromTo(el,{y:60+i%2*50},{y:-(i%2*40),ease:'none',scrollTrigger:{trigger:'#rooms',start:'top bottom',end:'bottom top',scrub:true}}));
+  // цифры
+  $$('[data-count]').forEach(el=>{ const o={v:0}; gsap.to(o,{v:+el.dataset.count,duration:2.2,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'},onUpdate:()=>el.textContent=fmt(o.v)}); });
+  // футер: буквы
+  const bw=SplitText.create('#bigword',{type:'chars'}); SPLITS.push(bw); gsap.from(bw.chars,{yPercent:100,opacity:0,stagger:.05,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'#bigword',start:'top 95%'}});
+  // кнопки-магниты
+  $$('.btn').forEach(b=>{ if(matchMedia('(hover:none)').matches) return; const xT=gsap.quickTo(b,'x',{duration:.5,ease:'power3'}), yT=gsap.quickTo(b,'y',{duration:.5,ease:'power3'});
+    b.addEventListener('mousemove',e=>{ const r=b.getBoundingClientRect(); xT((e.clientX-r.left-r.width/2)*.18); yT((e.clientY-r.top-r.height/2)*.28); }); b.addEventListener('mouseleave',()=>{ xT(0); yT(0); }); });
+}
+function intro(){
+  const L=$('#loader'), num=$('.ld-num',L), fill=$('.ld-fill',L); const o={v:0};
+  return new Promise(res=>{
+    gsap.timeline({onComplete:res})
+     .to(o,{v:100,duration:1.7,ease:'power2.inOut',onUpdate:()=>{ num.textContent=Math.round(o.v); fill.style.height=o.v+'%'; }})
+     .to(L,{clipPath:'inset(0 0 100% 0)',duration:1.1,ease:'expo.inOut'},'+=.1')
+     .add(()=>{ L.style.display='none'; })
+     .to(HERO||{},{intro:0,duration:2.4,ease:'expo.out'},'-=.9')
+     .add(()=>{ const s=SplitText.create('#heroTitle',{type:'lines',mask:'lines'}); SPLITS.push(s); gsap.from(s.lines,{yPercent:115,duration:1.4,stagger:.1,ease:'expo.out'}); },'-=2.3')
+     .from('.hero-copy .eyebrow, .hero-copy .lead, .hero-copy .cta, .hero-side, .hero-bottom',{opacity:0,y:30,stagger:.08,duration:1.1,ease:'expo.out'},'-=2.0');
+  });
+}
+
+/* =================== СТАРТ =================== */
+function bindUI(){
+  $$('.lang button').forEach(b=>b.onclick=()=>{ LANG=b.dataset.lang; localStorage.setItem('tokcha_lang',LANG); applyLang(); });
+  document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return; const h=a.getAttribute('href'); if(h.length<2) return; e.preventDefault(); if(a.dataset.room){ state.room=a.dataset.room; state.cat='all'; renderChips(); renderGrid(true); } go(h); });
+  $('#burger').onclick=()=>$('#mnav').classList.toggle('open');
+  $('#cartBtn').onclick=openCart; $('#veil').onclick=closeAll; $$('[data-close]').forEach(b=>b.onclick=closeAll);
+  addEventListener('keydown',e=>{ if(e.key==='Escape') closeAll(); });
+  $('#asm').onchange=e=>{ ASM=e.target.checked; renderCart(); };
+  $('#coBtn').onclick=()=>{ const d=$('#drawer'); if(!d.classList.contains('checkout')){ d.classList.add('checkout'); renderCart(); } else submitOrder(); };
+  $('#coBack').onclick=()=>{ $('#drawer').classList.remove('checkout'); renderCart(); };
+  $('#search').oninput=e=>{ state.q=e.target.value; renderGrid(); };
+  $('#sort').onchange=e=>{ state.sort=e.target.value; renderGrid(true); };
+  $('#cfgAdd').onclick=()=>addToCart({kind:'cfg',cfg:{...CFG}},$('#cfgCanvas'));
+  $('#visitForm').onsubmit=async e=>{ e.preventDefault(); const f=e.target; if(!checkForm(f)) return;
+    const text=[t('visit_title'),'',`${t('f_what')}: ${f.elements.what.value}`,`${t('f_name')}: ${f.elements.name.value}`,`${t('f_phone')}: ${f.elements.phone.value}`,`${t('f_comment')}: ${f.elements.comment.value||'—'}`].join('\n');
+    const how=await send('visit',{name:f.elements.name.value,phone:f.elements.phone.value,what:f.elements.what.value,comment:f.elements.comment.value},text);
+    if(how==='api') toast(t('visit_ok_api')); else { toast(t('visit_ok')); window.open('https://t.me/'+CONFIG.tg,'_blank','noopener'); } f.reset(); };
+}
+async function start(){
+  bindUI();
+  try{ HERO=heroScene($('#heroCanvas')); HERO.intro=1; }catch(e){ console.error(e); }
+  try{ STORY=storyScene($('#storyCanvas'),$('#storyLabels')); }catch(e){ console.error(e); }
+  try{ CFGV=viewer($('#cfgCanvas'),{dir:[.9,.5,1.8],pad:1.02}); CFGV.set(cfgBuild()); }catch(e){ console.error(e); }
+  applyLang();
+  if(window.gsap){ gsap.ticker.add((time)=>tick(time)); } else { const loop=(t)=>{ tick(t/1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+  if(window.gsap && window.ScrollTrigger && window.SplitText){ $$('.rv-up').forEach(el=>{ el.style.opacity=''; el.style.transform=''; }); initMotion(); await intro(); }
+  else { $('#loader').style.display='none'; if(HERO) HERO.intro=0; $$('.rv-up').forEach(el=>{ el.style.opacity=1; el.style.transform='none'; }); }
+  ScrollTrigger?.refresh();
+}
+start();
+
+</script>
+</body>
+</html>
